@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Books Health Check | Cuccio &amp; Co.</title>
+<meta name="description" content="A free 2-minute quiz for small business owners: how healthy are your books? Get a score and three specific tips. English or Spanish.">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#e7f2ec,#14241c);--rule:light-dark(#cfe3d8,#25392f);--red:light-dark(#c8102e,#ff6b7d);--card:light-dark(#ffffff,#13201a);--gold:#c8a24a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif}
+a{color:inherit}
+nav{background:var(--green);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;max-width:880px;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:18px}
+.logo{width:30px;height:30px}
+.navr{display:flex;gap:16px;align-items:center}
+.navr a{font-weight:600;text-decoration:none}
+.lang{font:600 14px "Public Sans",sans-serif;color:#fff;background:none;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer}
+main{max-width:880px;margin:0 auto;padding:40px max(5vw,16px) 64px}
+.kicker{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
+.lede{font-size:19px;color:var(--soft);margin:0 0 28px;max-width:60ch}
+.progress{height:8px;background:var(--green2);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.count{font-size:14px;color:var(--soft);margin-bottom:18px}
+.q{background:var(--card);border:1.5px solid var(--rule);border-radius:18px;padding:28px}
+.q h2{font-size:clamp(21px,3.4vw,26px);line-height:1.25;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;font-size:17px;color:inherit;background:none;border:1.5px solid var(--rule);border-radius:14px;padding:14px 18px;min-height:56px;cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:var(--green);background:var(--green2);outline:none}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--green);display:grid;place-items:center;font-size:13px;color:var(--green)}
+.back{margin-top:16px;font:inherit;font-weight:600;color:var(--soft);background:none;border:none;cursor:pointer;padding:8px 0;min-height:44px}
+.result{display:none}
+.scorebox{display:flex;flex-wrap:wrap;align-items:center;gap:24px 32px;background:var(--green);color:#fff;border-radius:20px;padding:32px}
+.score{font-size:88px;font-weight:800;line-height:1}
+.score small{font-size:28px;opacity:.8}
+.band{font-size:26px;font-weight:800;margin:0 0 6px}
+.bandtxt{margin:0;color:#e6f0ea;max-width:46ch}
+.tips{margin:28px 0;display:grid;gap:14px}
+.tip{border-top:3px solid var(--green);padding-top:12px}
+.tip h3{margin:0 0 4px;font-size:19px}
+.tip p{margin:0;color:var(--soft)}
+.cta{background:var(--green2);border-radius:18px;padding:28px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
+.cta p{margin:0;font-size:19px;font-weight:600;max-width:40ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--green);color:#fff;border:none;font:inherit;font-weight:700;cursor:pointer}
+.again{margin-top:20px;font:inherit;font-weight:600;color:var(--green);background:none;border:none;text-decoration:underline;cursor:pointer;min-height:44px}
+.note{font-size:14px;color:var(--soft);margin-top:24px}
+footer{text-align:center;font-size:14px;color:var(--soft);padding:0 16px 40px}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="logo" src="/img/logo.png" alt="" width="32" height="32" style="border-radius:8px"><span>Cuccio &amp; Co.</span></a>
+    <div class="navr"><a href="/" data-t="home">Home</a><button type="button" class="lang" id="lang">ES</button></div>
+  </div>
+</nav>
+<main>
+  <section id="intro">
+    <div class="kicker" data-t="kicker">Free · 2 minutes</div>
+    <h1 data-t="title">How healthy are your books?</h1>
+    <p class="lede" data-t="lede">Answer 8 quick questions about your small business. You'll get a score out of 100 and three specific things to fix first.</p>
+  </section>
+  <section id="quiz" aria-live="polite">
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="count" id="count"></div>
+    <div class="q">
+      <h2 id="qtext"></h2>
+      <div class="opts" id="opts"></div>
+    </div>
+    <button type="button" class="back" id="back" data-t="back">← Back</button>
+  </section>
+  <section class="result" id="result" aria-live="polite">
+    <div class="scorebox">
+      <div class="score"><span id="score">0</span><small>/100</small></div>
+      <div><p class="band" id="band"></p><p class="bandtxt" id="bandtxt"></p></div>
+    </div>
+    <div class="tips" id="tips"></div>
+    <div class="cta">
+      <p data-t="ctatext">Want help with these? Book a free 15-minute call and we'll go over your results together.</p>
+      <a class="btn" href="https://calendly.com/cuccio-nicholas" target="_blank" rel="noopener" data-t="ctabtn">Book a free call</a>
+      <p style="margin-top:12px"><a href="/#free-tool" data-t="dl">Free bonus: download our Excel cash-flow planner</a></p>
+    </div>
+    <button type="button" class="again" id="again" data-t="again">Take it again</button>
+    <p class="note" data-t="note">This is a quick self-check, not an audit or tax advice. Your answers stay in your browser; nothing is sent anywhere.</p>
+  </section>
+</main>
+<footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a> · nick@cuccioandco.com</footer>
+<script>
+const T={
+en:{home:"Home",kicker:"Free · 2 minutes",title:"How healthy are your books?",lede:"Answer 8 quick questions about your small business. You'll get a score out of 100 and three specific things to fix first.",back:"← Back",ctatext:"Want help with these? Book a free 15-minute call and we'll go over your results together.",ctabtn:"Book a free call",dl:"Free bonus: get our Excel cash-flow planner",again:"Take it again",note:"This is a quick self-check, not an audit or tax advice. Your answers stay in your browser; nothing is sent anywhere.",count:"Question {n} of {t}",langBtn:"ES",langLabel:"Ver en español",
+bands:[["Needs attention","Your books likely need a cleanup before tax season. The good news: these are fixable, usually in a few weeks."],["Getting there","You have some good habits. A few gaps could cost you time or money at tax time."],["In good shape","Nice work. A monthly review would keep it that way and give you clearer numbers to grow with."]],
+qs:[
+["Do you keep business and personal money in separate bank accounts?",["Yes, always separate","Mostly, but they mix sometimes","No, it's all one account"],["Separate business and personal money","Open a checking account just for the business and run every sale and expense through it. It's the single biggest time-saver at tax time."]],
+["When did you last match your books to your bank statement?",["This month","A few months ago","Never, or I'm not sure"],["Reconcile every month","Match your records to your bank statement monthly. It catches missing income, double charges and errors before they pile up."]],
+["How do you keep track of receipts?",["Saved digitally as I go","Some saved, some lost","Shoebox, or not at all"],["Capture receipts the day you get them","Snap a photo or forward it to one email folder. Gas, supplies on personal cards and phone bills are the ones most owners lose."]],
+["Do you know your profit for last month?",["Yes, to the dollar","Roughly","No idea"],["Know your monthly profit","A one-page monthly report showing what came in, what went out and what you kept turns a guess into a number you can plan around."]],
+["Are your books caught up right now?",["Yes, fully current","A month or two behind","Several months or more behind"],["Get caught up before tax season","Catching up now is cheaper than doing it in a rush in March, and your accountant will usually charge less for organized books."]],
+["Do you know which bills and payments are due in the next 30 days?",["Yes, I track them","I keep it in my head","Not really"],["Track upcoming bills","A simple 30-day list of what's due (rent, loans, suppliers, taxes) prevents late fees and cash surprises."]],
+["Do you have a budget for the year?",["Yes, and I check it","I have a rough idea","No budget"],["Make a simple budget","Even a one-page budget for the year helps you plan for slow months and decide when you can afford to hire or buy equipment."]],
+["How ready are you for tax season?",["Ready to hand it all over","I'll scramble a bit","I'm dreading it"],["Prepare for tax season early","Gather 12 months of statements, sales records, big-purchase receipts and contractor info now, not the week before your appointment."]]
+]},
+es:{home:"Inicio",kicker:"Gratis · 2 minutos",title:"¿Qué tan saludables están sus cuentas?",lede:"Responda 8 preguntas rápidas sobre su negocio. Recibirá un puntaje de 100 y tres cosas concretas para arreglar primero.",back:"← Atrás",ctatext:"¿Quiere ayuda con esto? Reserve una llamada gratis de 15 minutos y revisamos sus resultados juntos.",ctabtn:"Reservar llamada gratis",dl:"Regalo gratis: reciba nuestro planificador de flujo de caja en Excel",again:"Hacerlo de nuevo",note:"Esto es una autoevaluación rápida, no una auditoría ni asesoría de impuestos. Sus respuestas se quedan en su navegador; no se envía nada.",count:"Pregunta {n} de {t}",langBtn:"EN",langLabel:"View in English",
+bands:[["Necesita atención","Sus cuentas probablemente necesitan ponerse al día antes de los impuestos. La buena noticia: todo esto tiene arreglo, normalmente en pocas semanas."],["Va por buen camino","Tiene algunos buenos hábitos. Algunos detalles le pueden costar tiempo o dinero en la temporada de impuestos."],["En buena forma","¡Bien hecho! Una revisión mensual lo mantendría así y le daría números más claros para crecer."]],
+qs:[
+["¿Mantiene el dinero del negocio y el personal en cuentas de banco separadas?",["Sí, siempre separado","Casi siempre, a veces se mezcla","No, todo está en una cuenta"],["Separe el dinero personal y del negocio","Abra una cuenta solo para el negocio y pase por ella todas las ventas y gastos. Es lo que más tiempo ahorra en la temporada de impuestos."]],
+["¿Cuándo comparó por última vez sus registros con el estado de cuenta del banco?",["Este mes","Hace unos meses","Nunca, o no estoy seguro"],["Concilie cada mes","Compare sus registros con el estado de cuenta cada mes. Así encuentra ingresos que faltan, cobros dobles y errores antes de que se acumulen."]],
+["¿Cómo guarda sus recibos?",["Digitalmente, al momento","Algunos guardados, otros perdidos","En una caja, o no los guardo"],["Guarde los recibos el mismo día","Tómeles una foto o reenvíelos a una sola carpeta de correo. Gasolina, compras con tarjeta personal y la factura del teléfono son los que más se pierden."]],
+["¿Sabe cuánto ganó el mes pasado?",["Sí, exactamente","Más o menos","No tengo idea"],["Conozca su ganancia mensual","Un reporte de una página con lo que entró, lo que salió y lo que ganó convierte una suposición en un número para planificar."]],
+["¿Sus cuentas están al día ahora mismo?",["Sí, completamente","Uno o dos meses atrasadas","Varios meses o más atrasadas"],["Póngase al día antes de los impuestos","Ponerse al día ahora cuesta menos que hacerlo con prisa en marzo, y su contador normalmente cobra menos por cuentas organizadas."]],
+["¿Sabe qué pagos y facturas vencen en los próximos 30 días?",["Sí, los anoto","Los tengo en la cabeza","No realmente"],["Lleve un control de pagos","Una lista sencilla de lo que vence en 30 días (renta, préstamos, proveedores, impuestos) evita recargos y sorpresas de efectivo."]],
+["¿Tiene un presupuesto para el año?",["Sí, y lo reviso","Tengo una idea general","No tengo presupuesto"],["Haga un presupuesto sencillo","Aunque sea de una página, un presupuesto le ayuda a prepararse para meses lentos y decidir cuándo contratar o comprar equipo."]],
+["¿Qué tan preparado está para la temporada de impuestos?",["Listo para entregar todo","Me tocará correr un poco","Me preocupa mucho"],["Prepárese temprano para los impuestos","Reúna ahora 12 meses de estados de cuenta, ventas, recibos de compras grandes e información de contratistas, no la semana antes de su cita."]]
+]}};
+let lang=(()=>{try{const s=localStorage.getItem('lang');if(s==='es'||s==='en')return s}catch(e){}return (navigator.language||'').toLowerCase().startsWith('es')?'es':'en'})();
+let i=0,ans=[];
+const $=id=>document.getElementById(id);
+function applyLang(){const d=T[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(d[k])el.textContent=d[k]});$('lang').textContent=d.langBtn;$('lang').setAttribute('aria-label',d.langLabel);if($('result').style.display==='block')showResult();else render()}
+function render(){const d=T[lang],q=d.qs[i];$('bar').style.width=(i/d.qs.length*100)+'%';$('count').textContent=d.count.replace('{n}',i+1).replace('{t}',d.qs.length);$('qtext').textContent=q[0];const o=$('opts');o.replaceChildren();q[1].forEach((txt,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';const l=document.createElement('b');l.textContent='ABC'[k];const s=document.createElement('span');s.textContent=txt;b.append(l,s);b.onclick=()=>pick(2-k);o.append(b)});$('back').style.visibility=i?'visible':'hidden'}
+function pick(v){ans[i]=v;i++;if(i>=T[lang].qs.length)showResult();else render()}
+function showResult(){const d=T[lang];const total=Math.round(ans.reduce((a,b)=>a+b,0)/(d.qs.length*2)*100);$('quiz').style.display='none';$('intro').style.display='none';$('result').style.display='block';$('score').textContent=total;const bi=total<50?0:total<80?1:2;$('band').textContent=d.bands[bi][0];$('bandtxt').textContent=d.bands[bi][1];const order=ans.map((v,k)=>[v,k]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let picks=order.filter(x=>x[0]<2).slice(0,3);if(picks.length<3)picks=order.slice(0,3);const t=$('tips');t.replaceChildren();picks.forEach(([v,k])=>{const div=document.createElement('div');div.className='tip';const h=document.createElement('h3');h.textContent=d.qs[k][2][0];const p=document.createElement('p');p.textContent=d.qs[k][2][1];div.append(h,p);t.append(div)});window.scrollTo({top:0})}
+$('back').onclick=()=>{if(i>0){i--;render()}};
+$('again').onclick=()=>{i=0;ans=[];$('result').style.display='none';$('quiz').style.display='block';$('intro').style.display='block';render()};
+$('lang').onclick=()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('lang',lang)}catch(e){}applyLang()};
+applyLang();
+</script>
+</body>
+</html>

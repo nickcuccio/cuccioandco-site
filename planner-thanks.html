@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your free planner | Cuccio &amp; Co.</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#e7f2ec,#14241c)}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14623f;padding:16px 20px;display:flex;align-items:center}
+header a{color:#fff;font-weight:800;text-decoration:none}
+main{max-width:620px;margin:0 auto;padding:56px 20px;text-align:center}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px}
+p{color:var(--soft)}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none;margin:10px 6px}
+.btn.alt{background:transparent;color:var(--green);border:2px solid var(--green)}
+.box{background:var(--green2);border-radius:14px;padding:22px;margin-top:30px}
+.box p{color:var(--ink);margin:0 0 6px}
+#lang{margin-left:auto;background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:2px 12px;font:600 14px "Public Sans",sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><button id="lang" type="button">ES</button></header>
+<main>
+  <h1 data-t="h">Thanks! Your planner is ready.</h1>
+  <p data-t="p">Your download should start on its own. If it doesn't, click the button below.</p>
+  <a class="btn" href="/Cuccio-Cash-Flow-Planner.xlsx" download data-t="dl">Download the planner (Excel)</a>
+  <div class="box">
+    <p data-t="t1"><b>Want the full set?</b></p>
+    <p data-t="t2">4 Excel templates for restaurants, barbershops and salons, landlords, and a monthly budget. In English and Spanish, all 4 for $24.</p>
+    <a class="btn" href="/templates" data-t="tb">See the templates</a>
+  </div>
+  <div class="box">
+    <p data-t="b1"><b>Want a second pair of eyes on your numbers?</b></p>
+    <p data-t="b2">Book a free 15-minute call. We'll go over your plan together, in English or Spanish.</p>
+    <a class="btn" href="https://calendly.com/cuccio-nicholas" target="_blank" rel="noopener" data-t="cal">Book a free call</a>
+    <a class="btn alt" href="/checkup" data-t="chk">Take the free books checkup</a>
+  </div>
+</main>
+<footer style="text-align:center;color:#4a5a55;font-size:14px;padding:24px">© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a></footer>
+<script>
+const ES={t1:"<b>¿Quiere el juego completo?</b>",t2:"4 plantillas de Excel para restaurantes, barberías y salones, dueños de propiedades y presupuesto mensual. En español e inglés, las 4 por $24.",tb:"Ver las plantillas",h:"¡Gracias! Su planificador está listo.",p:"La descarga debería empezar sola. Si no, haga clic en el botón de abajo.",dl:"Descargar el planificador (Excel)",b1:"<b>¿Quiere que alguien revise sus números?</b>",b2:"Reserve una llamada gratis de 15 minutos. Revisamos su plan juntos, en español o inglés.",cal:"Reserve una llamada gratis",chk:"Haga el chequeo gratis de sus cuentas"};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+function set(l){document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=(l==='es'?ES:EN)[e.dataset.t]);document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
+let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+set(l);document.getElementById('lang').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
+setTimeout(()=>{const a=document.createElement('a');a.href='/Cuccio-Cash-Flow-Planner.xlsx';a.download='';document.body.appendChild(a);a.click();a.remove();},800);
+</script>
+</body>
+</html>

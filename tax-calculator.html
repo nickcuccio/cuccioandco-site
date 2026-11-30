@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much Should I Set Aside for Taxes? Self-Employed NJ Calculator | Cuccio &amp; Co.</title>
+<meta name="description" content="Free calculator for New Jersey self-employed people and small business owners: see how much of your profit to set aside for taxes each month. English and Spanish.">
+<link rel="canonical" href="https://cuccioandco.com/tax-calculator">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#e7f2ec,#14241c);--rule:light-dark(#cfe3d8,#25392f)}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.65 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14623f;padding:16px 20px;display:flex;align-items:center}
+header a{color:#fff;font-weight:800;text-decoration:none}
+header nav{display:inline;margin-left:18px}
+header nav a{font-weight:600;font-size:15px;opacity:.9}
+main{max-width:680px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px}
+h2{font-size:22px;margin:32px 0 6px}
+.lede{color:var(--soft);font-size:19px}
+a{color:var(--green)}
+.card{display:block;border:1px solid var(--rule);border-radius:14px;padding:20px 22px;margin:16px 0;text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:20px;color:var(--green)}
+.card span{color:var(--soft)}
+.box{background:var(--green2);border-radius:14px;padding:22px;margin-top:40px}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:13px 24px;border-radius:999px;text-decoration:none;margin-top:8px}
+.note{color:var(--soft);font-size:15px;margin-top:28px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:24px}
+#lang{margin-left:auto;background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:2px 12px;font:600 14px "Public Sans",sans-serif;cursor:pointer}
+</style>
+<style>.calc{border:1px solid var(--rule);border-radius:16px;padding:22px;margin:24px 0;background:var(--green2)}
+.calc label>span{font-weight:700}.row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.cur{font-size:22px;font-weight:800}#amt{flex:1;min-width:0;font:700 22px "Public Sans",sans-serif;padding:10px 12px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
+#per{font:600 16px "Public Sans",sans-serif;padding:11px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
+.big{font-size:20px;margin:22px 0 12px}.big b{font-size:34px;color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grid div{background:var(--bg);border-radius:12px;padding:12px}
+.grid small{display:block;color:var(--soft);font-size:13px;line-height:1.3}.grid b{font-size:22px}
+.calc table{width:100%;margin-top:14px;font-size:15px;border-collapse:collapse}.calc td{padding:7px 0;border-top:1px solid var(--rule)}.calc td+td{text-align:right;font-weight:700}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}</style></head>
+<body>
+<header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/tips" data-t="nav">Money tips</a></nav><button id="lang" type="button">ES</button></header>
+<main>
+<h1 data-t="h">How much should I set aside for taxes?</h1>
+<p class="lede" data-t="l">For self-employed people and single-owner businesses in New Jersey. Type your profit and see a rough amount to save.</p>
+<div><div class="calc">
+<label><span data-t="q1">Your business profit (after expenses)</span>
+<div class="row"><span class="cur">$</span><input id="amt" type="number" inputmode="decimal" min="0" step="100" value="3000">
+<select id="per"><option value="12" data-t="o1">per month</option><option value="52" data-t="o3">per week</option><option value="1" data-t="o2">per year</option></select></div></label>
+<div id="out">
+<div class="big"><span data-t="r1">Set aside about</span> <b id="pct">–</b> <span data-t="r2">of your profit</span></div>
+<div class="grid">
+<div><small data-t="g1">Each month</small><b id="mo">–</b></div>
+<div><small data-t="g2">Each quarter (estimated payments)</small><b id="qt">–</b></div>
+<div><small data-t="g3">For the year</small><b id="yr">–</b></div>
+</div>
+<table><tr><td data-t="t1">Self-employment tax (Social Security + Medicare)</td><td id="se">–</td></tr>
+<tr><td data-t="t2">Federal income tax</td><td id="fed">–</td></tr>
+<tr><td data-t="t3">New Jersey income tax</td><td id="nj">–</td></tr></table>
+</div></div></div>
+<h2 data-t="h2">How this works</h2>
+<p data-t="w1">When you work for yourself, nobody takes taxes out of your pay. You owe self-employment tax (your Social Security and Medicare), federal income tax, and New Jersey income tax. This estimate uses 2026 rates for a single filer taking the standard deduction, with this business as your only income.</p>
+<p data-t="w2">Your real number can be lower or higher. Other deductions (like the qualified business income deduction), a spouse, a W-2 job, or credits all change it. Use this as a starting point, and put the money in a separate savings account so it's there when taxes are due.</p>
+<p data-t="more">Want to track this every day? The <a href="/templates">barbershop &amp; salon income tracker</a> shows how much to set aside as you go.</p>
+<div class="box">
+  <p data-t="cta1"><b>Want help getting your numbers in order?</b></p>
+  <p data-t="cta2">Book a free 15-minute call, in English or Spanish. No pressure.</p>
+  <a class="btn" href="https://calendly.com/cuccio-nicholas" target="_blank" rel="noopener" data-t="cta3">Book a free call</a>
+</div>
+<p class="note" data-t="disc">This is general information, not tax or legal advice. For your own situation, talk to a CPA or tax professional.</p>
+</main>
+<footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a></footer>
+<script>
+const ES={"nav": "Consejos de dinero", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Reserve una llamada gratis de 15 minutos, en español o inglés. Sin presión.", "cta3": "Reserve una llamada gratis", "disc": "Esta es información general, no es asesoría fiscal ni legal. Para su caso, hable con un contador (CPA) o profesional de impuestos.", "q1": "La ganancia de su negocio (después de gastos)", "o1": "por mes", "o3": "por semana", "o2": "por año", "r1": "Aparte aproximadamente", "r2": "de su ganancia", "g1": "Cada mes", "g2": "Cada trimestre (pagos estimados)", "g3": "En el año", "t1": "Impuesto de trabajo por cuenta propia (Seguro Social + Medicare)", "t2": "Impuesto federal sobre ingresos", "t3": "Impuesto de Nueva Jersey", "h": "¿Cuánto debo apartar para impuestos?", "l": "Para trabajadores independientes y negocios de un solo dueño en Nueva Jersey. Escriba su ganancia y vea una cantidad aproximada para ahorrar.", "calc": "<div class=\"calc\">\n<label><span data-t=\"q1\">Your business profit (after expenses)</span>\n<div class=\"row\"><span class=\"cur\">$</span><input id=\"amt\" type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"100\" value=\"3000\">\n<select id=\"per\"><option value=\"12\" data-t=\"o1\">per month</option><option value=\"52\" data-t=\"o3\">per week</option><option value=\"1\" data-t=\"o2\">per year</option></select></div></label>\n<div id=\"out\">\n<div class=\"big\"><span data-t=\"r1\">Set aside about</span> <b id=\"pct\">–</b> <span data-t=\"r2\">of your profit</span></div>\n<div class=\"grid\">\n<div><small data-t=\"g1\">Each month</small><b id=\"mo\">–</b></div>\n<div><small data-t=\"g2\">Each quarter (estimated payments)</small><b id=\"qt\">–</b></div>\n<div><small data-t=\"g3\">For the year</small><b id=\"yr\">–</b></div>\n</div>\n<table><tr><td data-t=\"t1\">Self-employment tax (Social Security + Medicare)</td><td id=\"se\">–</td></tr>\n<tr><td data-t=\"t2\">Federal income tax</td><td id=\"fed\">–</td></tr>\n<tr><td data-t=\"t3\">New Jersey income tax</td><td id=\"nj\">–</td></tr></table>\n</div></div>", "h2": "Cómo funciona", "w1": "Cuando trabaja por su cuenta, nadie le quita los impuestos de su pago. Usted debe el impuesto de trabajo por cuenta propia (su Seguro Social y Medicare), el impuesto federal sobre ingresos y el impuesto de Nueva Jersey. Este cálculo usa las tasas de 2026 para una persona soltera con la deducción estándar, y este negocio como su único ingreso.", "w2": "Su número real puede ser más bajo o más alto. Otras deducciones (como la deducción por ingreso calificado de negocios), un cónyuge, un trabajo con W-2 o créditos lo cambian. Úselo como punto de partida y ponga el dinero en una cuenta de ahorros aparte para que esté ahí cuando toque pagar.", "more": "¿Quiere llevar esto cada día? El <a href=\"/templates\">control de ingresos para barberías y salones</a> le muestra cuánto apartar sobre la marcha."};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
+let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+set(l);document.getElementById('lang').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
+</script>
+<script>
+(function(){
+function br(x,b){let t=0;for(let i=0;i<b.length;i++){const lo=b[i][0],hi=i+1<b.length?b[i+1][0]:Infinity;if(x>lo)t+=(Math.min(x,hi)-lo)*b[i][1]}return t}
+const FED=[[0,.10],[12400,.12],[50400,.22],[105700,.24],[201775,.32],[256225,.35],[640600,.37]];
+const NJ=[[0,.014],[20000,.0175],[35000,.035],[40000,.05525],[75000,.0637],[500000,.0897],[1000000,.1075]];
+const $=n=>'$'+Math.round(n).toLocaleString('en-US');
+function go(){const a=parseFloat(document.getElementById('amt').value)||0,p=+document.getElementById('per').value,P=Math.max(0,a*p);
+const base=P*0.9235;let se=0;if(base>=400){se=0.124*Math.min(base,184500)+0.029*base+0.009*Math.max(0,base-200000)}
+const fed=br(Math.max(0,P-se/2-16100),FED),nj=br(Math.max(0,P-1000),NJ),tot=se+fed+nj;
+document.getElementById('pct').textContent=P?Math.round(tot/P*100)+'%':'–';
+document.getElementById('mo').textContent=$(tot/12);document.getElementById('qt').textContent=$(tot/4);document.getElementById('yr').textContent=$(tot);
+document.getElementById('se').textContent=$(se);document.getElementById('fed').textContent=$(fed);document.getElementById('nj').textContent=$(nj);}
+document.getElementById('amt').oninput=go;document.getElementById('per').onchange=go;go();
+})();
+</script></body>
+</html>

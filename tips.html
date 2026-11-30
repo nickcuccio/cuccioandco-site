@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Tips for Small Business Owners | Cuccio &amp; Co.</title>
+<meta name="description" content="Short, plain-language money tips for North Jersey small business owners, in English and Spanish.">
+<link rel="canonical" href="https://cuccioandco.com/tips">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#e7f2ec,#14241c);--rule:light-dark(#cfe3d8,#25392f)}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.65 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14623f;padding:16px 20px;display:flex;align-items:center}
+header a{color:#fff;font-weight:800;text-decoration:none}
+header nav{display:inline;margin-left:18px}
+header nav a{font-weight:600;font-size:15px;opacity:.9}
+main{max-width:680px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px}
+h2{font-size:22px;margin:32px 0 6px}
+.lede{color:var(--soft);font-size:19px}
+a{color:var(--green)}
+.card{display:block;border:1px solid var(--rule);border-radius:14px;padding:20px 22px;margin:16px 0;text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:20px;color:var(--green)}
+.card span{color:var(--soft)}
+.box{background:var(--green2);border-radius:14px;padding:22px;margin-top:40px}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:13px 24px;border-radius:999px;text-decoration:none;margin-top:8px}
+.note{color:var(--soft);font-size:15px;margin-top:28px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:24px}
+#lang{margin-left:auto;background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:2px 12px;font:600 14px "Public Sans",sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/tips" data-t="nav">Money tips</a></nav><button id="lang" type="button">ES</button></header>
+<main>
+<h1 data-t="h">Money tips</h1>
+<p class="lede" data-t="l">Short, plain-language tips for small business owners. In English or Spanish.</p>
+<p data-t="c0"><a class="card" href="/tax-calculator"><b>Tax set-aside calculator</b><span>Type your profit, see how much to save for taxes.</span></a></p>
+<p data-t="c1"><a class="card" href="/tips-before-tax-season"><b>5 things to do before tax season</b><span>A short checklist to make tax time cheaper and calmer.</span></a></p>
+<p data-t="c2"><a class="card" href="/tips-separate-business-account"><b>Why your business needs its own bank account</b><span>The easiest fix for messy books.</span></a></p>
+<div class="box">
+  <p data-t="cta1"><b>Want help getting your numbers in order?</b></p>
+  <p data-t="cta2">Book a free 15-minute call, in English or Spanish. No pressure.</p>
+  <a class="btn" href="https://calendly.com/cuccio-nicholas" target="_blank" rel="noopener" data-t="cta3">Book a free call</a>
+</div>
+<p class="note" data-t="disc">This is general information, not tax or legal advice. For your own situation, talk to a CPA or tax professional.</p>
+</main>
+<footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a></footer>
+<script>
+const ES={"nav": "Consejos de dinero", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Reserve una llamada gratis de 15 minutos, en español o inglés. Sin presión.", "cta3": "Reserve una llamada gratis", "disc": "Esta es información general, no es asesoría fiscal ni legal. Para su caso, hable con un contador (CPA) o profesional de impuestos.", "h": "Consejos de dinero", "l": "Consejos cortos y claros para dueños de pequeños negocios. En español o inglés.", "c0": "<a class=\"card\" href=\"/tax-calculator\"><b>Calculadora para apartar impuestos</b><span>Escriba su ganancia y vea cuánto ahorrar para impuestos.</span></a>", "c1": "<a class=\"card\" href=\"/tips-before-tax-season\"><b>5 cosas que hacer antes de la temporada de impuestos</b><span>Una lista corta para que los impuestos sean más baratos y tranquilos.</span></a>", "c2": "<a class=\"card\" href=\"/tips-separate-business-account\"><b>Por qué su negocio necesita su propia cuenta</b><span>El arreglo más fácil para libros desordenados.</span></a>"};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
+let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+set(l);document.getElementById('lang').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
+</script>
+</body>
+</html>

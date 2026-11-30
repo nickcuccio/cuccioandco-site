@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="p:domain_verify" content="83c8880d36f008c59f3f633cb11d3842"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuccio &amp; Co.</title>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="description" content="Bookkeeping cleanup, monthly tracking, budgets and Excel tools for small businesses in North Jersey. English and Spanish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday small-business help: plain, confident, local
+   IDEA the green-ruled accountant's ledger and the one-page monthly report an owner gets back
+   PICTURE a sample monthly report for a local deli: money in/out, profit, top costs, 6-month profit line
+   COLOUR white ground, ledger green #14623f as the dominant band, ink #11181c, red ink #c8102e for losses
+   TYPE Public Sans 800 display + Public Sans text, tabular figures in the report
+   LAYOUT laptop: green hero band, title + actions left, report card right; phone: title, report, actions stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#e7f2ec,#14241c);--rule:light-dark(#cfe3d8,#25392f);--red:light-dark(#c8102e,#ff6b7d);--card:light-dark(#ffffff,#13201a);--paper:light-dark(#fbfefc,#101b16)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;text-decoration:none;font-size:18px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;opacity:.9;padding:10px 0;display:inline-block}
+nav ul a:hover{opacity:1;text-decoration:underline}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.logo{width:32px;height:32px;flex:none;border-radius:8px}
+.lang{font:600 14px "Public Sans",sans-serif;color:#fff;background:none;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer;margin:4px 0}
+.lang:hover{background:rgba(255,255,255,.12)}
+.hero{background:var(--green);color:#fff;padding-top:24px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lede{font-size:18px;margin-top:18px;max-width:34em;opacity:.95}
+.es{margin-top:14px;font-size:16px;opacity:.85}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;cursor:pointer;font:inherit;font-weight:600;background:none;color:inherit}
+.btn.solid{background:#fff;color:var(--green);border-color:#fff}
+.btn.dark{background:var(--green);color:#fff;border-color:var(--green)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:26px;font-size:15px;opacity:.9;padding:0;list-style:none}
+.report{background:var(--paper);color:var(--ink);border-radius:14px;padding:22px clamp(16px,2.4vw,28px);box-shadow:0 18px 0 -8px rgba(0,0,0,.18);font-variant-numeric:tabular-nums}
+.rhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.rhead b{font-size:18px}
+.rhead span{color:var(--soft);font-size:14px}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 20px;border-bottom:1px solid var(--rule);padding-bottom:16px}
+.totals div{padding:0 clamp(6px,2.4cqi,14px);border-left:1px solid var(--rule)}
+.totals .out strong{color:var(--ink)}
+.totals div:first-child{padding-left:0;border-left:0}
+.totals small{display:block;color:var(--soft);font-size:13px}
+.report{container-type:inline-size}
+.totals strong{display:block;font-size:clamp(15px,5.6cqi,26px);white-space:nowrap;letter-spacing:-.01em}
+.pos{color:var(--green)}
+.neg{color:var(--red)}
+.rtitle{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:10px}
+.rtitle span{color:var(--soft)}
+.rows{display:grid;gap:9px;margin:0 0 16px}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.6em 2.8em;gap:10px;align-items:center;font-size:14px}
+.row .v{text-align:right;white-space:nowrap}
+.row .p{text-align:right;white-space:nowrap;color:var(--soft)}
+.bar{height:12px;border-radius:6px;background:var(--green2)}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--green)}
+.fig{position:relative;min-height:130px;border-top:1px solid var(--rule);margin-top:6px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Public Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.note{margin-top:14px;font-size:14px;background:var(--green2);padding:10px 14px;border-radius:8px}
+.sample{margin-top:10px;font-size:13px;color:var(--soft)}
+.services .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.svc{border-top:4px solid var(--green);padding-top:16px}
+.svc p{margin-top:8px;color:var(--soft)}
+.svc ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.intro p{color:var(--soft);font-size:17px}
+.tut{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;background:var(--green2);border-radius:12px;padding:16px 20px}
+.alt{background:var(--green2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;counter-reset:s}
+.step{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--rule)}
+.step b{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;margin-bottom:10px}
+.step p{color:var(--soft);margin-top:6px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.price{border:1px solid var(--rule);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.price.main{border:2px solid var(--green)}
+.fnd{margin:0;font-size:14px;font-weight:600;color:var(--green)}
+.pnote{margin-top:18px;color:var(--soft);font-size:15px}
+.amt{font-size:40px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.amt small{font-size:16px;font-weight:500;color:var(--soft)}
+.price ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px;flex:1}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.me{display:block;width:clamp(140px,16vw,200px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid var(--green);margin-bottom:20px}
+.ledger{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--rule)}
+.ledger div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 16px;border-bottom:1px solid var(--rule);font-size:15px}
+.ledger div:last-child{border-bottom:0}
+.ledger span:first-child{color:var(--soft)}
+.about p+p{margin-top:14px}
+.about p{font-size:17px}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;min-height:32px}
+details p{margin-top:8px;color:var(--soft)}
+.faqgrid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.faqgrid h2{position:sticky;top:90px}
+.contact{background:var(--green);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.direct{display:grid;gap:12px;margin-top:22px;font-size:18px}
+.direct a{font-weight:600}
+form{background:var(--paper);color:var(--ink);border-radius:14px;padding:22px;display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px "Public Sans",sans-serif;padding:12px;border-radius:8px;border:1.5px solid #8fb5a2;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#out{display:none;background:var(--green2);border-radius:10px;padding:12px;font-size:15px}
+#out.on{display:block}
+#out pre{white-space:pre-wrap;font:14px/1.5 "Public Sans",sans-serif;margin:8px 0}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.contact .wrap{grid-template-columns:minmax(0,1fr)}.services .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prices{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.faqgrid h2{position:static}.me{margin-inline:auto}.hero .wrap,.about .wrap,.contact .wrap,.intro,.faqgrid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.services .grid{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:5.6em minmax(0,1fr) 4.4em 2.6em;gap:8px;font-size:13px}nav ul{gap:2px 14px;font-size:15px}}
+@media(prefers-reduced-motion:no-preference){.bar i{animation:grow .9s ease-out both}@keyframes grow{from{width:0}}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><img class="logo" src="/img/logo.png" alt="" width="32" height="32"><span>Cuccio &amp; Co.</span></a>
+    <ul>
+      <li><a href="#services" data-k="t1">Services</a></li>
+      <li><a href="#pricing" data-k="t2">Pricing</a></li>
+      <li><a href="#about" data-k="t3">About</a></li>
+      <li><a href="/checkup" data-k="t_chk">Free checkup</a></li>
+      <li><a href="/tips" data-k="t_tips">Money tips</a></li><li><a href="/templates" data-k="t_tpl">Templates</a></li>
+      <li><a href="#contact" data-k="t4">Contact</a></li>
+      <li><button type="button" class="lang" id="lang" aria-label="Ver en español">ES</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1 data-k="t5">Know where your money goes every month.</h1>
+      <p class="lede" data-k="t6">I help small business owners in North Jersey clean up their books, track cash flow and see what's actually profitable, explained in plain English or Spanish.</p>
+      <p class="es" data-k="t7">Hablo español. Le explico sus números en su idioma.</p>
+      <div class="btns">
+        <a class="btn solid" href="https://calendly.com/cuccio-nicholas" target="_blank" rel="noopener" data-k="t8">Book a free 15-minute call</a>
+        <a class="btn" href="#services" data-k="t9">See services</a>
+      </div>
+      <ul class="facts">
+        <li data-k="t10">Based in Hasbrouck Heights, NJ</li>
+        <li data-k="t11">In person or remote</li>
+        <li data-k="t12">Economics, Rutgers</li>
+      </ul>
+    </div>
+
+    <div class="report" aria-label="Sample monthly report">
+      <div class="rhead" data-k="t13"><b>Riverside Deli · October</b><span>Monthly numbers report</span></div>
+      <div class="totals">
+        <div data-k="t14"><small>Money in</small><strong>$38,400</strong></div>
+        <div data-k="t15"><small>Money out</small><strong>$33,950</strong></div>
+        <div data-k="t16"><small>Profit</small><strong class="pos">+$4,450</strong></div>
+      </div>
+      <div class="rtitle" data-k="t17"><b>Where the money went</b><span>$33,950 total</span></div>
+      <div class="rows" id="costs"></div>
+      <div class="fig" id="trend" role="img" aria-label="Monthly profit, May to October: one loss in July, rising since"><svg id="tsvg"></svg></div>
+      <p class="note" data-k="t18">Bills due in the next 30 days: <b>$12,800</b>. Cash on hand: <b>$15,200</b>. You're covered, with $2,400 to spare.</p>
+      <p class="sample" data-k="t19">Sample report with made-up numbers, showing the kind of summary you'd get each month.</p>
+    </div>
+  </div>
+</header>
+
+<section class="services band" id="services">
+  <div class="wrap">
+    <div class="intro">
+      <h2 data-k="t20">Clear numbers, so you can make the next decision with confidence.</h2>
+      <p data-k="t21">You know your business inside and out. I make sure the numbers keep up: organized, current and easy to read.</p>
+    </div>
+    <div class="grid">
+      <article class="svc" data-k="t22"><h3>Bookkeeping cleanup</h3><p>Months of receipts and bank statements sorted into clean, categorized books.</p><ul><li>Catch-up on past months</li><li>Ready for your accountant at tax time</li></ul></article>
+      <article class="svc" data-k="t23"><h3>Monthly tracking</h3><p>A one-page report each month like the sample above.</p><ul><li>Money in, money out, profit</li><li>Bills coming due vs. cash on hand</li></ul></article>
+      <article class="svc" data-k="t24"><h3>Budgets and Excel tools</h3><p>Spreadsheets built around how you actually run things.</p><ul><li>Budgets and cash-flow plans</li><li>Simple dashboards you can update</li></ul></article>
+      <article class="svc" data-k="t25"><h3>Customer research</h3><p>Short surveys and local market checks before you spend money.</p><ul><li>What customers want and pay for</li><li>How you compare nearby</li></ul></article>
+    </div>
+    <div class="tut" data-k="t26"><p><b>Also offered: tutoring</b> in economics, statistics, accounting basics and study skills.</p><a href="#contact" data-k="t27">Ask about tutoring</a></div>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <h2 data-k="t28">How it works</h2>
+    <div class="steps">
+      <div class="step" data-k="t29"><b>1</b><h3>Free 15-minute call</h3><p>Tell me what's going on with your numbers and what you want to know.</p></div>
+      <div class="step" data-k="t30"><b>2</b><h3>Clear scope and price</h3><p>I tell you exactly what I'll do, how long it takes and what it costs, before any paid work.</p></div>
+      <div class="step" data-k="t31"><b>3</b><h3>Organized books you understand</h3><p>You get clean records and a short summary, and I walk you through it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="free-tool" style="padding-bottom:0">
+  <div class="wrap" style="max-width:820px;text-align:center">
+    <h2 data-k="ft1">Free cash-flow planner (Excel)</h2>
+    <p data-k="ft2">Plan 12 months of money in and money out. Fill in the yellow cells and it does the math, including a warning if any month goes negative. In English and Spanish.</p>
+    <form name="planner" method="POST" action="/planner-thanks" data-netlify="true" netlify-honeypot="bot-field" style="max-width:520px;margin:18px auto 0;text-align:left;border:1.5px solid #cfe0d6">
+      <input type="hidden" name="form-name" value="planner">
+      <p style="display:none"><label>Leave this empty <input name="bot-field"></label></p>
+      <label for="pl_nm"><span data-k="ft4">First name</span><input id="pl_nm" name="name" required autocomplete="given-name"></label>
+      <label for="pl_em"><span data-k="ft5">Email</span><input id="pl_em" name="email" type="email" required autocomplete="email"></label>
+      <label for="pl_bz"><span data-k="ft6">Business name (optional)</span><input id="pl_bz" name="business" autocomplete="organization"></label>
+      <button class="btn dark" type="submit" data-k="ft3">Send me the free planner</button>
+      <p style="font-size:13px;margin:0;color:#555" data-k="ft7">I'll only use your email to send the planner and the occasional tip. No spam, unsubscribe anytime.</p>
+    </form>
+  </div>
+</section>
+<section class="band" id="pricing">
+  <div class="wrap">
+    <h2 data-k="t32">Simple pricing</h2>
+    <div class="prices">
+      <div class="price" data-k="t33"><h3>Single session</h3><div class="amt">$45 <small>per hour</small></div><ul><li>One focused question or review</li><li>Tutoring sessions</li><li>Clear next steps at the end</li></ul><a class="btn dark" href="#contact">Book a session</a></div>
+      <div class="price main" data-k="t34"><h3>Monthly plan</h3><div class="amt">$170 <small>per month</small></div><p class="fnd">Founding client price for my first 5 clients. Regular price $249.</p><ul><li>4 hours of work each month</li><li>Monthly numbers report</li><li>Calls, prep and follow-up included</li></ul><a class="btn dark" href="#contact">Start monthly</a></div>
+      <div class="price" data-k="t35"><h3>Cleanup project</h3><div class="amt">$125 <small>per month behind</small></div><ul><li>Catch-up bookkeeping ($250 minimum)</li><li>Budget or Excel builds quoted after a call</li><li>Fixed price agreed up front</li></ul><a class="btn dark" href="#contact">Get a quote</a></div>
+    </div>
+    <p class="pnote" data-k="t35b"><b>Restaurants and food businesses:</b> monthly plans start at $349, since POS, delivery apps and sales tax take more work.</p>
+  </div>
+</section>
+
+<section class="band alt about" id="about">
+  <div class="wrap">
+    <div>
+    <div class="ledger" data-k="t36">
+      <div><span>Founder</span><b>Nicholas Cuccio</b></div>
+      <div><span>Based in</span><span>Hasbrouck Heights, NJ</span></div>
+      <div><span>Education</span><span>BS Economics, Rutgers (Jan 2027)</span></div>
+      <div><span>Experience</span><span>Equitable Advisors, market research interviewing</span></div>
+      <div><span>Languages</span><span>English, Spanish</span></div>
+    </div>
+    </div>
+    <div>
+      <h2 data-k="t37">A local, hands-on partner for your numbers</h2>
+      <p style="margin-top:16px" data-k="t38">I'm an economics student at Rutgers, finishing in January 2027, with coursework in financial and managerial accounting, financial management and business statistics.</p>
+      <p data-k="t39">At Equitable Advisors I prepared financial summaries, client research and account documentation for advisors. As a market research interviewer I've run consumer surveys for brands in food service, banking and retail. As president of a 50+ member fraternity chapter, I managed the chapter's finances and vendor contracts.</p>
+      <p data-k="t40">You work directly with me, not a call center, and you always know the scope and price before I start.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faqgrid">
+    <h2 data-k="t41">Common questions</h2>
+    <div>
+      <details data-k="t42"><summary>My books are a mess. Is that a problem?</summary><p>No, that's the most common starting point. Bring what you have, and we'll sort it out together.</p></details>
+      <details data-k="t43"><summary>Do you replace my accountant?</summary><p>No. I keep your books organized and current, so your accountant or tax preparer can do their job faster. I don't file taxes or give investment advice.</p></details>
+      <details data-k="t44"><summary>What does the monthly plan include?</summary><p>Up to 4 hours of work each month, including your monthly report, calls and follow-up. Extra work is quoted before I start. You can cancel any month.</p></details>
+      <details data-k="t45"><summary>Can we work in Spanish?</summary><p>Sí. Calls, reports and explanations can all be in Spanish.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 data-k="t46">Let's look at your numbers.</h2>
+      <p class="lede" data-k="t47">Start with a free 15-minute call. Book a time below, or email or call me directly:</p>
+      <p><a class="btn solid" href="https://calendly.com/cuccio-nicholas" target="_blank" rel="noopener" data-k="b_cal">Pick a time on my calendar</a></p>
+      <div class="direct">
+        <span><span data-k="c1">Email</span>: <a href="mailto:nick@cuccioandco.com">nick@cuccioandco.com</a></span>
+        <span><span data-k="c2">Phone</span>: <a href="tel:+15512458522">551-245-8522</a></span>
+        <span>LinkedIn: <a href="https://www.linkedin.com/in/nicholas-cuccio">linkedin.com/in/nicholas-cuccio</a></span>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div class="two">
+        <label for="nm"><span data-k="l_nm">Your name</span><input id="nm" required autocomplete="name"></label>
+        <label for="em"><span data-k="l_em">Your email</span><input id="em" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="two">
+        <label for="ph"><span data-k="l_ph">Phone (optional)</span><input id="ph" type="tel" autocomplete="tel"></label>
+        <label for="tp"><span data-k="l_tp">I'm interested in</span><select id="tp"><option data-k="o0">Free 15-minute call</option><option data-k="o1">Bookkeeping cleanup</option><option data-k="o2">Monthly plan</option><option data-k="o3">Budget or Excel tool</option><option data-k="o4">Customer research</option><option data-k="o5">Tutoring</option><option data-k="o6">Something else</option></select></label>
+      </div>
+      <label for="ms"><span data-k="l_ms">About your business</span><textarea id="ms" placeholder="What kind of business, and what you'd like help with"></textarea></label>
+      <button class="btn dark" type="submit" data-k="b_send">Write my email to Nicholas</button>
+      <div id="out" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span data-k="f1">Cuccio &amp; Co. · Bookkeeping and small business numbers · Hasbrouck Heights, NJ</span><span>nick@cuccioandco.com · 551-245-8522</span><span><a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener" data-k="tip" style="color:inherit;font-weight:700">Support Cuccio &amp; Co. ♥</a></span><span>© 2026 Cuccio &amp; Company LLC</span></div>
+</footer>
+
+<script>
+{
+  const ES={"t1": "Servicios", "t2": "Precios", "t3": "Sobre mí", "t4": "Contacto", "t5": "Sepa a dónde va su dinero cada mes.", "t6": "Ayudo a dueños de pequeños negocios en el norte de Nueva Jersey a organizar su contabilidad, controlar su flujo de caja y ver qué es realmente rentable, explicado en español o en inglés.", "t7": "También trabajo en inglés. I explain your numbers in English, too.", "t8": "Reserve una llamada gratis de 15 minutos", "t9": "Ver servicios", "t10": "Con sede en Hasbrouck Heights, NJ", "t11": "En persona o a distancia", "t12": "Economía, Rutgers", "t13": "<b>Riverside Deli · Octubre<\/b><span>Reporte mensual de números<\/span>", "t14": "<small>Ingresos<\/small><strong>$38,400<\/strong>", "t15": "<small>Gastos<\/small><strong>$33,950<\/strong>", "t16": "<small>Ganancia<\/small><strong class=\"pos\">+$4,450<\/strong>", "t17": "<b>A dónde fue el dinero<\/b><span>$33,950 en total<\/span>", "t18": "Cuentas por pagar en los próximos 30 días: <b>$12,800<\/b>. Efectivo disponible: <b>$15,200<\/b>. Está cubierto, con $2,400 de sobra.", "t19": "Reporte de ejemplo con números inventados, que muestra el tipo de resumen que recibiría cada mes.", "t20": "Números claros, para que tome su próxima decisión con confianza.", "t21": "Usted conoce su negocio a fondo. Yo me aseguro de que los números estén al día: organizados, actualizados y fáciles de leer.", "t22": "<h3>Limpieza de contabilidad<\/h3><p>Meses de recibos y estados de cuenta organizados en libros limpios y por categoría.<\/p><ul><li>Ponerse al día con meses atrasados<\/li><li>Listo para su contador en temporada de impuestos<\/li><\/ul>", "t23": "<h3>Seguimiento mensual<\/h3><p>Un reporte de una página cada mes, como el ejemplo de arriba.<\/p><ul><li>Ingresos, gastos y ganancia<\/li><li>Cuentas por pagar vs. efectivo disponible<\/li><\/ul>", "t24": "<h3>Presupuestos y herramientas en Excel<\/h3><p>Hojas de cálculo hechas a la medida de cómo maneja su negocio.<\/p><ul><li>Presupuestos y planes de flujo de caja<\/li><li>Tableros sencillos que usted puede actualizar<\/li><\/ul>", "t25": "<h3>Investigación de clientes<\/h3><p>Encuestas cortas y estudios del mercado local antes de invertir.<\/p><ul><li>Qué quieren y por qué pagan sus clientes<\/li><li>Cómo se compara con la competencia cercana<\/li><\/ul>", "t26": "<p><b>También ofrezco tutorías<\/b> de economía, estadística, contabilidad básica y técnicas de estudio.<\/p><a href=\"#contact\">Pregunte por tutorías<\/a>", "t27": "Pregunte por tutorías", "t28": "Cómo funciona", "t29": "<b>1<\/b><h3>Llamada gratis de 15 minutos<\/h3><p>Cuénteme qué pasa con sus números y qué quiere saber.<\/p>", "t30": "<b>2<\/b><h3>Alcance y precio claros<\/h3><p>Le digo exactamente qué haré, cuánto tomará y cuánto cuesta, antes de cualquier trabajo pagado.<\/p>", "t31": "<b>3<\/b><h3>Libros organizados que usted entiende<\/h3><p>Recibe registros limpios y un resumen corto, y yo se lo explico paso a paso.<\/p>", "t32": "Precios sencillos", "t33": "<h3>Sesión individual<\/h3><div class=\"amt\">$45 <small>por hora<\/small><\/div><ul><li>Una pregunta o revisión puntual<\/li><li>Sesiones de tutoría<\/li><li>Próximos pasos claros al final<\/li><\/ul><a class=\"btn dark\" href=\"#contact\">Reservar una sesión<\/a>", "t34": "<h3>Plan mensual<\/h3><div class=\"amt\">$170 <small>al mes<\/small><\/div><p class=\"fnd\">Precio de cliente fundador para mis primeros 5 clientes. Precio regular $249.<\/p><ul><li>4 horas de trabajo cada mes<\/li><li>Reporte mensual de números<\/li><li>Llamadas, preparación y seguimiento incluidos<\/li><\/ul><a class=\"btn dark\" href=\"#contact\">Empezar el plan<\/a>", "t35": "<h3>Proyecto de limpieza<\/h3><div class=\"amt\">$125 <small>por mes atrasado<\/small><\/div><ul><li>Contabilidad atrasada (mínimo $250)<\/li><li>Presupuestos o Excel cotizados tras una llamada<\/li><li>Precio fijo acordado de antemano<\/li><\/ul><a class=\"btn dark\" href=\"#contact\">Pedir cotización<\/a>", "t35b": "<b>Restaurantes y negocios de comida:<\/b> los planes mensuales empiezan en $349, porque el POS, las apps de entrega y el impuesto de ventas requieren más trabajo.", "t36": "<div><span>Fundador<\/span><b>Nicholas Cuccio<\/b><\/div><div><span>Ubicación<\/span><span>Hasbrouck Heights, NJ<\/span><\/div><div><span>Educación<\/span><span>Licenciatura en Economía, Rutgers (enero 2027)<\/span><\/div><div><span>Experiencia<\/span><span>Equitable Advisors, entrevistas de investigación de mercado<\/span><\/div><div><span>Idiomas<\/span><span>Inglés, español<\/span><\/div>", "t37": "Un aliado local y cercano para sus números", "t38": "Soy estudiante de economía en Rutgers y me gradúo en enero de 2027, con cursos de contabilidad financiera y gerencial, gestión financiera y estadística empresarial.", "t39": "En Equitable Advisors preparé resúmenes financieros, investigación de clientes y documentación de cuentas para asesores. Como entrevistador de investigación de mercado he realizado encuestas a consumidores para marcas de comida, banca y venta minorista. Como presidente de una fraternidad de más de 50 miembros, manejé las finanzas y los contratos con proveedores.", "t40": "Usted trabaja directamente conmigo, no con un centro de llamadas, y siempre sabe el alcance y el precio antes de que empiece.", "t41": "Preguntas frecuentes", "t42": "<summary>Mi contabilidad es un desorden. ¿Es un problema?<\/summary><p>No, es el punto de partida más común. Traiga lo que tenga y lo ordenamos juntos.<\/p>", "t43": "<summary>¿Usted reemplaza a mi contador?<\/summary><p>No. Mantengo sus libros organizados y al día para que su contador o preparador de impuestos trabaje más rápido. No preparo declaraciones de impuestos ni doy asesoría de inversiones.<\/p>", "t44": "<summary>¿Qué incluye el plan mensual?<\/summary><p>Hasta 4 horas de trabajo al mes, incluyendo su reporte mensual, llamadas y seguimiento. El trabajo adicional se cotiza antes de empezar. Puede cancelar cualquier mes.<\/p>", "t45": "<summary>¿Podemos trabajar en español?<\/summary><p>Sí. Las llamadas, los reportes y las explicaciones pueden ser en español.<\/p>", "t46": "Revisemos sus números.", "t47": "Empiece con una llamada gratis de 15 minutos. Reserve un horario abajo, o escríbame o llámeme directamente:", "b_cal": "Elija un horario en mi calendario", "t_chk": "Chequeo gratis", "t_tips": "Consejos", "t_tpl": "Plantillas", "ft1": "Planificador de flujo de caja gratis (Excel)", "ft2": "Planifique 12 meses de dinero que entra y que sale. Llene las celdas amarillas y hace los cálculos, con un aviso si algún mes queda en negativo. En inglés y español.", "ft3": "Envíenme el planificador gratis", "ft4": "Nombre", "ft5": "Correo electrónico", "ft6": "Nombre del negocio (opcional)", "ft7": "Solo usaré su correo para enviarle el planificador y algún consejo ocasional. Sin spam; puede darse de baja cuando quiera.", "l_nm": "Su nombre", "l_em": "Su correo electrónico", "l_ph": "Teléfono (opcional)", "l_tp": "Me interesa", "l_ms": "Sobre su negocio", "b_send": "Escribir mi correo a Nicholas", "o0": "Llamada gratis de 15 minutos", "o1": "Limpieza de contabilidad", "o2": "Plan mensual", "o3": "Presupuesto o herramienta en Excel", "o4": "Investigación de clientes", "o5": "Tutoría", "o6": "Otra cosa", "tip": "Apoye a Cuccio &amp; Co. ♥", "f1": "Cuccio &amp; Co. · Contabilidad y números para pequeños negocios · Hasbrouck Heights, NJ", "c1": "Correo", "c2": "Teléfono"};
+  const T={
+    en:{costs:["Food costs","Payroll","Rent","Utilities","Other"],months:["May","Jun","Jul","Aug","Sep","Oct"],chart:"Profit by month",
+        bad:"Please add your name and a valid email so Nicholas can reply.",hi:"Hi Nicholas,",def:"I would like to set up a free 15-minute call.",
+        int:"Interested in",name:"Name",mail:"Email",phone:"Phone",ready:"Your message is ready. Open it in your email app, or copy it and send it to nick@cuccioandco.com.",
+        open:"Open in email app",copy:"Copy message",copied:"Copied",nocopy:"Select the text above to copy",btn:"ES",aria:"Ver en español"},
+    es:{costs:["Comida","Nómina","Alquiler","Servicios","Otros"],months:["May","Jun","Jul","Ago","Sep","Oct"],chart:"Ganancia por mes",
+        bad:"Agregue su nombre y un correo válido para que Nicholas pueda responderle.",hi:"Hola Nicholas,",def:"Me gustaría agendar una llamada gratis de 15 minutos.",
+        int:"Me interesa",name:"Nombre",mail:"Correo",phone:"Teléfono",ready:"Su mensaje está listo. Ábralo en su aplicación de correo, o cópielo y envíelo a nick@cuccioandco.com.",
+        open:"Abrir en mi correo",copy:"Copiar mensaje",copied:"Copiado",nocopy:"Seleccione el texto de arriba para copiarlo",btn:"EN",aria:"View in English"}
+  };
+  let lang='en';
+  const EN={};
+  document.querySelectorAll('[data-k]').forEach(el=>{EN[el.dataset.k]=el.innerHTML;});
+
+  const costs=[13900,9500,4100,2150,4300];
+  const total=costs.reduce((a,c)=>a+c,0);
+  const max=Math.max(...costs);
+  const drawCosts=()=>{document.getElementById('costs').innerHTML=costs.map((v,i)=>`<div class="row"><span>${T[lang].costs[i]}</span><span class="bar"><i style="width:${(v/max*100).toFixed(1)}%"></i></span><span class="v">$${v.toLocaleString('en-US')}</span><span class="p">${Math.round(v/total*100)}%</span></div>`).join('');};
+
+  const prof=[2100,1650,-800,1900,3300,4450];
+  const s=document.getElementById('tsvg');
+  const draw=()=>{
+    const months=T[lang].months;
+    const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+    const L=14,R=W<520?56:70,Tp=26,B=24;
+    const lo=Math.min(0,...prof),hi=Math.max(...prof);
+    const x=i=>L+i*(W-L-R)/(months.length-1);
+    const y=v=>Tp+(hi-v)*(H-Tp-B)/(hi-lo);
+    const pts=prof.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    const dots=prof.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="${v<0?'var(--red)':'var(--green)'}"/>`).join('');
+    const labs=months.map((m,i)=>(W<520&&i%2&&i!==months.length-1)?'':`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${m}</text>`).join('');
+    const li=prof.length-1;
+    s.innerHTML=`<text x="${L}" y="16">${T[lang].chart}</text>
+      <line x1="${L}" x2="${W-R+8}" y1="${y(0)}" y2="${y(0)}" stroke="var(--soft)" stroke-dasharray="3 4"/>
+      <polyline points="${pts}" fill="none" stroke="var(--green)" stroke-width="3" stroke-linejoin="round"/>${dots}${labs}
+      <text x="${x(li)+8}" y="${y(prof[li])+4}" font-weight="700">$4.5k</text>
+      <text x="${x(2)-10}" y="${y(prof[2])+4}" text-anchor="end" style="fill:var(--red)">−$800</text>`;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(s);
+
+  const btn=document.getElementById('lang');
+  const setLang=l=>{
+    lang=l;
+    document.documentElement.lang=l;
+    document.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;el.innerHTML=(l==='es'&&ES[k]!=null)?ES[k]:EN[k];});
+    document.getElementById('ms').placeholder=l==='es'?'Qué tipo de negocio tiene y en qué le gustaría ayuda':'What kind of business, and what you\'d like help with';
+    btn.textContent=T[l].btn;btn.setAttribute('aria-label',T[l].aria);
+    document.getElementById('out').className='';
+    drawCosts();draw();
+    try{localStorage.setItem('lang',l);}catch(_){}
+  };
+  btn.addEventListener('click',()=>setLang(lang==='en'?'es':'en'));
+  let start='en';
+  try{const saved=localStorage.getItem('lang');if(saved==='es'||saved==='en')start=saved;else if((navigator.language||'').toLowerCase().startsWith('es'))start='es';}catch(_){}
+  setLang(start);
+
+  const f=document.getElementById('f'),out=document.getElementById('out');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const t=T[lang];
+    const nm=document.getElementById('nm').value.trim(),em=document.getElementById('em').value.trim(),ph=document.getElementById('ph').value.trim(),sel=document.getElementById('tp'),tp=sel.options[sel.selectedIndex].text,ms=document.getElementById('ms').value.trim();
+    if(!nm||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){out.className='on';out.textContent=t.bad;return;}
+    const body=`${t.hi}\n\n${ms||t.def}\n\n${t.int}: ${tp}\n${t.name}: ${nm}\n${t.mail}: ${em}${ph?'\n'+t.phone+': '+ph:''}`;
+    const subj=`${tp} – ${nm}`;
+    const href='mailto:nick@cuccioandco.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+    out.className='on';out.innerHTML='';
+    const p=document.createElement('p');p.textContent=t.ready;
+    const pre=document.createElement('pre');pre.textContent=body;
+    const row=document.createElement('div');row.className='btns';row.style.marginTop='8px';
+    const a=document.createElement('a');a.className='btn dark';a.href=href;a.textContent=t.open;
+    const c=document.createElement('button');c.type='button';c.className='btn';c.textContent=t.copy;
+    c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(body);c.textContent=t.copied;}catch(_){c.textContent=t.nocopy;}});
+    row.append(a,c);out.append(p,pre,row);
+  });
+}
+</script>
+</body>
+</html>
