@@ -60,7 +60,7 @@ main.wide{max-width:1040px}
 #ok{color:#14623f;font-weight:700;display:none;margin-left:6px;align-self:center}
 @media(max-width:520px){.two{grid-template-columns:1fr}}
 </style>
-<h1 data-t="h">Get paid: free payment reminder maker 💸</h1>
+<h1 data-t="h">Get paid: free payment reminder maker</h1>
 <p class="lede" data-t="l">A customer hasn't paid? Fill in the boxes and get a ready-to-send reminder. One tap to send it by WhatsApp, text or email.</p>
 <div class="gp">
 <div class="two">
@@ -74,7 +74,7 @@ main.wide{max-width:1040px}
 <label><span data-t="f8">Message language</span><select id="ml"><option value="en">English</option><option value="es">Español</option></select></label>
 </div>
 <label data-t="f9">Tone</label>
-<div class="tone" id="tn"><button data-v="0" class="on">🙂 Friendly</button><button data-v="1">📌 Firm</button><button data-v="2">⚠️ Final notice</button></div>
+<div class="tone" id="tn"><button data-v="0" class="on">Friendly</button><button data-v="1">Firm</button><button data-v="2">Final notice</button></div>
 <div class="bubble" id="msg"></div>
 <div class="acts"><a class="btn" id="wa" target="_blank" rel="noopener" data-t="a1">Send on WhatsApp</a><a class="btn ghost" id="sms" data-t="a2">Text</a><a class="btn ghost" id="em" data-t="a3">Email</a><button class="btn ghost" id="cp" type="button" data-t="a4">Copy</button><span id="ok">✓</span></div>
 </div>
@@ -131,18 +131,18 @@ ${b}`]};
  $('wa').href='https://wa.me/?text='+e;$('sms').href='sms:?&body='+e;
  $('em').href='mailto:?subject='+encodeURIComponent((L==='es'?'Recordatorio de pago':'Payment reminder')+(iv?(L==='es'?' — factura #':' — invoice #')+iv:''))+'&body='+e;
  $('cp').onclick=()=>{try{navigator.clipboard.writeText(m).then(()=>{$('ok').style.display='inline';setTimeout(()=>$('ok').style.display='none',1500)})}catch(x){}};
- const lb=ui()?['🙂 Amable','📌 Firme','⚠️ Último aviso']:['🙂 Friendly','📌 Firm','⚠️ Final notice'];
+ const lb=ui()?['Amable','Firme','Último aviso']:['Friendly','Firm','Final notice'];
  [...$('tn').children].forEach((x,i)=>{x.textContent=lb[i];x.classList.toggle('on',i===tone)});}
 $('tn').addEventListener('click',e=>{if(e.target.dataset.v){tone=+e.target.dataset.v;build()}});
 document.querySelectorAll('.gp input,.gp select').forEach(x=>x.addEventListener('input',build));
 const DEF={en:['Your Business','the kitchen cabinets'],es:['Su Negocio','los gabinetes de cocina']};
 function defs(){const k=ui()?'es':'en',o=ui()?'en':'es';if($('bn').value===DEF[o][0])$('bn').value=DEF[k][0];if($('wf').value===DEF[o][1])$('wf').value=DEF[k][1];$('ml').value=k}
-document.getElementById('lang').addEventListener('click',()=>setTimeout(()=>{defs();build()},0));
+document.getElementById('lang').addEventListener('click',()=>setTimeout(()=>{defs();build()},0));new MutationObserver(()=>{defs();build()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 defs();build();})();
 </script></main>
 <footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a></footer>
 <script>
-const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Escríbanos por WhatsApp", "disc": "Información general, no es asesoría legal. Antes de cobrar recargos o tomar acciones legales, revise su contrato y las reglas locales.", "h": "Cobre lo suyo: recordatorios de pago gratis 💸", "l": "¿Un cliente no le ha pagado? Llene los espacios y reciba un recordatorio listo para enviar. Mándelo por WhatsApp, mensaje de texto o correo con un toque.", "f1": "Nombre del cliente", "f2": "Nombre de su negocio", "f3": "Cantidad que le deben ($)", "f4": "Factura # (opcional)", "f5": "Por qué trabajo", "f6": "Días de atraso", "f7": "Cómo puede pagar (opcional)", "f8": "Idioma del mensaje", "f9": "Tono", "a1": "Enviar por WhatsApp", "a2": "Texto", "a3": "Correo", "a4": "Copiar", "t0": "3 hábitos para cobrar más rápido", "t1": "Mande la factura el mismo día que termina el trabajo. Hágala gratis con el <a href=\"/invoice-maker\">creador de facturas</a>.", "t2": "Pida un depósito antes de comprar materiales en trabajos grandes.", "t3": "Dé seguimiento con un plan: un mensaje amable a los 7 días de atraso, firme a los 14 y último aviso a los 30.", "t4": "¿Muchas facturas sin pagar y ya no sabe quién le debe qué? Podemos <a href=\"/cleanup\">limpiar sus cuentas</a>, o lleve el control usted mismo con el <a href=\"https://cuccio.gumroad.com/l/money-kit\">kit de dinero</a> ($29), que incluye un control de cuentas por cobrar."};
+const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Escríbanos por WhatsApp", "disc": "Información general, no es asesoría legal. Antes de cobrar recargos o tomar acciones legales, revise su contrato y las reglas locales.", "h": "Cobre lo suyo: recordatorios de pago gratis", "l": "¿Un cliente no le ha pagado? Llene los espacios y reciba un recordatorio listo para enviar. Mándelo por WhatsApp, mensaje de texto o correo con un toque.", "f1": "Nombre del cliente", "f2": "Nombre de su negocio", "f3": "Cantidad que le deben ($)", "f4": "Factura # (opcional)", "f5": "Por qué trabajo", "f6": "Días de atraso", "f7": "Cómo puede pagar (opcional)", "f8": "Idioma del mensaje", "f9": "Tono", "a1": "Enviar por WhatsApp", "a2": "Texto", "a3": "Correo", "a4": "Copiar", "t0": "3 hábitos para cobrar más rápido", "t1": "Mande la factura el mismo día que termina el trabajo. Hágala gratis con el <a href=\"/invoice-maker\">creador de facturas</a>.", "t2": "Pida un depósito antes de comprar materiales en trabajos grandes.", "t3": "Dé seguimiento con un plan: un mensaje amable a los 7 días de atraso, firme a los 14 y último aviso a los 30.", "t4": "¿Muchas facturas sin pagar y ya no sabe quién le debe qué? Podemos <a href=\"/cleanup\">limpiar sus cuentas</a>, o lleve el control usted mismo con el <a href=\"https://cuccio.gumroad.com/l/money-kit\">kit de dinero</a> ($29), que incluye un control de cuentas por cobrar."};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}

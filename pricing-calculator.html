@@ -109,7 +109,7 @@ function calc(){
  $('be').textContent=contrib>0?Math.ceil(n('ovh')/contrib):(es?'Precio muy bajo':'Price too low');
 }
 document.querySelectorAll('.calc input').forEach(i=>i.addEventListener('input',calc));
-document.getElementById('lang').addEventListener('click',()=>setTimeout(calc,0));
+document.getElementById('lang').addEventListener('click',()=>setTimeout(calc,0));new MutationObserver(calc).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 calc();
 </script>
 </main>

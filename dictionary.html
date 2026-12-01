@@ -88,7 +88,7 @@ function draw(){const E=es(),k=norm(q.value.trim());
  al.innerHTML='<button data-l="" class="'+(letter?'':'on')+'">'+(E?'Todas':'All')+'</button>'+ls.map(l=>'<button data-l="'+l+'" class="'+(l===letter?'on':'')+'">'+l.toUpperCase()+'</button>').join('');}
 al.addEventListener('click',e=>{if(e.target.dataset.l!==undefined){letter=e.target.dataset.l;draw()}});
 q.addEventListener('input',()=>{letter='';draw()});
-document.getElementById('lang').addEventListener('click',()=>setTimeout(()=>{letter='';draw()},0));
+document.getElementById('lang').addEventListener('click',()=>setTimeout(()=>{letter='';draw()},0));new MutationObserver(()=>{letter='';draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 draw();})();
 </script></main>
 <footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a></footer>
