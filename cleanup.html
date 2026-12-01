@@ -66,6 +66,18 @@ main.wide{max-width:1040px}
 .steps li{counter-increment:s;position:relative;padding:4px 0 12px 46px}
 .steps li:before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}
 .sparkle{display:none;font-weight:800;color:var(--green);font-size:19px;margin-top:6px}
+.ba{position:relative;border:1px solid var(--rule);border-radius:16px;overflow:hidden;height:300px;margin:12px 0 4px;user-select:none}
+.ba .pane{position:absolute;inset:0;padding:18px 20px}
+.ba .before{background:repeating-linear-gradient(45deg,#fbf6ea,#fbf6ea 12px,#f6efdc 12px,#f6efdc 24px);color:#3a2f1c}
+.ba .after{background:#fff;color:#111;clip-path:inset(0 0 0 50%)}
+.ba .lbl{position:absolute;top:10px;font-size:12px;font-weight:800;letter-spacing:.08em;padding:3px 10px;border-radius:999px;z-index:3}
+.ba .note{display:inline-block;background:#fff8c4;box-shadow:0 2px 4px rgba(0,0,0,.12);padding:8px 10px;margin:6px;font:15px/1.3 "Comic Sans MS","Segoe Print",cursive;max-width:46%}
+.ba table{width:100%;border-collapse:collapse;font-size:14px}.ba th{text-align:left;color:#14623f;border-bottom:2px solid #14623f;padding:5px}.ba td{border-bottom:1px solid #eee;padding:5px}.ba td+td{text-align:right}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#14623f;z-index:4;pointer-events:none}
+.ba .handle:after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#14623f;color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.badge{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid var(--rule);border-radius:16px;padding:16px 18px;margin-top:22px}
+.badge img{width:120px;height:120px}
 </style>
 <h1 data-t="h">Clean up your books 🧹</h1>
 <div class="hero-c">
@@ -97,6 +109,32 @@ main.wide{max-width:1040px}
 <div id="mtxt" data-t="m0">Check the boxes to see your score.</div>
 </div>
 
+
+<h2 data-t="ba0">Before and after</h2>
+<p data-t="ba1">Drag the slider to see what a clean-up does. (Example with made-up numbers.)</p>
+<div class="ba" id="ba">
+<div class="pane before">
+<span class="lbl" style="left:12px;background:#b3261e;color:#fff" data-t="ba2">BEFORE</span>
+<div style="margin-top:22px">
+<span class="note" style="transform:rotate(-3deg)">Home Depot $212?? work or home</span>
+<span class="note" style="transform:rotate(2deg)">Zelle from Maria $450 — which job?</span>
+<span class="note" style="transform:rotate(-1deg)">Bank says $3,180… my notes say $4,000</span>
+<span class="note" style="transform:rotate(3deg)">gas receipts in the glovebox</span>
+<span class="note" style="transform:rotate(-2deg)">did I pay insurance in March???</span>
+</div></div>
+<div class="pane after" id="after">
+<span class="lbl" style="right:12px;background:#14623f;color:#fff" data-t="ba3">AFTER</span>
+<table style="margin-top:24px"><tr><th data-t="ba4">March · example</th><th></th></tr>
+<tr><td data-t="ba5">Money in</td><td>$6,450.00</td></tr>
+<tr><td data-t="ba6">Supplies &amp; materials</td><td>$1,212.40</td></tr>
+<tr><td data-t="ba7">Vehicle &amp; gas</td><td>$318.25</td></tr>
+<tr><td data-t="ba8">Insurance</td><td>$189.00</td></tr>
+<tr><td><b data-t="ba9">Profit</b></td><td><b>$4,730.35</b></td></tr>
+<tr><td style="color:#14623f" data-t="ba10">✓ Matches the bank statement</td><td style="color:#14623f">✓</td></tr></table>
+</div>
+<div class="handle" id="hd"></div>
+<input type="range" min="0" max="100" value="50" id="bar" aria-label="Before and after slider">
+</div>
 <h2 data-t="s0">How the clean-up works</h2>
 <ol class="steps">
 <li data-t="s1"><b>Send what you have.</b> Bank and card statements (PDF), plus receipts or photos. By email or WhatsApp. Messy is fine.</li>
@@ -106,6 +144,9 @@ main.wide{max-width:1040px}
 <li data-t="s5"><b>Stay clean.</b> Optional: <a href="https://cuccio.gumroad.com/l/whatsapp-bookkeeping">WhatsApp Bookkeeping</a> ($199/month) keeps it that way, or do it yourself with the <a href="https://cuccio.gumroad.com/l/money-kit">Money Kit</a> ($29).</li>
 </ol>
 <p data-t="s6">Not sure how bad it is? Start with the <a href="https://cuccio.gumroad.com/l/money-checkup">Money Check-Up</a> ($149): send 3 months of statements and get a profit report and a plain summary in 5 business days.</p>
+<div class="badge"><img src="/img/badge-books-cleaned-up.png" alt="Books Cleaned Up badge from Cuccio &amp; Co." width="120" height="120">
+<div style="flex:1;min-width:220px"><b data-t="bd1">Finished a clean-up with us?</b><p style="margin:4px 0 8px" data-t="bd2">Show it off. Post the "Books Cleaned Up" badge on your social media or website.</p>
+<a class="btn" href="/img/badge-books-cleaned-up.png" download data-t="bd3">Download the badge</a></div></div>
 <div class="box">
   <p data-t="cta1"><b>Want help getting your numbers in order?</b></p>
   <p data-t="cta2">Message us on WhatsApp or email, in English or Spanish. No call needed.</p>
@@ -130,13 +171,14 @@ function meter(){const n=boxes.filter(b=>b.checked).length;boxes.forEach(b=>b.pa
   (E?n+' de 8: clean-up completo recomendado. Lo resolvemos juntos.':n+' of 8: full clean-up recommended. We\'ve got you.')}
 boxes.forEach(b=>b.addEventListener('change',meter));
 document.getElementById('lang').addEventListener('click',()=>setTimeout(()=>{est();meter()},0));
+const bar=document.getElementById('bar');function slide(){document.getElementById('after').style.clipPath='inset(0 0 0 '+bar.value+'%)';document.getElementById('hd').style.left=bar.value+'%'}bar.addEventListener('input',slide);slide();
 est();
 })();
 </script>
 </main>
 <footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a></footer>
 <script>
-const ES={"nav": "Blog", "nav2": "Mercados", "nav3": "Videos", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en español o inglés. Sin llamadas.", "cta3": "Escríbanos por WhatsApp", "disc": "Solo contabilidad. No preparamos impuestos ni damos asesoría fiscal o legal; sus cuentas limpias quedan listas para su contador o preparador.", "h": "Limpie sus cuentas 🧹", "l": "¿Atrasado con la contabilidad? ¿Una caja llena de recibos? ¿Estados de cuenta sin abrir desde la primavera? No es el único, y tiene solución. Lo ordenamos todo por correo y WhatsApp, en español o inglés. Sin llamadas.", "b1": "Vea el precio de su limpieza", "b2": "Haga la lista de 1 minuto", "e0": "¿Qué tan atrasado está?", "e1": "meses atrasado", "e2": "Precio de la limpieza", "e3": "$125 por mes atrasado, mínimo $250. Precio fijo acordado antes de empezar. Restaurantes y negocios con muchas transacciones: escríbanos para cotizar.", "e4": "Empezar mi limpieza por WhatsApp", "c0": "¿Sus cuentas necesitan una limpieza?", "c1": "Marque todas las que le suenan.", "k1": "Mezclo el dinero del negocio y el personal en la misma cuenta", "k2": "Tengo recibos en una caja, un cajón o el carro", "k3": "No sé cuánto gané el mes pasado", "k4": "Mi cuenta de banco y mis registros no cuadran", "k5": "Pagué una cuenta tarde (o dos veces) este año", "k6": "La temporada de impuestos me pone nervioso", "k7": "Un préstamo o contrato me pidió estados de cuenta y no estaba listo", "k8": "No he revisado mis cuentas en 3 meses o más", "m0": "Marque las casillas para ver su resultado.", "s0": "Cómo funciona la limpieza", "s1": "<b>Mande lo que tenga.</b> Estados de cuenta del banco y tarjetas (PDF), más recibos o fotos. Por correo o WhatsApp. Desordenado está bien.", "s2": "<b>Reciba un precio fijo.</b> Confirmamos por escrito cuántos meses y el precio antes de empezar.", "s3": "<b>Ordenamos todo.</b> Cada transacción en su categoría y cuadrada con sus estados de cuenta, mes por mes.", "s4": "<b>Reciba cuentas limpias.</b> Un reporte de ganancias en Excel por cada mes y un resumen sencillo, listos para su preparador de impuestos.", "s5": "<b>Manténgase al día.</b> Opcional: <a href=\"https://cuccio.gumroad.com/l/whatsapp-bookkeeping\">Contabilidad por WhatsApp</a> ($199/mes), o hágalo usted mismo con el <a href=\"https://cuccio.gumroad.com/l/money-kit\">kit de dinero</a> ($29).", "s6": "¿No sabe qué tan mal está? Empiece con la <a href=\"https://cuccio.gumroad.com/l/money-checkup\">Revisión de Dinero</a> ($149): envíe 3 meses de estados de cuenta y reciba un reporte y un resumen en 5 días hábiles."};
+const ES={"nav": "Blog", "nav2": "Mercados", "nav3": "Videos", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en español o inglés. Sin llamadas.", "cta3": "Escríbanos por WhatsApp", "disc": "Solo contabilidad. No preparamos impuestos ni damos asesoría fiscal o legal; sus cuentas limpias quedan listas para su contador o preparador.", "h": "Limpie sus cuentas 🧹", "l": "¿Atrasado con la contabilidad? ¿Una caja llena de recibos? ¿Estados de cuenta sin abrir desde la primavera? No es el único, y tiene solución. Lo ordenamos todo por correo y WhatsApp, en español o inglés. Sin llamadas.", "b1": "Vea el precio de su limpieza", "b2": "Haga la lista de 1 minuto", "e0": "¿Qué tan atrasado está?", "e1": "meses atrasado", "e2": "Precio de la limpieza", "e3": "$125 por mes atrasado, mínimo $250. Precio fijo acordado antes de empezar. Restaurantes y negocios con muchas transacciones: escríbanos para cotizar.", "e4": "Empezar mi limpieza por WhatsApp", "c0": "¿Sus cuentas necesitan una limpieza?", "c1": "Marque todas las que le suenan.", "k1": "Mezclo el dinero del negocio y el personal en la misma cuenta", "k2": "Tengo recibos en una caja, un cajón o el carro", "k3": "No sé cuánto gané el mes pasado", "k4": "Mi cuenta de banco y mis registros no cuadran", "k5": "Pagué una cuenta tarde (o dos veces) este año", "k6": "La temporada de impuestos me pone nervioso", "k7": "Un préstamo o contrato me pidió estados de cuenta y no estaba listo", "k8": "No he revisado mis cuentas en 3 meses o más", "m0": "Marque las casillas para ver su resultado.", "s0": "Cómo funciona la limpieza", "s1": "<b>Mande lo que tenga.</b> Estados de cuenta del banco y tarjetas (PDF), más recibos o fotos. Por correo o WhatsApp. Desordenado está bien.", "s2": "<b>Reciba un precio fijo.</b> Confirmamos por escrito cuántos meses y el precio antes de empezar.", "s3": "<b>Ordenamos todo.</b> Cada transacción en su categoría y cuadrada con sus estados de cuenta, mes por mes.", "s4": "<b>Reciba cuentas limpias.</b> Un reporte de ganancias en Excel por cada mes y un resumen sencillo, listos para su preparador de impuestos.", "s5": "<b>Manténgase al día.</b> Opcional: <a href=\"https://cuccio.gumroad.com/l/whatsapp-bookkeeping\">Contabilidad por WhatsApp</a> ($199/mes), o hágalo usted mismo con el <a href=\"https://cuccio.gumroad.com/l/money-kit\">kit de dinero</a> ($29).", "s6": "¿No sabe qué tan mal está? Empiece con la <a href=\"https://cuccio.gumroad.com/l/money-checkup\">Revisión de Dinero</a> ($149): envíe 3 meses de estados de cuenta y reciba un reporte y un resumen en 5 días hábiles.", "ba0": "Antes y después", "ba1": "Mueva la barra para ver lo que hace una limpieza. (Ejemplo con números inventados.)", "ba2": "ANTES", "ba3": "DESPUÉS", "ba4": "Marzo · ejemplo", "ba5": "Ingresos", "ba6": "Materiales", "ba7": "Vehículo y gasolina", "ba8": "Seguro", "ba9": "Ganancia", "ba10": "✓ Cuadra con el estado de cuenta", "bd1": "¿Terminó una limpieza con nosotros?", "bd2": "Preséntelo. Ponga el sello \"Books Cleaned Up\" en sus redes sociales o su sitio web.", "bd3": "Descargar el sello"};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
