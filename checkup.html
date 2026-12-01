@@ -50,6 +50,7 @@ h1{font-size:clamp(32px,6vw,48px);line-height:1.08;margin:8px 0 12px;text-wrap:b
 .again{margin-top:20px;font:inherit;font-weight:600;color:var(--green);background:none;border:none;text-decoration:underline;cursor:pointer;min-height:44px}
 .note{font-size:14px;color:var(--soft);margin-top:24px}
 footer{text-align:center;font-size:14px;color:var(--soft);padding:0 16px 40px}
+.shb{display:inline-block;border:1.5px solid #14623f;background:#14623f;color:#fff!important;border-radius:999px;padding:8px 16px;font:600 15px inherit;cursor:pointer;text-decoration:none}.shb+.shb{background:none;color:#14623f!important}
 </style>
 </head>
 <body>
@@ -78,6 +79,11 @@ footer{text-align:center;font-size:14px;color:var(--soft);padding:0 16px 40px}
     <div class="scorebox">
       <div class="score"><span id="score">0</span><small>/100</small></div>
       <div><p class="band" id="band"></p><p class="bandtxt" id="bandtxt"></p></div>
+    </div>
+    <div id="sharebox" style="border:1px solid var(--rule,#cfe3d8);border-radius:18px;padding:16px;margin:18px 0;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+      <canvas id="card" width="1080" height="1080" style="width:180px;height:180px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)"></canvas>
+      <div style="flex:1;min-width:200px"><b id="shH">Share your score</b><p id="shP" style="margin:4px 0 10px">Challenge a friend who runs a business. Can they beat you?</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="shS" class="shb" style="margin:0">Share</button><a id="shD" class="shb" download="my-books-score.png">Download image</a><a id="shW" class="shb" target="_blank" rel="noopener">WhatsApp</a></div></div>
     </div>
     <div class="tips" id="tips"></div>
     <div class="cta">
@@ -122,7 +128,27 @@ const $=id=>document.getElementById(id);
 function applyLang(){const d=T[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(d[k])el.textContent=d[k]});$('lang').textContent=d.langBtn;$('lang').setAttribute('aria-label',d.langLabel);if($('result').style.display==='block')showResult();else render()}
 function render(){const d=T[lang],q=d.qs[i];$('bar').style.width=(i/d.qs.length*100)+'%';$('count').textContent=d.count.replace('{n}',i+1).replace('{t}',d.qs.length);$('qtext').textContent=q[0];const o=$('opts');o.replaceChildren();q[1].forEach((txt,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';const l=document.createElement('b');l.textContent='ABC'[k];const s=document.createElement('span');s.textContent=txt;b.append(l,s);b.onclick=()=>pick(2-k);o.append(b)});$('back').style.visibility=i?'visible':'hidden'}
 function pick(v){ans[i]=v;i++;if(i>=T[lang].qs.length)showResult();else render()}
-function showResult(){const d=T[lang];const total=Math.round(ans.reduce((a,b)=>a+b,0)/(d.qs.length*2)*100);$('quiz').style.display='none';$('intro').style.display='none';$('result').style.display='block';$('score').textContent=total;const bi=total<50?0:total<80?1:2;$('band').textContent=d.bands[bi][0];$('bandtxt').textContent=d.bands[bi][1];const order=ans.map((v,k)=>[v,k]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let picks=order.filter(x=>x[0]<2).slice(0,3);if(picks.length<3)picks=order.slice(0,3);const t=$('tips');t.replaceChildren();picks.forEach(([v,k])=>{const div=document.createElement('div');div.className='tip';const h=document.createElement('h3');h.textContent=d.qs[k][2][0];const p=document.createElement('p');p.textContent=d.qs[k][2][1];div.append(h,p);t.append(div)});window.scrollTo({top:0})}
+function showResult(){const d=T[lang];const total=Math.round(ans.reduce((a,b)=>a+b,0)/(d.qs.length*2)*100);$('quiz').style.display='none';$('intro').style.display='none';$('result').style.display='block';$('score').textContent=total;const bi=total<50?0:total<80?1:2;$('band').textContent=d.bands[bi][0];$('bandtxt').textContent=d.bands[bi][1];const order=ans.map((v,k)=>[v,k]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let picks=order.filter(x=>x[0]<2).slice(0,3);if(picks.length<3)picks=order.slice(0,3);const t=$('tips');t.replaceChildren();picks.forEach(([v,k])=>{const div=document.createElement('div');div.className='tip';const h=document.createElement('h3');h.textContent=d.qs[k][2][0];const p=document.createElement('p');p.textContent=d.qs[k][2][1];div.append(h,p);t.append(div)});drawCard(total,d.bands[bi][0]);window.scrollTo({top:0})}
+function drawCard(total,band){const E=lang==='es',c=$('card'),x=c.getContext('2d');
+ x.fillStyle='#14623f';x.fillRect(0,0,1080,1080);
+ x.strokeStyle='rgba(255,255,255,.06)';x.lineWidth=40;for(let k=0;k<5;k++){x.beginPath();x.arc(980,100,140+k*120,0,7);x.stroke()}
+ x.fillStyle='#fff';x.textAlign='center';x.font='600 46px Inter,Arial,sans-serif';
+ x.fillText(E?'Mis cuentas sacaron':'My books scored',540,250);
+ x.lineWidth=34;x.strokeStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(540,540,215,0,Math.PI*2);x.stroke();
+ x.strokeStyle=total<50?'#f0a33b':total<80?'#ffd84d':'#8ee6b2';x.lineCap='round';x.beginPath();x.arc(540,540,215,-Math.PI/2,-Math.PI/2+Math.PI*2*total/100);x.stroke();
+ x.fillStyle='#fff';x.font='800 190px Inter,Arial,sans-serif';x.fillText(total,540,600);
+ x.font='600 44px Inter,Arial,sans-serif';x.globalAlpha=.8;x.fillText('/ 100',540,665);x.globalAlpha=1;
+ x.font='800 54px Inter,Arial,sans-serif';x.fillText(band,540,850);
+ x.font='500 36px Inter,Arial,sans-serif';x.globalAlpha=.85;x.fillText(E?'¿Y las suyas? Haga la prueba gratis:':'How do yours score? Free 2-minute check:',540,930);x.globalAlpha=1;
+ x.font='800 44px Inter,Arial,sans-serif';x.fillStyle='#ffd84d';x.fillText('cuccioandco.com/checkup',540,995);
+ const url=c.toDataURL('image/png');$('shD').href=url;
+ const msg=(E?'Mis cuentas sacaron '+total+'/100 en el chequeo de Cuccio & Co. ¿Y las suyas? ':'My books scored '+total+'/100 on the Cuccio & Co. checkup. How do yours score? ')+'https://cuccioandco.com/checkup';
+ $('shW').href='https://wa.me/?text='+encodeURIComponent(msg);
+ $('shH').textContent=E?'Comparta su resultado':'Share your score';$('shP').textContent=E?'Rete a un amigo que tenga negocio. ¿Le gana?':'Challenge a friend who runs a business. Can they beat you?';
+ $('shS').textContent=E?'Compartir':'Share';$('shD').textContent=E?'Descargar imagen':'Download image';
+ $('shS').onclick=async()=>{try{const b=await (await fetch(url)).blob(),f=new File([b],'my-books-score.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:msg});else if(navigator.share)await navigator.share({text:msg});else $('shD').click()}catch(e){}};}
+
 $('back').onclick=()=>{if(i>0){i--;render()}};
 $('again').onclick=()=>{i=0;ans=[];$('result').style.display='none';$('quiz').style.display='block';$('intro').style.display='block';render()};
 $('lang').onclick=()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('lang',lang)}catch(e){}applyLang()};
