@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /planner-thanks.html
+
+Sitemap: https://cuccioandco.com/sitemap.xml
