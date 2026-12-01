@@ -25,26 +25,26 @@ p{color:var(--soft)}
 </style>
 <style id="bankhdr">.bankutil{background:#0a2f1f;color:#cfe3d8;font-size:13px;padding:6px 20px}header{background:#fff!important;border-bottom:1px solid #e3ebe6}header a{color:#0d3f29!important}header nav a{color:#22302b!important;font-weight:600}header nav a:hover{color:#14623f!important}header #lang{color:#14623f!important;border-color:#14623f!important;background:none}footer{background:#0a2f1f!important;color:#cfe3d8!important}footer a{color:#cfe3d8!important}.bankleg{display:block;font-size:12px;color:#9fbcae;margin-top:8px}</style></head>
 <body>
-<div class="bankutil">Bookkeeping · Websites · Translation · English &amp; Español</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><button id="lang" type="button">ES</button></header>
+<div class="bankutil">Bookkeeping · Websites · Translation</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><button id="lang" type="button">ES</button></header>
 <main>
   <h1 data-t="h">Thanks! Your planner is ready.</h1>
   <p data-t="p">Your download should start on its own. If it doesn't, click the button below.</p>
   <a class="btn" href="/Cuccio-Cash-Flow-Planner.xlsx" download data-t="dl">Download the planner (Excel)</a>
   <div class="box">
     <p data-t="t1"><b>Want the full set?</b></p>
-    <p data-t="t2">The Business Money Kit: 6 Excel tools for any business (income and expenses, invoices, pricing, budget, cash flow and taxes). English and Spanish, $29.</p>
+    <p data-t="t2">The Business Money Kit: 6 Excel tools for any business (income and expenses, invoices, pricing, budget, cash flow and taxes). $29.</p>
     <a class="btn" href="/templates" data-t="tb">See the templates</a>
   </div>
   <div class="box">
     <p data-t="b1"><b>Want a second pair of eyes on your numbers?</b></p>
-    <p data-t="b2">Questions about your plan? Message us on WhatsApp or email, in English or Spanish. No call needed.</p>
+    <p data-t="b2">Questions about your plan? Message us on WhatsApp or email, in your language. No call needed.</p>
     <a class="btn" href="https://wa.me/15512458522?text=Hi%21%20I%20have%20a%20question%20for%20Cuccio%20%26%20Co.%20/%20%C2%A1Hola%21%20Tengo%20una%20pregunta." target="_blank" rel="noopener" data-t="cal">Message us on WhatsApp</a>
     <a class="btn alt" href="/checkup" data-t="chk">Take the free books checkup</a>
   </div>
 </main>
 <footer style="text-align:center;color:#4a5a55;font-size:14px;padding:24px">© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a></footer>
 <script>
-const ES={t1:"<b>¿Quiere el juego completo?</b>",t2:"El kit de dinero para negocios: 6 herramientas de Excel para cualquier negocio (ingresos y gastos, facturas, precios, presupuesto, flujo de caja e impuestos). En español e inglés, $29.",tb:"Ver las plantillas",h:"¡Gracias! Su planificador está listo.",p:"La descarga debería empezar sola. Si no, haga clic en el botón de abajo.",dl:"Descargar el planificador (Excel)",b1:"<b>¿Quiere que alguien revise sus números?</b>",b2:"¿Preguntas sobre su plan? Escríbanos por WhatsApp o correo, en español o inglés. Sin llamadas.",cal:"Escríbanos por WhatsApp",chk:"Haga el chequeo gratis de sus cuentas"};
+const ES={t1:"<b>¿Quiere el juego completo?</b>",t2:"El kit de dinero para negocios: 6 herramientas de Excel para cualquier negocio (ingresos y gastos, facturas, precios, presupuesto, flujo de caja e impuestos). En su idioma, $29.",tb:"Ver las plantillas",h:"¡Gracias! Su planificador está listo.",p:"La descarga debería empezar sola. Si no, haga clic en el botón de abajo.",dl:"Descargar el planificador (Excel)",b1:"<b>¿Quiere que alguien revise sus números?</b>",b2:"¿Preguntas sobre su plan? Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.",cal:"Escríbanos por WhatsApp",chk:"Haga el chequeo gratis de sus cuentas"};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=(l==='es'?ES:EN)[e.dataset.t]);document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}

@@ -44,7 +44,7 @@ main.wide{max-width:1040px}
 </style>
 <style id="bankhdr">.bankutil{background:#0a2f1f;color:#cfe3d8;font-size:13px;padding:6px 20px}header{background:#fff!important;border-bottom:1px solid #e3ebe6}header a{color:#0d3f29!important}header nav a{color:#22302b!important;font-weight:600}header nav a:hover{color:#14623f!important}header #lang{color:#14623f!important;border-color:#14623f!important;background:none}footer{background:#0a2f1f!important;color:#cfe3d8!important}footer a{color:#cfe3d8!important}.bankleg{display:block;font-size:12px;color:#9fbcae;margin-top:8px}</style></head>
 <body>
-<div class="bankutil">Bookkeeping · Websites · Translation · English &amp; Español</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/services" data-t="nav">Services</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><a id="lang" href="/services" lang="en" style="font-weight:700">English</a></header>
+<div class="bankutil">Bookkeeping · Websites · Translation</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/services" data-t="nav">Services</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><a id="lang" href="/services" lang="en" style="font-weight:700">English</a></header>
 <main><style>.hero-w{border:1px solid var(--rule);border-radius:18px;padding:22px;margin:8px 0 22px;background:linear-gradient(135deg,var(--green2),transparent)}
 .hubg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0 20px}.hc{border:1.5px solid var(--rule);border-radius:16px;padding:14px 16px;text-decoration:none;color:inherit;display:block}.hc b{display:block;font-size:17px}.hc .pr{color:#14623f;font-weight:800;display:block;margin-top:4px}
 .steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding:4px 0 12px 46px}.steps li:before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}
@@ -64,7 +64,7 @@ details{border-bottom:1px solid var(--rule);padding:10px 0}summary{font-weight:7
 <a class="hc" href="/cleanup"><b>🧹 Limpieza de cuentas</b>Ordenamos los meses atrasados.<span class="pr">$125 por mes atrasado</span></a>
 <a class="hc" href="https://cuccio.gumroad.com/l/money-checkup"><b>🩺 Revisión de Dinero</b>Mande 3 meses de estados de cuenta y reciba un reporte claro.<span class="pr">$149, una vez</span></a>
 <a class="hc" href="/services"><b>💬 Contabilidad mensual por WhatsApp</b>Mande fotos de sus recibos y reciba su reporte cada mes.<span class="pr">Desde $199 al mes</span></a>
-<a class="hc" href="/websites"><b>🌐 Sitio web en español e inglés</b>Para que más clientes lo encuentren.<span class="pr">$299 + $25 al mes</span></a>
+<a class="hc" href="/websites"><b>🌐 Sitio web en su idioma</b>Para que más clientes lo encuentren.<span class="pr">$299 + $25 al mes</span></a>
 </div>
 <h2>Cómo funciona</h2>
 <ol class="steps">
@@ -82,12 +82,12 @@ details{border-bottom:1px solid var(--rule);padding:10px 0}summary{font-weight:7
 <p>También tenemos <a href="/tools">herramientas gratis</a>, un <a href="/dictionary">diccionario de contabilidad</a> y una guía de <a href="/cuanto-apartar-para-impuestos-nj">cuánto apartar para impuestos</a>.</p>
 <div class="box">
   <p data-t="cta1"><b>Want help getting your numbers in order?</b></p>
-  <p data-t="cta2">Message us on WhatsApp or email, in English or Spanish. No call needed.</p>
+  <p data-t="cta2">Message us on WhatsApp or email, in your language. No call needed.</p>
   <a class="btn" href="https://wa.me/15512458522?text=Hi%21%20I%20have%20a%20question%20for%20Cuccio%20%26%20Co.%20/%20%C2%A1Hola%21%20Tengo%20una%20pregunta." target="_blank" rel="noopener" data-t="cta3">Message us on WhatsApp</a>
 </div></main>
 <footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a></footer>
 <script>
-const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en español o inglés. Sin llamadas.", "cta3": "Escríbanos por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión."};
+const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Escríbanos por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión."};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){}}
 let l='es';
