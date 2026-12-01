@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Loan Calculator: Monthly Payment &amp; Interest | Cuccio &amp; Co.</title>
+<meta name="description" content="Free business loan calculator: monthly payment, total interest, and what a 1% rate change costs. English and Spanish.">
+<link rel="canonical" href="https://cuccioandco.com/loan-calculator">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#e7f2ec,#14241c);--rule:light-dark(#cfe3d8,#25392f)}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.65 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14623f;padding:16px 20px;display:flex;align-items:center}
+header a{color:#fff;font-weight:800;text-decoration:none}
+header nav{display:inline;margin-left:18px}
+header nav a{font-weight:600;font-size:15px;opacity:.9}
+main{max-width:680px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px}
+h2{font-size:22px;margin:32px 0 6px}
+.lede{color:var(--soft);font-size:19px}
+a{color:var(--green)}
+.card{display:block;border:1px solid var(--rule);border-radius:14px;padding:20px 22px;margin:16px 0;text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:20px;color:var(--green)}
+.card span{color:var(--soft)}
+.box{background:var(--green2);border-radius:14px;padding:22px;margin-top:40px}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:13px 24px;border-radius:999px;text-decoration:none;margin-top:8px}
+.note{color:var(--soft);font-size:15px;margin-top:28px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:24px}
+#lang{margin-left:auto;background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:2px 12px;font:600 14px "Public Sans",sans-serif;cursor:pointer}
+main.wide{max-width:1040px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:16px}
+.panel{border:1px solid var(--rule);border-radius:14px;padding:12px;min-height:200px;overflow:hidden}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--green2);color:var(--green);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px}
+.vid{border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid.short iframe{aspect-ratio:9/16}
+.vid p{margin:10px 14px 14px;font-weight:600}
+.empty{border:2px dashed var(--rule);border-radius:14px;padding:28px;text-align:center;color:var(--soft)}
+.social a{margin-right:14px;font-weight:700}
+</style>
+</head>
+<body>
+<header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/blog" data-t="nav">Blog</a> &nbsp; <a href="/markets" data-t="nav2">Markets</a> &nbsp; <a href="/videos" data-t="nav3">Videos</a></nav><button id="lang" type="button">ES</button></header>
+<main><style>
+.calc{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;margin:18px 0}
+.calc label{display:block;margin:10px 0 2px;font-weight:600;font-size:16px}
+.calc input,.calc select{width:100%;font:inherit;padding:9px 12px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+.res{background:var(--green2);border-radius:14px;padding:18px 20px;margin-top:18px}
+.res .big b{font-size:38px;color:var(--green);display:block;line-height:1.1}
+.res table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}.res td{padding:6px 0;border-top:1px solid var(--rule)}.res td+td{text-align:right;font-weight:700}
+.cmp{margin-top:14px;font-size:15px}
+#bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:14px}
+#bars div{flex:1;display:flex;flex-direction:column-reverse;min-width:2px}
+#bars i{display:block}
+.key{font-size:13px;color:var(--soft);margin-top:6px}.key span{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:middle}
+@media(max-width:520px){.three{grid-template-columns:1fr}}
+</style>
+<h1 data-t="h">Business loan calculator</h1>
+<p class="lede" data-t="l">See your monthly payment, total interest, and how much a 1% change in the rate costs you. For loans, equipment financing or paying down a business credit card.</p>
+<div class="calc">
+<div class="three">
+<label><span data-t="q1">Amount ($)</span><input id="amt" type="number" min="0" step="500" value="25000"></label>
+<label><span data-t="q2">Interest rate (APR %)</span><input id="apr" type="number" min="0" step="0.05" value="9.5"></label>
+<label><span data-t="q3">Length</span><select id="term"><option value="12">1 year</option><option value="24">2 years</option><option value="36">3 years</option><option value="48">4 years</option><option value="60" selected>5 years</option><option value="84">7 years</option><option value="120">10 years</option></select></label>
+</div>
+<div class="res">
+<div class="big"><span data-t="r1">Monthly payment</span> <b id="pay">–</b></div>
+<table>
+<tr><td data-t="t1">Total interest</td><td id="int">–</td></tr>
+<tr><td data-t="t2">Total you pay back</td><td id="tot">–</td></tr>
+<tr><td data-t="t3">Payment if the rate were 1% higher</td><td id="up">–</td></tr>
+<tr><td data-t="t4">Payment if the rate were 1% lower</td><td id="dn">–</td></tr>
+</table>
+<div id="bars" aria-label="Principal and interest paid each year"></div>
+<div class="key"><span style="background:#14623f"></span><span data-t="k1" style="width:auto;height:auto;background:none;margin:0">Principal</span><span style="background:#e3a83b"></span><span data-t="k2" style="width:auto;height:auto;background:none;margin:0">Interest</span> <span data-t="k3" style="width:auto;height:auto;background:none">· by year</span></div>
+</div>
+</div>
+<h2 data-t="h2">What to watch</h2>
+<p data-t="w1">The rate and the length matter as much as the amount. A longer loan lowers the monthly payment but usually costs more interest in total. Ask every lender for the APR (it includes fees) and whether there is a penalty for paying early. Business credit cards often charge 20% or more, so paying them down first can save a lot.</p>
+<p data-t="w2">Rates move with the market. See where the 10-year Treasury yield and other rates are today on the <a href="/markets">Markets page</a>. To see if a payment fits, plan it month by month in the free <a href="/#free-tool">cash-flow planner</a>.</p>
+<div class="box">
+  <p data-t="cta1"><b>Want help getting your numbers in order?</b></p>
+  <p data-t="cta2">Message us on WhatsApp or email, in English or Spanish. No call needed.</p>
+  <a class="btn" href="https://wa.me/15512458522?text=Hi%21%20I%20have%20a%20question%20for%20Cuccio%20%26%20Co.%20/%20%C2%A1Hola%21%20Tengo%20una%20pregunta." target="_blank" rel="noopener" data-t="cta3">Message us on WhatsApp</a>
+</div>
+<p class="note" data-t="disc">Estimates only, for fixed-rate loans with equal monthly payments. Real offers depend on the lender, fees and your credit. General information, not financial or legal advice.</p>
+<script>
+const $=id=>document.getElementById(id), usd=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function pmt(P,apr,n){const r=apr/1200;return r===0?P/n:P*r/(1-Math.pow(1+r,-n))}
+function calc(){const P=Math.max(0,+$('amt').value||0),apr=Math.max(0,+$('apr').value||0),n=+$('term').value;
+ const p=pmt(P,apr,n);$('pay').textContent=usd(p);$('int').textContent=usd(p*n-P);$('tot').textContent=usd(p*n);
+ $('up').textContent=usd(pmt(P,apr+1,n))+'  (+'+usd(pmt(P,apr+1,n)-p)+')';
+ $('dn').textContent=apr>=1?usd(pmt(P,apr-1,n))+'  (−'+usd(p-pmt(P,apr-1,n))+')':'–';
+ let bal=P,r=apr/1200,years=[];for(let m=1;m<=n;m++){const i=bal*r,pr=p-i;bal-=pr;const y=Math.ceil(m/12)-1;years[y]=years[y]||{i:0,p:0};years[y].i+=i;years[y].p+=pr}
+ const mx=Math.max(...years.map(y=>y.i+y.p),1);$('bars').innerHTML=years.map((y,k)=>'<div title="Year '+(k+1)+'"><i style="height:'+(y.p/mx*110)+'px;background:#14623f"></i><i style="height:'+(y.i/mx*110)+'px;background:#e3a83b"></i></div>').join('')}
+document.querySelectorAll('.calc input,.calc select').forEach(i=>i.addEventListener('input',calc));calc();
+</script>
+</main>
+<footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a></footer>
+<script>
+const ES={"nav": "Blog", "nav2": "Mercados", "nav3": "Videos", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en español o inglés. Sin llamadas.", "cta3": "Escríbanos por WhatsApp", "disc": "Solo estimados, para préstamos a tasa fija con pagos mensuales iguales. Las ofertas reales dependen del prestamista, las comisiones y su crédito. Información general, no es asesoría financiera ni legal.", "h": "Calculadora de préstamos para negocios", "l": "Vea su pago mensual, el interés total y cuánto le cuesta un cambio de 1% en la tasa. Para préstamos, financiamiento de equipo o pagar una tarjeta de crédito del negocio.", "q1": "Cantidad ($)", "q2": "Tasa de interés (APR %)", "q3": "Plazo", "r1": "Pago mensual", "t1": "Interés total", "t2": "Total que paga", "t3": "Pago si la tasa fuera 1% más alta", "t4": "Pago si la tasa fuera 1% más baja", "k1": "Capital", "k2": "Interés", "k3": "· por año", "h2": "Qué revisar", "w1": "La tasa y el plazo importan tanto como la cantidad. Un préstamo más largo baja el pago mensual pero casi siempre cuesta más interés en total. Pida a cada prestamista el APR (incluye las comisiones) y si hay multa por pagar antes. Las tarjetas de crédito de negocio a menudo cobran 20% o más, así que pagarlas primero puede ahorrarle mucho.", "w2": "Las tasas se mueven con el mercado. Vea dónde están hoy en la <a href=\"/markets\">página de Mercados</a>. Para ver si un pago le cabe, planéelo mes a mes en el <a href=\"/#free-tool\">planificador de flujo de caja gratis</a>."};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
+let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+set(l);document.getElementById('lang').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
+</script>
+<a href="https://wa.me/15512458522?text=Hi%21%20I%20have%20a%20question%20for%20Cuccio%20%26%20Co.%20/%20%C2%A1Hola%21%20Tengo%20una%20pregunta." target="_blank" rel="noopener" aria-label="Message Cuccio &amp; Co. on WhatsApp" style="position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;font-weight:700;font-size:15px;padding:12px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+</body>
+</html>
