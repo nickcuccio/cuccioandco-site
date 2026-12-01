@@ -44,7 +44,7 @@ main.wide{max-width:1040px}
 </style>
 </head>
 <body>
-<header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/blog" data-t="nav">Blog</a> &nbsp; <a href="/markets" data-t="nav2">Markets</a> &nbsp; <a href="/videos" data-t="nav3">Videos</a></nav><button id="lang" type="button">ES</button></header>
+<header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/services" data-t="nav">Services</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><button id="lang" type="button">ES</button></header>
 <main><style>
 .tk{border:1px solid var(--rule);border-radius:18px;padding:20px 22px;margin:14px 0}
 .tk form{display:flex;gap:10px;flex-wrap:wrap}.tk input{flex:1;min-width:160px;font:inherit;font-size:20px;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border:2px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink)}
@@ -100,7 +100,7 @@ const q=new URLSearchParams(location.search).get('c');if(q){document.getElementB
 </script></main>
 <footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a></footer>
 <script>
-const ES={"nav": "Blog", "nav2": "Mercados", "nav3": "Videos", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en español o inglés. Sin llamadas.", "cta3": "Escríbanos por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "h": "Siga su pedido 📦", "l": "Como el rastreador de pizza, pero para sus cuentas. Escriba el código que le mandamos para ver dónde está su trabajo ahora mismo.", "go": "Buscar", "try": "¿Solo está mirando? Pruebe el código <b>DEMO</b>.", "q": "¿Preguntas sobre su pedido? Escríbanos por WhatsApp cuando quiera."};
+const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en español o inglés. Sin llamadas.", "cta3": "Escríbanos por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "h": "Siga su pedido 📦", "l": "Como el rastreador de pizza, pero para sus cuentas. Escriba el código que le mandamos para ver dónde está su trabajo ahora mismo.", "go": "Buscar", "try": "¿Solo está mirando? Pruebe el código <b>DEMO</b>.", "q": "¿Preguntas sobre su pedido? Escríbanos por WhatsApp cuando quiera."};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
