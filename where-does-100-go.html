@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Does $100 of Sales Go? Restaurant, Salon, Cleaning, Contractor | Cuccio &amp; Co.</title>
+<meta name="description" content="See how $100 of sales typically splits into costs and profit for a restaurant, barbershop, cleaning business or contractor. Interactive, English and Spanish.">
+<link rel="canonical" href="https://cuccioandco.com/where-does-100-go">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#e7f2ec,#14241c);--rule:light-dark(#cfe3d8,#25392f)}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.65 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14623f;padding:16px 20px;display:flex;align-items:center}
+header a{color:#fff;font-weight:800;text-decoration:none}
+header nav{display:inline;margin-left:18px}
+header nav a{font-weight:600;font-size:15px;opacity:.9}
+main{max-width:680px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px}
+h2{font-size:22px;margin:32px 0 6px}
+.lede{color:var(--soft);font-size:19px}
+a{color:var(--green)}
+.card{display:block;border:1px solid var(--rule);border-radius:14px;padding:20px 22px;margin:16px 0;text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:20px;color:var(--green)}
+.card span{color:var(--soft)}
+.box{background:var(--green2);border-radius:14px;padding:22px;margin-top:40px}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:13px 24px;border-radius:999px;text-decoration:none;margin-top:8px}
+.note{color:var(--soft);font-size:15px;margin-top:28px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:24px}
+#lang{margin-left:auto;background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:2px 12px;font:600 14px "Public Sans",sans-serif;cursor:pointer}
+main.wide{max-width:1040px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:16px}
+.panel{border:1px solid var(--rule);border-radius:14px;padding:12px;min-height:200px;overflow:hidden}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--green2);color:var(--green);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px}
+.vid{border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid.short iframe{aspect-ratio:9/16}
+.vid p{margin:10px 14px 14px;font-weight:600}
+.empty{border:2px dashed var(--rule);border-radius:14px;padding:28px;text-align:center;color:var(--soft)}
+.social a{margin-right:14px;font-weight:700}
+</style>
+</head>
+<body>
+<header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/blog" data-t="nav">Blog</a> &nbsp; <a href="/markets" data-t="nav2">Markets</a> &nbsp; <a href="/videos" data-t="nav3">Videos</a></nav><button id="lang" type="button">ES</button></header>
+<main><style>
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.picks button{border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;font:600 16px inherit;cursor:pointer}
+.picks button.on{background:#14623f;border-color:#14623f;color:#fff}
+.bill{display:flex;align-items:center;gap:14px;margin:4px 0 10px}
+.bill .b100{font-size:44px;font-weight:800;color:#14623f}
+.stack{display:flex;height:64px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:var(--green2)}
+.stack i{display:block;height:100%;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.parts{margin:14px 0 6px}
+.part{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:17px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.part.in{opacity:1;transform:none}
+.part .dot{width:16px;height:16px;border-radius:4px;flex:none}
+.part .amt{margin-left:auto;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+.part.pf{background:var(--green2);border-radius:10px;padding-left:10px;padding-right:10px;border:0;margin-top:6px}
+.part.pf .amt{color:#14623f;font-size:28px}
+.takeaway{font-weight:600;margin:10px 0}
+.src{font-size:14px;color:var(--soft)}.src li{margin:2px 0}
+</style>
+<h1 data-t="h">Where does $100 of sales go?</h1>
+<p class="lede" data-t="l">A customer pays you $100. How much do you actually keep? Pick a business and watch it split.</p>
+<div class="picks" id="pk"></div>
+<div class="bill"><span class="b100">$100</span><span data-t="in">in sales →</span></div>
+<div class="stack" id="st"></div>
+<div class="parts" id="pt"></div>
+<p class="takeaway" id="tk"></p>
+<p data-t="tx">Heads up: profit here is before the owner's income taxes. Set some aside with the <a href="/tax-calculator">tax set-aside calculator</a>.</p>
+<h2 data-t="q0">Is your $100 split different?</h2>
+<p data-t="q1">These are typical numbers, not yours. To see your real split, send us 3 months of bank statements for a <a href="https://cuccio.gumroad.com/l/money-checkup">Money Check-Up</a> ($149), or <a href="/cleanup">clean up your books</a> first if you're behind.</p>
+<div class="box">
+  <p data-t="cta1"><b>Want help getting your numbers in order?</b></p>
+  <p data-t="cta2">Message us on WhatsApp or email, in English or Spanish. No call needed.</p>
+  <a class="btn" href="https://wa.me/15512458522?text=Hi%21%20I%20have%20a%20question%20for%20Cuccio%20%26%20Co.%20/%20%C2%A1Hola%21%20Tengo%20una%20pregunta." target="_blank" rel="noopener" data-t="cta3">Message us on WhatsApp</a>
+</div>
+<p class="note" data-t="disc">Typical ranges from industry sources, rounded so each adds to $100. Every business is different. General information, not tax or financial advice.</p>
+<ul class="src"><li><a href="https://www.restaurant.org/research-and-media/research/restaurant-economic-insights/analysis-commentary/elevated-costs-continue-to-pressure-restaurant-profitability/" target="_blank" rel="noopener">National Restaurant Association: restaurant profitability</a></li><li><a href="https://www.zoomshift.com/blog/?p=6506" target="_blank" rel="noopener">ZoomShift: restaurant operating cost ranges</a></li><li><a href="https://www.joinhomebase.com/blog/salon-monthly-expenses" target="_blank" rel="noopener">Homebase: salon monthly expenses</a></li><li><a href="https://www.housecallpro.com/home-cleaning/templates-calculators/home-cleaning-labor-cost-calculator/" target="_blank" rel="noopener">Housecall Pro: home cleaning labor cost</a></li><li><a href="https://get.zenmaid.com/tools/profit-margin-calculator" target="_blank" rel="noopener">ZenMaid: cleaning business profit margin</a></li><li><a href="https://www.jlconline.com/?p=53834" target="_blank" rel="noopener">JLC: remodeler gross margin</a></li><li><a href="https://finehomebuilding.com/?p=480609" target="_blank" rel="noopener">Fine Homebuilding: anatomy of a project's price</a></li></ul>
+<script>
+(function(){
+const B={"restaurant": {"en": "Restaurant", "es": "Restaurante", "emoji": "🍽️", "parts": [["Food & drinks", "Comida y bebidas", 32, "#e3a83b"], ["Staff pay", "Sueldos", 35, "#5b8def"], ["Rent & utilities", "Renta y servicios", 10, "#9b6bd3"], ["Everything else (insurance, card fees, repairs, marketing)", "Todo lo demás (seguro, comisiones de tarjeta, reparaciones, publicidad)", 15, "#8a8f98"], ["Profit", "Ganancia", 8, "#14623f"]], "note": ["Many restaurants keep only 3 to 8 cents of profit per dollar.", "Muchos restaurantes se quedan con solo 3 a 8 centavos de ganancia por dólar."]}, "salon": {"en": "Barbershop / salon", "es": "Barbería / salón", "emoji": "💈", "parts": [["Staff pay & commissions", "Sueldos y comisiones", 48, "#5b8def"], ["Rent & utilities", "Renta y servicios", 12, "#9b6bd3"], ["Products & supplies", "Productos y materiales", 10, "#e3a83b"], ["Everything else (card fees, marketing, insurance, software)", "Todo lo demás (comisiones de tarjeta, publicidad, seguro, programas)", 18, "#8a8f98"], ["Profit", "Ganancia", 12, "#14623f"]], "note": ["Pay for the team is the biggest piece. A solo barber keeps a lot more.", "El pago del equipo es la parte más grande. Un barbero que trabaja solo se queda con mucho más."]}, "cleaning": {"en": "Cleaning business", "es": "Negocio de limpieza", "emoji": "🧽", "parts": [["Cleaner pay", "Pago de limpiadores", 55, "#5b8def"], ["Travel & vehicle", "Transporte y vehículo", 8, "#9b6bd3"], ["Supplies & laundry", "Productos y lavandería", 5, "#e3a83b"], ["Everything else (insurance, marketing, software, card fees)", "Todo lo demás (seguro, publicidad, programas, comisiones de tarjeta)", 12, "#8a8f98"], ["Profit", "Ganancia", 20, "#14623f"]], "note": ["Labor is the big lever. Keeping it under about half of sales protects profit.", "La mano de obra es la clave. Mantenerla por debajo de la mitad de las ventas protege la ganancia."]}, "contractor": {"en": "Contractor / remodeler", "es": "Contratista / remodelación", "emoji": "🔨", "parts": [["Your crew's pay", "Pago de su equipo", 25, "#5b8def"], ["Materials", "Materiales", 20, "#e3a83b"], ["Subcontractors", "Subcontratistas", 22, "#c8664a"], ["Overhead (truck, insurance, office, tools)", "Gastos generales (camión, seguro, oficina, herramientas)", 23, "#8a8f98"], ["Profit", "Ganancia", 10, "#14623f"]], "note": ["Overhead and profit together are often 30 to 35% of the price. Price too low and the profit disappears.", "Los gastos generales y la ganancia juntos suelen ser 30 a 35% del precio. Si cobra muy poco, la ganancia desaparece."]}};
+const es=()=>document.documentElement.lang==='es';let cur='restaurant',tm=[];
+const pk=document.getElementById('pk'),st=document.getElementById('st'),pt=document.getElementById('pt');
+function count(el,to){const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/800);el.textContent='$'+Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+function draw(){tm.forEach(clearTimeout);tm=[];const E=es(),b=B[cur];
+ pk.innerHTML=Object.entries(B).map(([k,v])=>'<button data-k="'+k+'" class="'+(k===cur?'on':'')+'">'+v.emoji+' '+(E?v.es:v.en)+'</button>').join('');
+ st.innerHTML=b.parts.map(p=>'<i style="background:'+p[3]+'" title="'+(E?p[1]:p[0])+'"></i>').join('');
+ pt.innerHTML=b.parts.map((p,i)=>'<div class="part'+(i===b.parts.length-1?' pf':'')+'"><span class="dot" style="background:'+p[3]+'"></span><span>'+(E?p[1]:p[0])+'</span><span class="amt">$0</span></div>').join('');
+ const bars=[...st.children],rows=[...pt.children];
+ requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach((x,i)=>x.style.width=b.parts[i][2]+'%')));
+ rows.forEach((r,i)=>tm.push(setTimeout(()=>{r.classList.add('in');count(r.querySelector('.amt'),b.parts[i][2])},150+i*220)));
+ const pf=b.parts[b.parts.length-1][2];
+ document.getElementById('tk').textContent=(E?'Típico: se queda con unos $'+pf+' de cada $100. ':'Typical: you keep about $'+pf+' of every $100. ')+b.note[E?1:0];}
+pk.addEventListener('click',e=>{const k=e.target.closest('button');if(k){cur=k.dataset.k;draw()}});
+document.getElementById('lang').addEventListener('click',()=>setTimeout(draw,0));
+draw();})();
+</script></main>
+<footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a></footer>
+<script>
+const ES={"nav": "Blog", "nav2": "Mercados", "nav3": "Videos", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en español o inglés. Sin llamadas.", "cta3": "Escríbanos por WhatsApp", "disc": "Rangos típicos de fuentes de cada industria, redondeados para sumar $100. Cada negocio es diferente. Información general, no es asesoría fiscal ni financiera.", "h": "¿A dónde se van $100 de ventas?", "l": "Un cliente le paga $100. ¿Cuánto se queda usted de verdad? Escoja un negocio y mire cómo se reparte.", "in": "en ventas →", "tx": "Ojo: esta ganancia es antes de los impuestos del dueño. Aparte una parte con la <a href=\"/tax-calculator\">calculadora de impuestos</a>.", "q0": "¿Sus $100 se reparten diferente?", "q1": "Estos son números típicos, no los suyos. Para ver su reparto real, mándenos 3 meses de estados de cuenta para una <a href=\"https://cuccio.gumroad.com/l/money-checkup\">Revisión de Dinero</a> ($149), o <a href=\"/cleanup\">limpie sus cuentas</a> primero si está atrasado."};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
+let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+set(l);document.getElementById('lang').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
+</script>
+<a href="https://wa.me/15512458522?text=Hi%21%20I%20have%20a%20question%20for%20Cuccio%20%26%20Co.%20/%20%C2%A1Hola%21%20Tengo%20una%20pregunta." target="_blank" rel="noopener" aria-label="Message Cuccio &amp; Co. on WhatsApp" style="position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;font-weight:700;font-size:15px;padding:12px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+</body>
+</html>

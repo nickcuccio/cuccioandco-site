@@ -200,6 +200,31 @@ document.getElementById('tipB').onclick=()=>{i=(i+1)%T.length;show()};
 document.getElementById('lang').addEventListener('click',()=>setTimeout(show,0));
 window.addEventListener('load',show);show();})();
 </script>
+<section class="band" id="taxcd" style="padding-top:14px;padding-bottom:0">
+  <div class="wrap" style="max-width:820px">
+    <a href="/tax-calculator" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;text-decoration:none;color:inherit;border-radius:16px;padding:16px 22px;background:linear-gradient(135deg,#14623f,#1d7d52);color:#fff">
+      <div style="font-size:30px;line-height:1">⏳</div>
+      <div style="flex:1;min-width:200px"><div style="font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85" id="cdH">Next estimated tax payment (IRS)</div>
+      <div style="font-size:19px;font-weight:700;margin-top:2px" id="cdD"></div></div>
+      <div style="display:flex;gap:8px" id="cdN"></div>
+    </a>
+    <p style="font-size:13px;opacity:.7;margin:6px 4px 0" id="cdX">For people who work for themselves. Tap to see how much to set aside.</p>
+  </div>
+</section>
+<script>
+(function(){const D=["2027-01-15","2027-04-15","2027-06-15","2027-09-15","2028-01-18"];
+const es=()=>document.documentElement.lang==='es';
+function nxt(){const now=Date.now();for(const d of D){const t=new Date(d+'T23:59:59-05:00').getTime();if(t>now)return [d,t]}return null}
+function box(n,l){return '<div style="text-align:center;background:rgba(255,255,255,.14);border-radius:10px;padding:6px 10px;min-width:56px"><div style="font-size:24px;font-weight:800;font-variant-numeric:tabular-nums">'+n+'</div><div style="font-size:11px;opacity:.85;text-transform:uppercase">'+l+'</div></div>'}
+function tick(){const E=es(),x=nxt(),H=document.getElementById('cdH');if(!x){document.getElementById('taxcd').style.display='none';return}
+ const ms=x[1]-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+ const dt=new Date(x[0]+'T12:00:00');
+ H.textContent=E?'Próximo pago de impuestos estimados (IRS)':'Next estimated tax payment (IRS)';
+ document.getElementById('cdD').textContent=dt.toLocaleDateString(E?'es-US':'en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ document.getElementById('cdN').innerHTML=box(d,E?'días':'days')+box(h,E?'horas':'hours')+box(m,E?'min':'min');
+ document.getElementById('cdX').textContent=E?'Para quienes trabajan por su cuenta. Toque para ver cuánto apartar.':'For people who work for themselves. Tap to see how much to set aside.'}
+document.getElementById('lang').addEventListener('click',()=>setTimeout(tick,0));tick();setInterval(tick,30000);})();
+</script>
 <section class="services band" id="services">
   <div class="wrap">
     <div class="intro">
