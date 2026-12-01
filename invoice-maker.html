@@ -111,7 +111,7 @@ const L={en:{inv:'INVOICE',bill:'Bill to',no:'Invoice #',date:'Date',due:'Due da
          es:{inv:'FACTURA',bill:'Cobrar a',no:'Factura #',date:'Fecha',due:'Vence',d:'Descripción',q:'Cant.',p:'Precio',a:'Monto',sub:'Subtotal',tax:'Impuesto',disc:'Descuento',tot:'Total a pagar'}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function addItem(d='',q=1,p=0){const w=document.createElement('div');w.className='item';
- w.innerHTML='<input placeholder="Description" class="d"><input type="number" min="0" step="0.25" class="q"><input type="number" min="0" step="0.01" class="p"><button type="button" aria-label="Remove">×</button>';
+ w.innerHTML='<input placeholder="Description" class="d" aria-label="Description"><input type="number" min="0" step="0.25" class="q" aria-label="Quantity"><input type="number" min="0" step="0.01" class="p" aria-label="Price"><button type="button" aria-label="Remove">×</button>';
  w.querySelector('.d').value=d;w.querySelector('.q').value=q;w.querySelector('.p').value=p;
  w.querySelector('button').onclick=()=>{w.remove();render()};w.querySelectorAll('input').forEach(i=>i.oninput=render);$('items').appendChild(w)}
 function money(v){const c=$('cur').value;return (c==='EUR'?'€':'$')+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+(c==='MXN'?' MXN':'')}
@@ -137,7 +137,7 @@ $('add').onclick=()=>{addItem();render()};$('print').onclick=()=>window.print();
 render();
 </script>
 </main>
-<footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="/standards">Our standards</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a><div class="langsel" id="langselWrap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><select id="langSel" aria-label="Language / Idioma"><option value="en">English (US)</option><option value="es">Español (EE. UU.)</option></select></div>
+<footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="/standards">Our standards</a> · <a href="/accessibility">Accessibility</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a><div class="langsel" id="langselWrap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><select id="langSel" aria-label="Language / Idioma"><option value="en">English (US)</option><option value="es">Español (EE. UU.)</option></select></div>
 <style>#lang{display:none!important}nav ul li:has(#lang){display:none!important}.langsel{display:inline-flex;align-items:center;gap:8px;margin:14px 8px 4px;padding:6px 10px;border:1px solid currentColor;border-radius:8px;opacity:.9}.langsel select{background:transparent!important;color:inherit!important;border:0!important;padding:0 2px!important;min-height:0!important;width:auto!important;font:inherit;font-size:14px!important;cursor:pointer;outline:none;box-shadow:none!important}.langsel select option{color:#111}</style>
 <script>(function(){const s=document.getElementById('langSel'),b=document.getElementById('lang');if(!s)return;
 const sync=()=>{s.value=document.documentElement.lang==='es'?'es':'en'};sync();
@@ -159,5 +159,6 @@ const T={en:['Contact','Start a project','Pick what you need','Email'],es:['Cont
 const L=()=>{const t=T[document.documentElement.lang==='es'?'es':'en'];document.querySelectorAll('[data-cf]').forEach(e=>e.textContent=t[+e.dataset.cf])};
 b.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)};document.addEventListener('click',e=>{if(!document.getElementById('cfab').contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}});
 L();new MutationObserver(L).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
+<script src="/a11y.js" defer></script>
 </body>
 </html>
