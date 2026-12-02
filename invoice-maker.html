@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#e7f2ec,#14241c);--rule:light-dark(#cfe3d8,#25392f)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#edf5ee,#14241c);--rule:light-dark(#e8ddcc,#25392f)}
 *{box-sizing:border-box}
 body{margin:0;font:18px/1.65 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:#14623f;padding:16px 20px;display:flex;align-items:center}
@@ -46,7 +46,7 @@ main.wide{max-width:1040px}
 <!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Cuccio &amp; Co."><meta property="og:title" content="Free Invoice Maker for Business (English &amp; Spanish) | Cuccio &amp; Co."><meta property="og:description" content="Make a free invoice in a minute and print it or save it as a PDF. No sign-up. Invoices for freelancers and businesses."><meta property="og:url" content="https://cuccioandco.com/invoice-maker"><meta property="og:image" content="https://cuccioandco.com/img/share/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Free Invoice Maker for Business (English &amp; Spanish) | Cuccio &amp; Co."><meta name="twitter:description" content="Make a free invoice in a minute and print it or save it as a PDF. No sign-up. Invoices for freelancers and businesses."><meta name="twitter:image" content="https://cuccioandco.com/img/share/default.jpg"><!--/og-->
 </head>
 <body>
-<div class="bankutil">Bookkeeping · Advisory · Capital · Real Estate · AI Consulting · Markets · Design</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/services" data-t="nav">Services</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><button id="lang" type="button">ES</button></header>
+<div class="bankutil">Hi, I'm Nicholas. Message me anytime on WhatsApp: (551) 245-8522</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/services" data-t="nav">Services</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><button id="lang" type="button">ES</button></header>
 <main class="wide"><style>
 .inv-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start;margin-top:18px}
 .form{border:1px solid var(--rule);border-radius:16px;padding:16px 18px}
@@ -102,9 +102,9 @@ Client address or email</textarea>
 <h2 data-t="h2">Tips for getting paid faster</h2>
 <p data-t="w1">Send the invoice the day the job is done. Put a clear due date and the ways to pay on every invoice. Keep track of who still owes you. If you send a lot of invoices, the <a href="https://cuccio.gumroad.com/l/money-kit">Business Money Kit</a> includes an Invoice &amp; Unpaid Bills Tracker that flags late payments in red.</p>
 <div class="box">
-  <p data-t="cta1"><b>Want help getting your numbers in order?</b></p>
-  <p data-t="cta2">Message us on WhatsApp or email, in your language. No call needed.</p>
-  <a class="btn" href="/start" data-t="cta3">Get started</a> <a href="https://wa.me/15512458522" target="_blank" rel="noopener" data-t="cta4" style="margin-left:10px">or message us on WhatsApp</a>
+  <p data-t="cta1"><b>Want a hand with your numbers?</b></p>
+  <p data-t="cta2">Send me a message on WhatsApp or email, in your language. No calls needed.</p>
+  <a class="btn" href="/start" data-t="cta3">Say hi</a> <a href="https://wa.me/15512458522" target="_blank" rel="noopener" data-t="cta4" style="margin-left:10px">or message me on WhatsApp</a>
 </div>
 <p class="note" data-t="disc">General information, not tax or legal advice. Check whether you need to charge sales tax on your products or services in your state.</p>
 <script>
@@ -150,7 +150,7 @@ s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return
  if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
 </footer>
 <script>
-const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Empezar", "cta4": "o escríbanos por WhatsApp", "disc": "Información general, no es asesoría fiscal ni legal. Revise si debe cobrar impuesto de ventas en su estado.", "h": "Hacer facturas gratis", "l": "Haga una factura limpia en un minuto y luego imprímala o guárdela como PDF. Gratis, sin registrarse. Lo que escribe no sale de su navegador.", "f1": "Nombre de su negocio", "f2": "Sus datos de contacto", "f3": "Cobrar a", "f4": "Factura #", "f5": "Moneda", "f6": "Fecha", "f7": "Vence en (días)", "f8": "Conceptos (descripción, cantidad, precio)", "add": "+ Agregar concepto", "f9": "Impuesto (%)", "f10": "Descuento ($)", "f11": "Notas / cómo pagar", "f12": "Idioma de la factura", "pr": "Imprimir o guardar como PDF", "h2": "Consejos para cobrar más rápido", "w1": "Envíe la factura el mismo día que termina el trabajo. Ponga una fecha de pago clara y las formas de pago en cada factura. Lleve control de quién le debe. Si envía muchas facturas, el <a href=\"https://cuccio.gumroad.com/l/money-kit\">kit de dinero para negocios</a> incluye un registro de facturas que marca en rojo los pagos atrasados."};
+const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere una mano con sus números?</b>", "cta2": "Mándeme un mensaje por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Saludar", "cta4": "o escríbame por WhatsApp", "disc": "Información general, no es asesoría fiscal ni legal. Revise si debe cobrar impuesto de ventas en su estado.", "h": "Hacer facturas gratis", "l": "Haga una factura limpia en un minuto y luego imprímala o guárdela como PDF. Gratis, sin registrarse. Lo que escribe no sale de su navegador.", "f1": "Nombre de su negocio", "f2": "Sus datos de contacto", "f3": "Cobrar a", "f4": "Factura #", "f5": "Moneda", "f6": "Fecha", "f7": "Vence en (días)", "f8": "Conceptos (descripción, cantidad, precio)", "add": "+ Agregar concepto", "f9": "Impuesto (%)", "f10": "Descuento ($)", "f11": "Notas / cómo pagar", "f12": "Idioma de la factura", "pr": "Imprimir o guardar como PDF", "h2": "Consejos para cobrar más rápido", "w1": "Envíe la factura el mismo día que termina el trabajo. Ponga una fecha de pago clara y las formas de pago en cada factura. Lleve control de quién le debe. Si envía muchas facturas, el <a href=\"https://cuccio.gumroad.com/l/money-kit\">kit de dinero para negocios</a> incluye un registro de facturas que marca en rojo los pagos atrasados."};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}

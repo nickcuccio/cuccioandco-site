@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#e7f2ec,#14241c);--rule:light-dark(#cfe3d8,#25392f)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#edf5ee,#14241c);--rule:light-dark(#e8ddcc,#25392f)}
 *{box-sizing:border-box}
 body{margin:0;font:18px/1.65 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:#14623f;padding:16px 20px;display:flex;align-items:center}
@@ -46,7 +46,7 @@ main.wide{max-width:1040px}
 <!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Cuccio &amp; Co."><meta property="og:title" content="Profit Margin &amp; Markup Calculator (Free) | Cuccio &amp; Co."><meta property="og:description" content="Free profit margin and markup calculator. Enter any two of cost, price, margin or markup to get the rest."><meta property="og:url" content="https://cuccioandco.com/margin-calculator"><meta property="og:image" content="https://cuccioandco.com/img/share/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Profit Margin &amp; Markup Calculator (Free) | Cuccio &amp; Co."><meta name="twitter:description" content="Free profit margin and markup calculator. Enter any two of cost, price, margin or markup to get the rest."><meta name="twitter:image" content="https://cuccioandco.com/img/share/default.jpg"><!--/og-->
 </head>
 <body>
-<div class="bankutil">Bookkeeping · Advisory · Capital · Real Estate · AI Consulting · Markets · Design</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/services" data-t="nav">Services</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><button id="lang" type="button">ES</button></header>
+<div class="bankutil">Hi, I'm Nicholas. Message me anytime on WhatsApp: (551) 245-8522</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/services" data-t="nav">Services</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><button id="lang" type="button">ES</button></header>
 <main><style>
 .calc{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;margin:18px 0}
 .calc label{display:block;margin:10px 0 2px;font-weight:600;font-size:16px}
@@ -81,9 +81,9 @@ table.ref{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}tabl
 <p data-t="w1">Margin is profit as a share of the price. Markup is profit as a share of your cost. Mixing them up is one of the most common pricing mistakes: a 30% markup only gives you a 23% margin.</p>
 <p data-t="w2">Need to include your time, overhead and card fees? Use the <a href="/pricing-calculator">What should I charge? calculator</a>, or see all <a href="/tools">tools</a>.</p>
 <div class="box">
-  <p data-t="cta1"><b>Want help getting your numbers in order?</b></p>
-  <p data-t="cta2">Message us on WhatsApp or email, in your language. No call needed.</p>
-  <a class="btn" href="/start" data-t="cta3">Get started</a> <a href="https://wa.me/15512458522" target="_blank" rel="noopener" data-t="cta4" style="margin-left:10px">or message us on WhatsApp</a>
+  <p data-t="cta1"><b>Want a hand with your numbers?</b></p>
+  <p data-t="cta2">Send me a message on WhatsApp or email, in your language. No calls needed.</p>
+  <a class="btn" href="/start" data-t="cta3">Say hi</a> <a href="https://wa.me/15512458522" target="_blank" rel="noopener" data-t="cta4" style="margin-left:10px">or message me on WhatsApp</a>
 </div>
 <p class="note" data-t="disc">General information, not financial or tax advice.</p>
 <script>
@@ -113,7 +113,7 @@ s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return
  if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
 </footer>
 <script>
-const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Empezar", "cta4": "o escríbanos por WhatsApp", "disc": "Información general, no es asesoría financiera ni fiscal.", "h": "Calculadora de margen y recargo", "l": "Llene dos casillas cualquiera. Calcula lo demás: su ganancia, su margen y su recargo.", "q1": "Costo ($)", "q2": "Precio ($)", "q3": "Margen (%)", "q4": "…o recargo (%)", "hint": "Consejo: escriba un costo y un margen para ver el precio que necesita.", "r1": "Precio", "r2": "Ganancia por venta", "r3": "Margen de ganancia", "r4": "Recargo sobre el costo", "h2": "Margen vs. recargo, tabla rápida", "th1": "Recargo", "th2": "Margen", "w1": "El margen es la ganancia como parte del precio. El recargo es la ganancia como parte de su costo. Confundirlos es uno de los errores de precio más comunes: un recargo de 30% solo le da un margen de 23%.", "w2": "¿Necesita incluir su tiempo, gastos fijos y comisiones? Use la <a href=\"/pricing-calculator\">calculadora ¿Cuánto debo cobrar?</a>, o vea todas las <a href=\"/tools\">herramientas</a>."};
+const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere una mano con sus números?</b>", "cta2": "Mándeme un mensaje por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Saludar", "cta4": "o escríbame por WhatsApp", "disc": "Información general, no es asesoría financiera ni fiscal.", "h": "Calculadora de margen y recargo", "l": "Llene dos casillas cualquiera. Calcula lo demás: su ganancia, su margen y su recargo.", "q1": "Costo ($)", "q2": "Precio ($)", "q3": "Margen (%)", "q4": "…o recargo (%)", "hint": "Consejo: escriba un costo y un margen para ver el precio que necesita.", "r1": "Precio", "r2": "Ganancia por venta", "r3": "Margen de ganancia", "r4": "Recargo sobre el costo", "h2": "Margen vs. recargo, tabla rápida", "th1": "Recargo", "th2": "Margen", "w1": "El margen es la ganancia como parte del precio. El recargo es la ganancia como parte de su costo. Confundirlos es uno de los errores de precio más comunes: un recargo de 30% solo le da un margen de 23%.", "w2": "¿Necesita incluir su tiempo, gastos fijos y comisiones? Use la <a href=\"/pricing-calculator\">calculadora ¿Cuánto debo cobrar?</a>, o vea todas las <a href=\"/tools\">herramientas</a>."};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}

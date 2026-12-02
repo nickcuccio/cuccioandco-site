@@ -3,20 +3,18 @@
   var M = {
     "/services": { en: "Services", es: "Servicios", groups: [
       { en: "Bookkeeping", es: "Contabilidad", links: [["/services", "Monthly Bookkeeping", "Contabilidad Mensual"], ["/cleanup", "Clean Up Your Books", "Ponga sus Libros al Día"], ["/start", "Get Started", "Empiece Aquí"]] },
-      { en: "AI Consulting", es: "Consultoría de IA", links: [["/automation", "AI Consulting & Roles", "Consultoría y Puestos de IA"], ["/ai-analyst-start", "Start Your AI Analyst", "Empiece su Analista de IA"], ["/ai-demo", "See AI at Work", "Vea la IA en Acción"]] },
       { en: "Grow", es: "Crezca", links: [["/advisory", "Advisory", "Consultoría"], ["/capital", "Capital & Loans", "Capital y Préstamos"], ["/real-estate", "Real Estate", "Bienes Raíces"]] },
       { en: "Design", es: "Diseño", links: [["/websites", "Websites", "Sitios Web"], ["/google-listing", "Google Listing", "Perfil de Google"], ["/translation", "Translation", "Traducción"]] }] },
     "/tools": { en: "Tools", es: "Herramientas", groups: [
       { en: "Calculators", es: "Calculadoras", links: [["/pricing-calculator", "Pricing Calculator", "Calculadora de Precios"], ["/margin-calculator", "Margin & Markup", "Margen y Recargo"], ["/loan-calculator", "Loan Calculator", "Calculadora de Préstamos"], ["/tax-calculator", "Tax Set-Aside", "Apartado para Impuestos"]] },
       { en: "Paperwork", es: "Papeleo", links: [["/invoice-maker", "Free Invoice Maker", "Facturas Gratis"], ["/get-paid", "Payment Reminders", "Recordatorios de Pago"], ["/1099-checker", "1099 Checker", "Revisor de 1099"]] },
-      { en: "Markets", es: "Mercados", links: [["/stock-market-tracker", "Live Stock Market Tracker", "Bolsa en Vivo"], ["/markets", "Markets Today", "Mercados Hoy"]] },
+      { en: "Markets", es: "Mercados", links: [["/stock-market-tracker", "Live Stock Market Tracker", "Bolsa en Vivo"], ["/markets", "Markets Today", "Mercados Hoy"], ["/ai-powered-trading", "AI & Trading", "IA y Trading"]] },
       { en: "Shop", es: "Tienda", links: [["/templates", "Excel Templates", "Plantillas de Excel"], ["/tools", "All Free Tools", "Todas las Herramientas Gratis"]] }] },
     "/learn": { en: "Learn", es: "Aprenda", groups: [
       { en: "Guides", es: "Guías", links: [["/tips", "All Guides", "Todas las Guías"], ["/1099-nec-guide-2026", "1099-NEC for 2026", "1099-NEC para 2026"], ["/new-jersey-sales-tax-basics", "NJ Sales Tax Basics", "Impuesto de Ventas de NJ"], ["/how-to-price-a-job", "How to Price a Job", "Cómo Poner Precio"]] },
-      { en: "AI Made Easy", es: "La IA, Fácil", links: [["/what-to-automate-in-your-business", "8 Jobs AI Can Do", "8 Tareas para la IA"], ["/is-ai-scary-working-with-a-person", "AI With a Person", "IA con una Persona"], ["/ai-powered-trading", "AI-Powered Trading", "Trading con IA"]] },
       { en: "Media", es: "Medios", links: [["/blog", "Blog", "Blog"], ["/videos", "Videos", "Videos"], ["/money-quiz", "Money Quiz", "Quiz de Dinero"], ["/dictionary", "Money Dictionary", "Diccionario"]] }] },
     "/companies": { en: "Companies", es: "Empresas", groups: [
-      { en: "The Cuccio & Co. Group", es: "El Grupo Cuccio & Co.", links: [["/services", "Cuccio Books", "Cuccio Books"], ["/automation", "Cuccio AI", "Cuccio AI"], ["/advisory", "Cuccio Advisory", "Cuccio Advisory"], ["/capital", "Cuccio Capital", "Cuccio Capital"]] },
+      { en: "The Cuccio & Co. Group", es: "El Grupo Cuccio & Co.", links: [["/services", "Cuccio Books", "Cuccio Books"], ["/advisory", "Cuccio Advisory", "Cuccio Advisory"], ["/capital", "Cuccio Capital", "Cuccio Capital"]] },
       { en: " ", es: " ", links: [["/real-estate", "Cuccio Properties", "Cuccio Properties"], ["/markets", "Cuccio Markets", "Cuccio Markets"], ["/websites", "Cuccio Studio", "Cuccio Studio"], ["/templates", "Cuccio Shop", "Cuccio Shop"]] },
       { en: "All", es: "Todas", links: [["/companies", "All Companies", "Todas las Empresas"]] }] }
   };

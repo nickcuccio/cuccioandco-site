@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#e7f2ec,#14241c);--rule:light-dark(#cfe3d8,#25392f)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#edf5ee,#14241c);--rule:light-dark(#e8ddcc,#25392f)}
 *{box-sizing:border-box}
 body{margin:0;font:18px/1.65 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:#14623f;padding:16px 20px;display:flex;align-items:center}
@@ -46,7 +46,7 @@ main.wide{max-width:1040px}
 <!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Cuccio &amp; Co."><meta property="og:title" content="Track Your Order | Cuccio &amp; Co."><meta property="og:description" content="See where your bookkeeping, website or translation order is right now. Enter your order code."><meta property="og:url" content="https://cuccioandco.com/track"><meta property="og:image" content="https://cuccioandco.com/img/share/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Track Your Order | Cuccio &amp; Co."><meta name="twitter:description" content="See where your bookkeeping, website or translation order is right now. Enter your order code."><meta name="twitter:image" content="https://cuccioandco.com/img/share/default.jpg"><!--/og-->
 </head>
 <body>
-<div class="bankutil">Bookkeeping · Advisory · Capital · Real Estate · AI Consulting · Markets · Design</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/services" data-t="nav">Services</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><button id="lang" type="button">ES</button></header>
+<div class="bankutil">Hi, I'm Nicholas. Message me anytime on WhatsApp: (551) 245-8522</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/services" data-t="nav">Services</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><button id="lang" type="button">ES</button></header>
 <main><style>
 .tk{border:1px solid var(--rule);border-radius:18px;padding:20px 22px;margin:14px 0}
 .tk form{display:flex;gap:10px;flex-wrap:wrap}.tk input{flex:1;min-width:160px;font:inherit;font-size:20px;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border:2px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink)}
@@ -76,9 +76,9 @@ main.wide{max-width:1040px}
 </div>
 <p data-t="q">Questions about your order? Message us on WhatsApp anytime.</p>
 <div class="box">
-  <p data-t="cta1"><b>Want help getting your numbers in order?</b></p>
-  <p data-t="cta2">Message us on WhatsApp or email, in your language. No call needed.</p>
-  <a class="btn" href="/start" data-t="cta3">Get started</a> <a href="https://wa.me/15512458522" target="_blank" rel="noopener" data-t="cta4" style="margin-left:10px">or message us on WhatsApp</a>
+  <p data-t="cta1"><b>Want a hand with your numbers?</b></p>
+  <p data-t="cta2">Send me a message on WhatsApp or email, in your language. No calls needed.</p>
+  <a class="btn" href="/start" data-t="cta3">Say hi</a> <a href="https://wa.me/15512458522" target="_blank" rel="noopener" data-t="cta4" style="margin-left:10px">or message me on WhatsApp</a>
 </div>
 <script>
 (function(){
@@ -111,7 +111,7 @@ s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return
  if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
 </footer>
 <script>
-const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Empezar", "cta4": "o escríbanos por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "h": "Siga su pedido", "l": "Como el rastreador de pizza, pero para sus cuentas. Escriba el código que le mandamos para ver dónde está su trabajo ahora mismo.", "go": "Buscar", "try": "¿Solo está mirando? Pruebe el código <b>DEMO</b>.", "q": "¿Preguntas sobre su pedido? Escríbanos por WhatsApp cuando quiera."};
+const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere una mano con sus números?</b>", "cta2": "Mándeme un mensaje por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Saludar", "cta4": "o escríbame por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "h": "Siga su pedido", "l": "Como el rastreador de pizza, pero para sus cuentas. Escriba el código que le mandamos para ver dónde está su trabajo ahora mismo.", "go": "Buscar", "try": "¿Solo está mirando? Pruebe el código <b>DEMO</b>.", "q": "¿Preguntas sobre su pedido? Escríbanos por WhatsApp cuando quiera."};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
