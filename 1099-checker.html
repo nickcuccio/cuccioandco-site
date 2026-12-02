@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1099 Checker: Who Needs a 1099-NEC for 2026? | Cuccio &amp; Co.</title>
+<meta name="description" content="List who you paid in 2026 and see who needs a 1099-NEC under the new $2,000 rule, who you need a W-9 from, and the New Jersey copy. In English and Spanish.">
+<link rel="canonical" href="https://cuccioandco.com/1099-checker">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#e7f2ec,#14241c);--rule:light-dark(#cfe3d8,#25392f)}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.65 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14623f;padding:16px 20px;display:flex;align-items:center}
+header a{color:#fff;font-weight:800;text-decoration:none}
+header nav{display:inline;margin-left:18px}
+header nav a{font-weight:600;font-size:15px;opacity:.9}
+main{max-width:680px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px}
+h2{font-size:22px;margin:32px 0 6px}
+.lede{color:var(--soft);font-size:19px}
+a{color:var(--green)}
+.card{display:block;border:1px solid var(--rule);border-radius:14px;padding:20px 22px;margin:16px 0;text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:20px;color:var(--green)}
+.card span{color:var(--soft)}
+.box{background:var(--green2);border-radius:14px;padding:22px;margin-top:40px}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:13px 24px;border-radius:999px;text-decoration:none;margin-top:8px}
+.note{color:var(--soft);font-size:15px;margin-top:28px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:24px}
+#lang{margin-left:auto;background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:2px 12px;font:600 14px "Public Sans",sans-serif;cursor:pointer}
+main.wide{max-width:1040px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:16px}
+.panel{border:1px solid var(--rule);border-radius:14px;padding:12px;min-height:200px;overflow:hidden}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--green2);color:var(--green);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px}
+.vid{border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid.short iframe{aspect-ratio:9/16}
+.vid p{margin:10px 14px 14px;font-weight:600}
+.empty{border:2px dashed var(--rule);border-radius:14px;padding:28px;text-align:center;color:var(--soft)}
+.social a{margin-right:14px;font-weight:700}
+</style>
+<style id="bankhdr">.bankutil{background:#0a2f1f;color:#cfe3d8;font-size:13px;padding:6px 20px}header{background:#fff!important;border-bottom:1px solid #e3ebe6}header a{color:#0d3f29!important}header nav a{color:#22302b!important;font-weight:600}header nav a:hover{color:#14623f!important}header #lang{color:#14623f!important;border-color:#14623f!important;background:none}footer{background:#0a2f1f!important;color:#cfe3d8!important}footer a{color:#cfe3d8!important}.bankleg{display:block;font-size:12px;color:#9fbcae;margin-top:8px}</style></head>
+<body>
+<div class="bankutil">Bookkeeping · Advisory · Capital · Real Estate · Markets · Design</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/services" data-t="nav">Services</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><button id="lang" type="button">ES</button></header>
+<main class="wide"><style>
+.calc{border:1px solid var(--rule);border-radius:16px;padding:18px 20px;margin:18px 0}
+.row{display:grid;grid-template-columns:1.1fr .8fr 1.6fr 1.1fr .6fr 34px;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--rule)}
+.row label{font-size:13px;color:var(--soft);font-weight:600}
+.row input,.row select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row .x{border:0;background:none;font-size:22px;color:var(--soft);cursor:pointer;padding:6px 0}
+.verdict{grid-column:1/-1;font-size:15px;font-weight:700;padding:6px 10px;border-radius:8px}
+.v-yes{background:#fde7df;color:#8a2a12}.v-no{background:var(--green2);color:var(--green)}.v-maybe{background:#fff4cc;color:#6b5200}
+.add{margin-top:12px;font:inherit;font-weight:700;border:2px solid var(--green);color:var(--green);background:none;border-radius:999px;padding:8px 16px;cursor:pointer}
+.sum{background:var(--green2);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:18px}
+.sum b{font-size:30px;color:var(--green)}
+@media(max-width:700px){.row{grid-template-columns:1fr 1fr}.row label:nth-of-type(3),.row label:nth-of-type(4){grid-column:1/-1}.row .x{grid-column:2;justify-self:end}}
+</style>
+<h1 data-t="h">1099 Checker: who needs a 1099-NEC?</h1>
+<p class="lede" data-t="l">List the helpers, subcontractors and freelancers you paid in 2026. See who needs a 1099-NEC and who you still need a W-9 from.</p>
+<div class="calc">
+<div id="rows"></div>
+<button class="add" id="add" type="button" data-t="add">+ Add a person</button>
+<div class="sum"><span data-t="s1">Forms to send:</span> <b id="cnt">0</b><br><span id="w9msg" style="font-size:16px"></span></div>
+</div>
+<p class="note" data-t="priv">Nothing you type here is saved or sent anywhere. It stays in your browser.</p>
+<h2 data-t="h2">The rules it checks</h2>
+<ul><li data-t="r1">For payments made in 2026, a 1099-NEC is needed when you paid one non-employee <b>$2,000 or more</b> for services in the year.</li>
+<li data-t="r2">Payments by credit card or a payment app are usually reported by the card company or app on a 1099-K, so you don't count them.</li>
+<li data-t="r3">Most corporations (including LLCs taxed as S or C corps) don't get one.</li>
+<li data-t="r4">Due to the IRS and to each person by <b>February 1, 2027</b>. New Jersey wants a copy for payments of $1,000 or more by February 15, 2027.</li></ul>
+<p data-t="more">Full details in the <a href="/1099-nec-guide-2026">1099-NEC guide</a>. Want a list that keeps itself? The <a href="https://cuccio.gumroad.com/l/year-end-kit">Close Out Your Year Kit</a> has a contractor sheet that flags everyone at $2,000 or more.</p>
+<div class="box">
+  <p data-t="cta1"><b>Want help getting your numbers in order?</b></p>
+  <p data-t="cta2">Message us on WhatsApp or email, in your language. No call needed.</p>
+  <a class="btn" href="/start" data-t="cta3">Get started</a> <a href="https://wa.me/15512458522?text=Hi%21%20I%20have%20a%20question%20for%20Cuccio%20%26%20Co.%20/%20%C2%A1Hola%21%20Tengo%20una%20pregunta." target="_blank" rel="noopener" data-t="cta4" style="margin-left:10px">or message us on WhatsApp</a>
+</div>
+<p class="note" data-t="disc">General information, not tax advice. Special cases (like payments to lawyers) have their own rules.</p>
+<script>
+const T={en:{name:"Name",paid:"Paid in 2026 ($)",how:"How you paid",who:"They are",w9:"W-9?",cash:"Cash, check or bank transfer",card:"Card or payment app",mix:"Some of each",per:"A person or LLC",corp:"A corporation",yes:"Yes",no:"No",
+ vy:"Needs a 1099-NEC",vn:"No 1099-NEC needed",vm:"Needs a 1099-NEC only if the cash, check and bank part alone is $2,000 or more",vnj:"No federal form, but New Jersey wants a copy ($1,000 or more)",vc:"Usually no 1099-NEC for corporations",w9need:n=>n?`Ask for a W-9 from ${n} ${n>1?'people':'person'} before January.`:"",ph:"e.g. Carlos (helper)"},
+ es:{name:"Nombre",paid:"Pagado en 2026 ($)",how:"Cómo pagó",who:"Es",w9:"¿W-9?",cash:"Efectivo, cheque o transferencia",card:"Tarjeta o app de pagos",mix:"Un poco de cada uno",per:"Una persona o LLC",corp:"Una corporación",yes:"Sí",no:"No",
+ vy:"Necesita un 1099-NEC",vn:"No necesita 1099-NEC",vm:"Necesita 1099-NEC solo si lo pagado en efectivo, cheque o transferencia llega a $2,000 o más",vnj:"Sin formulario federal, pero Nueva Jersey pide una copia ($1,000 o más)",vc:"Normalmente las corporaciones no reciben 1099-NEC",w9need:n=>n?`Pida el W-9 a ${n} ${n>1?'personas':'persona'} antes de enero.`:"",ph:"ej. Carlos (ayudante)"}};
+const L=()=>document.documentElement.lang==='es'?'es':'en';
+let data=[{n:'',a:2400,h:'cash',w:'per',w9:'no'},{n:'',a:1500,h:'cash',w:'per',w9:'yes'}];
+function draw(){const t=T[L()],R=document.getElementById('rows');R.innerHTML='';
+ data.forEach((d,i)=>{const r=document.createElement('div');r.className='row';
+  const sel=(k,opts)=>`<select data-k="${k}">${opts.map(o=>`<option value="${o}"${d[k]===o?' selected':''}>${t[o]}</option>`).join('')}</select>`;
+  r.innerHTML=`<label>${t.name}<input data-k="n" value="${d.n.replace(/"/g,'&quot;')}" placeholder="${t.ph}"></label><label>${t.paid}<input data-k="a" type="number" min="0" step="1" value="${d.a}"></label><label>${t.how}${sel('h',['cash','card','mix'])}</label><label>${t.who}${sel('w',['per','corp'])}</label><label>${t.w9}${sel('w9',['yes','no'])}</label><button class="x" type="button" aria-label="Remove">×</button><div class="verdict"></div>`;
+  r.querySelectorAll('[data-k]').forEach(e=>e.addEventListener('input',()=>{d[e.dataset.k]=e.dataset.k==='a'?(parseFloat(e.value)||0):e.value;verdicts()}));
+  r.querySelector('.x').onclick=()=>{data.splice(i,1);draw()};R.appendChild(r)});verdicts()}
+function verdicts(){const t=T[L()];let c=0,w=0;
+ document.querySelectorAll('#rows .row').forEach((r,i)=>{const d=data[i],v=r.querySelector('.verdict');let cls,txt;
+  if(d.w==='corp'){cls='v-no';txt=t.vc}
+  else if(d.h==='card'){cls='v-no';txt=t.vn}
+  else if(d.a>=2000&&d.h==='mix'){cls='v-maybe';txt=t.vm;if(d.w9==='no')w++}
+  else if(d.a>=2000){cls='v-yes';txt=t.vy;c++;if(d.w9==='no')w++}
+  else if(d.a>=1000){cls='v-maybe';txt=t.vnj;if(d.w9==='no')w++}
+  else{cls='v-no';txt=t.vn}
+  v.className='verdict '+cls;v.textContent=txt});
+ document.getElementById('cnt').textContent=c;document.getElementById('w9msg').textContent=t.w9need(w)}
+document.getElementById('add').onclick=()=>{data.push({n:'',a:0,h:'cash',w:'per',w9:'no'});draw()};
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+draw();
+</script>
+</main>
+<footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="/standards">Our standards</a> · <a href="/accessibility">Accessibility</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a><div class="langsel" id="langselWrap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><select id="langSel" aria-label="Language / Idioma"><option value="en">English (US)</option><option value="es">Español (EE. UU.)</option><option value="ko">한국어</option><option value="pl">Polski</option><option value="ar">العربية</option></select></div>
+<style>#lang{display:none!important}nav ul li:has(#lang){display:none!important}.langsel{display:inline-flex;align-items:center;gap:8px;margin:14px 8px 4px;padding:6px 10px;border:1px solid currentColor;border-radius:8px;opacity:.9}.langsel select{background:transparent!important;color:inherit!important;border:0!important;padding:0 2px!important;min-height:0!important;width:auto!important;font:inherit;font-size:14px!important;cursor:pointer;outline:none;box-shadow:none!important}.langsel select option{color:#111}</style>
+<script>(function(){const s=document.getElementById('langSel'),b=document.getElementById('lang');if(!s)return;
+const L=()=>{const l=(document.documentElement.lang||'en').slice(0,2);return ['es','ko','pl','ar'].includes(l)?l:'en'};const sync=()=>{s.value=L()};sync();
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return;
+ if(want==='ko'){location.href='/korean-bookkeeping';return}if(want==='pl'){location.href='/ksiegowosc-po-polsku';return}if(want==='ar'){location.href='/arabic-bookkeeping';return}
+ if(cur==='ko'||cur==='pl'||cur==='ar'){try{localStorage.setItem('lang',want)}catch(e){}location.href=want==='es'?'/contabilidad-en-espanol':'/';return}
+ if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
+</footer>
+<script>
+const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Empezar", "cta4": "o escríbanos por WhatsApp", "disc": "Información general, no es asesoría de impuestos. Casos especiales (como pagos a abogados) tienen sus propias reglas.", "h": "Revisor de 1099: ¿quién necesita un 1099-NEC?", "l": "Anote a los ayudantes, subcontratistas e independientes que le cobraron en 2026. Vea quién necesita un 1099-NEC y a quién todavía le falta pedirle el W-9.", "add": "+ Agregar una persona", "s1": "Formularios para mandar:", "priv": "Nada de lo que escribe aquí se guarda ni se envía. Se queda en su navegador.", "h2": "Las reglas que revisa", "r1": "Por los pagos hechos en 2026, se necesita un 1099-NEC cuando le pagó a una persona que no es empleado <b>$2,000 o más</b> por servicios en el año.", "r2": "Los pagos con tarjeta o app de pagos normalmente los reporta la compañía de la tarjeta o la app en un 1099-K, así que no se cuentan.", "r3": "La mayoría de las corporaciones (incluidas las LLC que pagan como S corp o C corp) no lo reciben.", "r4": "Vence ante el IRS y para cada persona el <b>1 de febrero de 2027</b>. Nueva Jersey pide una copia por pagos de $1,000 o más antes del 15 de febrero de 2027.", "more": "Todos los detalles en la <a href=\"/1099-nec-guide-2026\">guía del 1099-NEC</a>. ¿Quiere una lista que se lleve sola? El <a href=\"https://cuccio.gumroad.com/l/year-end-kit\">kit para cerrar el año</a> tiene una hoja de contratistas que marca a todos los que llegan a $2,000 o más."};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
+let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+set(l);document.getElementById('lang').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
+</script>
+<div id="cfab"><div id="cfabm" hidden><a href="/start"><b data-cf="1">Start a project</b><span data-cf="2">Pick what you need</span></a><a href="https://wa.me/15512458522?text=Hi%21%20I%20have%20a%20question%20for%20Cuccio%20%26%20Co." target="_blank" rel="noopener"><b>WhatsApp</b><span>551-245-8522</span></a><a href="mailto:nick@cuccioandco.com"><b data-cf="3">Email</b><span>nick@cuccioandco.com</span></a></div><button type="button" id="cfabb" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span data-cf="0">Contact</span></button></div>
+<style>#cfab{position:fixed;right:18px;bottom:18px;z-index:50;font-family:inherit}#cfabb{display:flex;align-items:center;gap:8px;background:#0d3f29;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:600 15px inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}#cfabb:hover{background:#14623f}#cfabm{position:absolute;right:0;bottom:56px;width:250px;background:#fff;color:#11181c;border:1px solid #dde7e2;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.18);overflow:hidden}#cfabm a{display:block;padding:12px 16px;text-decoration:none;color:inherit;border-top:1px solid #eef3f0}#cfabm a:first-child{border-top:0}#cfabm a:hover{background:#f4f8f6}#cfabm b{display:block;font-size:15px}#cfabm span{font-size:13px;color:#4a5a55}</style>
+<script>(function(){const b=document.getElementById('cfabb'),m=document.getElementById('cfabm');
+const T={en:['Contact','Start a project','Pick what you need','Email'],es:['Contacto','Empezar un proyecto','Escoja lo que necesita','Correo']};
+const L=()=>{const t=T[document.documentElement.lang==='es'?'es':'en'];document.querySelectorAll('[data-cf]').forEach(e=>e.textContent=t[+e.dataset.cf])};
+b.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)};document.addEventListener('click',e=>{if(!document.getElementById('cfab').contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}});
+L();new MutationObserver(L).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
+<script src="/a11y.js" defer></script>
+</body>
+</html>
