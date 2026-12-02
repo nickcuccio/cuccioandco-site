@@ -29,7 +29,7 @@
   var css = ".slogan{font-weight:800;letter-spacing:.01em;margin:0 0 10px;min-height:1.4em;transition:opacity .4s}" +
     ".slogan.fade{opacity:0}@media (prefers-reduced-motion:reduce){.slogan{transition:none}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-  var els = document.querySelectorAll(".slogan"), i = 0;
+  var els = document.querySelectorAll(".slogan"), i = /automation|ai-/.test(location.pathname) ? S.en.indexOf("AI Made Easy.") : 0;
   function lang() { return document.documentElement.lang === "es" ? "es" : "en"; }
   function show() { var t = S[lang()][i % S.en.length]; els.forEach(function (e) { e.textContent = t; }); }
   show();

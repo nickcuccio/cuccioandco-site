@@ -62,7 +62,7 @@ main.wide{max-width:1040px}
 .again{margin-top:12px}
 @media (prefers-reduced-motion:reduce){.bub{animation:none}}
 </style>
-<p class="note" data-t="kick" style="margin:0 0 6px">Cuccio AI · Demo</p>
+<p class="note" data-t="kick" style="margin:0 0 6px">Cuccio AI · AI Made Easy</p>
 <h1 data-t="h">See AI at work</h1>
 <p class="lede" data-t="l">Pick a role, a question and a language. See the kind of reply your customers or you would get. Every setup is built and checked by Nicholas.</p>
 <div class="demo">
@@ -113,7 +113,7 @@ s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return
  if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
 </footer>
 <script>
-const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Empezar", "cta4": "o escríbanos por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "kick": "Cuccio AI · Demostración", "h": "Vea la IA en acción", "l": "Escoja un puesto, una pregunta y un idioma. Vea el tipo de respuesta que recibirían sus clientes o usted. Cada instalación la hace y la revisa Nicholas.", "p1": "1. Puesto", "p2": "2. Pregunta", "p3": "3. Idioma de la respuesta", "nt": "Estas son respuestas de muestra escritas para mostrar cómo funciona cada puesto, con negocios y números de ejemplo. Su instalación usa sus propios precios, horarios y datos.", "more": "¿Le gusta? <a href=\"/automation\">Vea los puestos y precios</a> o <a href=\"/ai-analyst-start\">empiece con el Analista de IA</a>."};
+const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Empezar", "cta4": "o escríbanos por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "kick": "Cuccio AI · La IA, Fácil", "h": "Vea la IA en acción", "l": "Escoja un puesto, una pregunta y un idioma. Vea el tipo de respuesta que recibirían sus clientes o usted. Cada instalación la hace y la revisa Nicholas.", "p1": "1. Puesto", "p2": "2. Pregunta", "p3": "3. Idioma de la respuesta", "nt": "Estas son respuestas de muestra escritas para mostrar cómo funciona cada puesto, con negocios y números de ejemplo. Su instalación usa sus propios precios, horarios y datos.", "more": "¿Le gusta? <a href=\"/automation\">Vea los puestos y precios</a> o <a href=\"/ai-analyst-start\">empiece con el Analista de IA</a>."};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
