@@ -11,6 +11,9 @@
       "Getting Paid Made Easy.",
       "AI Does the Work. You Work With a Person.",
       "Every Dollar, Accounted For.",
+      "Good Books. Good Business.",
+      "The Future Is Autonomous.",
+      "Pre-Automated From Day One.",
       "Your Business, In Your Language."
     ],
     es: [
@@ -23,6 +26,9 @@
       "Cobrar, Fácil.",
       "La IA Hace el Trabajo. Usted Trabaja con una Persona.",
       "Cada Dólar, en su Lugar.",
+      "Buenos Libros. Buen Negocio.",
+      "El Futuro Es Autónomo.",
+      "Pre-Automatizado Desde el Primer Día.",
       "Su Negocio, en su Idioma."
     ]
   };
