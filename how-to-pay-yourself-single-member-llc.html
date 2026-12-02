@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Pay Yourself From a Single-Member LLC (Owner's Draw) | Cuccio & Co.</title>
+<meta name="description" content="Most one-owner LLCs pay the owner with an owner's draw, not payroll. See how draws work, how taxes work (15.3% self-employment tax) and when a salary makes sense.">
+<link rel="canonical" href="https://cuccioandco.com/how-to-pay-yourself-single-member-llc">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#e7f2ec,#14241c);--rule:light-dark(#cfe3d8,#25392f)}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.65 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14623f;padding:16px 20px;display:flex;align-items:center}
+header a{color:#fff;font-weight:800;text-decoration:none}
+header nav{display:inline;margin-left:18px}
+header nav a{font-weight:600;font-size:15px;opacity:.9}
+main{max-width:680px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px}
+h2{font-size:22px;margin:32px 0 6px}
+.lede{color:var(--soft);font-size:19px}
+a{color:var(--green)}
+.card{display:block;border:1px solid var(--rule);border-radius:14px;padding:20px 22px;margin:16px 0;text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:20px;color:var(--green)}
+.card span{color:var(--soft)}
+.box{background:var(--green2);border-radius:14px;padding:22px;margin-top:40px}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:13px 24px;border-radius:999px;text-decoration:none;margin-top:8px}
+.note{color:var(--soft);font-size:15px;margin-top:28px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:24px}
+#lang{margin-left:auto;background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:2px 12px;font:600 14px "Public Sans",sans-serif;cursor:pointer}
+main.wide{max-width:1040px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:16px}
+.panel{border:1px solid var(--rule);border-radius:14px;padding:12px;min-height:200px;overflow:hidden}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--green2);color:var(--green);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px}
+.vid{border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid.short iframe{aspect-ratio:9/16}
+.vid p{margin:10px 14px 14px;font-weight:600}
+.empty{border:2px dashed var(--rule);border-radius:14px;padding:28px;text-align:center;color:var(--soft)}
+.social a{margin-right:14px;font-weight:700}
+</style>
+<style id="bankhdr">.bankutil{background:#0a2f1f;color:#cfe3d8;font-size:13px;padding:6px 20px}header{background:#fff!important;border-bottom:1px solid #e3ebe6}header a{color:#0d3f29!important}header nav a{color:#22302b!important;font-weight:600}header nav a:hover{color:#14623f!important}header #lang{color:#14623f!important;border-color:#14623f!important;background:none}footer{background:#0a2f1f!important;color:#cfe3d8!important}footer a{color:#cfe3d8!important}.bankleg{display:block;font-size:12px;color:#9fbcae;margin-top:8px}</style></head>
+<body>
+<div class="bankutil">Bookkeeping · Websites · Translation</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/services" data-t="nav">Services</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><button id="lang" type="button">ES</button></header>
+<main><style>.t{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}.t th,.t td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}.t th{background:var(--green2)}.t td:first-child{white-space:nowrap}@media(max-width:560px){.t td:first-child{white-space:normal}}.tldr{border-left:4px solid var(--green);padding:6px 16px;margin:18px 0;background:var(--green2);border-radius:0 10px 10px 0}</style>
+<p class="note" data-t="kick" style="margin:0 0 6px">Guide · 4 min read</p>
+<h1 data-t="h">How do you pay yourself from a single-member LLC?</h1>
+<p class="lede" data-t="l">You formed an LLC. Money is coming in. Now how do you actually get paid? For most one-owner LLCs, the answer is simpler than you think.</p>
+<div class="tldr" data-t="tl"><b>Quick answer:</b> with a one-owner LLC taxed the default way, you don't put yourself on payroll. You move money from the business account to your personal account. That's called an <b>owner's draw</b>. You pay tax on the business profit, not on the draws.</div>
+<h2 data-t="h2a">How the IRS sees a one-owner LLC</h2>
+<p data-t="p1">By default, the IRS treats a single-member LLC as "disregarded" for income tax. That means the business doesn't file its own income tax return. Its profit goes on the owner's personal return, usually on Schedule C, the same as a sole proprietor.</p>
+<p data-t="p2">Because of that, you're not an employee of your own LLC. There's no paycheck. You take draws whenever it makes sense.</p>
+<h2 data-t="h2b">How an owner's draw works</h2>
+<p data-t="p3">1. Keep a separate business bank account (if you don't yet, <a href="/tips-separate-business-account">here's why it matters</a>).<br>2. Transfer money to your personal account when you need it.<br>3. Label it "owner's draw" in your books. It is not a business expense, so it doesn't lower your profit.</p>
+<h2 data-t="h2c">What about taxes?</h2>
+<p data-t="p4">You owe tax on the <b>profit</b> of the business, whether you take it out or leave it in the account. On top of income tax, owners pay self-employment tax, which covers Social Security and Medicare. The IRS rate is 15.3%: 12.4% for Social Security and 2.9% for Medicare. It kicks in when net earnings from self-employment are $400 or more.</p>
+<p data-t="p5">Since no one withholds tax from your draws, many owners set money aside every month and make estimated tax payments. Our <a href="/tax-calculator">tax set-aside calculator</a> shows how much to put away.</p>
+<h2 data-t="h2d">When does a salary make sense?</h2>
+<p data-t="p6">An LLC can choose to be taxed as a corporation instead (by filing Form 8832, or electing S corporation status). Then you would pay yourself a salary through payroll. Some owners do this once profit gets large enough to save on taxes. It adds paperwork and cost, so it's a decision to make with a tax professional, not on a guess.</p>
+<h2 data-t="h2e">The habit that makes it easy</h2>
+<p data-t="p7">Pick a day each month. Look at your profit, set aside the tax share, then take your draw from what's left. Clean monthly books make this a five-minute job. <a href="/services">Our monthly bookkeeping</a> gives you that number every month.</p>
+<div class="box">
+  <p data-t="cta1"><b>Want help getting your numbers in order?</b></p>
+  <p data-t="cta2">Message us on WhatsApp or email, in your language. No call needed.</p>
+  <a class="btn" href="/start" data-t="cta3">Get started</a> <a href="https://wa.me/15512458522?text=Hi%21%20I%20have%20a%20question%20for%20Cuccio%20%26%20Co.%20/%20%C2%A1Hola%21%20Tengo%20una%20pregunta." target="_blank" rel="noopener" data-t="cta4" style="margin-left:10px">or message us on WhatsApp</a>
+</div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I pay myself from a single-member LLC?", "acceptedAnswer": {"@type": "Answer", "text": "If the LLC is taxed the default way, you take an owner's draw: a transfer from the business account to your personal account. It is not payroll and not a business expense."}}, {"@type": "Question", "name": "Do I pay tax on owner's draws?", "acceptedAnswer": {"@type": "Answer", "text": "You pay tax on the business profit, not on the draws themselves. That includes income tax and self-employment tax (15.3%) on net earnings of $400 or more."}}]}</script></main>
+<footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="/standards">Our standards</a> · <a href="/accessibility">Accessibility</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a><div class="langsel" id="langselWrap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><select id="langSel" aria-label="Language / Idioma"><option value="en">English (US)</option><option value="es">Español (EE. UU.)</option><option value="ko">한국어</option><option value="pl">Polski</option></select></div>
+<style>#lang{display:none!important}nav ul li:has(#lang){display:none!important}.langsel{display:inline-flex;align-items:center;gap:8px;margin:14px 8px 4px;padding:6px 10px;border:1px solid currentColor;border-radius:8px;opacity:.9}.langsel select{background:transparent!important;color:inherit!important;border:0!important;padding:0 2px!important;min-height:0!important;width:auto!important;font:inherit;font-size:14px!important;cursor:pointer;outline:none;box-shadow:none!important}.langsel select option{color:#111}</style>
+<script>(function(){const s=document.getElementById('langSel'),b=document.getElementById('lang');if(!s)return;
+const L=()=>{const l=(document.documentElement.lang||'en').slice(0,2);return ['es','ko','pl'].includes(l)?l:'en'};const sync=()=>{s.value=L()};sync();
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return;
+ if(want==='ko'){location.href='/korean-bookkeeping';return}if(want==='pl'){location.href='/ksiegowosc-po-polsku';return}
+ if(cur==='ko'||cur==='pl'){try{localStorage.setItem('lang',want)}catch(e){}location.href=want==='es'?'/contabilidad-en-espanol':'/';return}
+ if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
+</footer>
+<script>
+const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Empezar", "cta4": "o escríbanos por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "kick": "Guía · 4 min de lectura", "h": "¿Cómo se paga a sí mismo desde una LLC de un solo dueño?", "l": "Formó una LLC. Está entrando dinero. ¿Ahora cómo se paga? Para la mayoría de las LLC de un dueño, la respuesta es más sencilla de lo que cree.", "tl": "<b>Respuesta rápida:</b> con una LLC de un dueño que paga impuestos de la forma normal, usted no se pone en nómina. Pasa dinero de la cuenta del negocio a su cuenta personal. Eso se llama <b>retiro del dueño</b> (owner's draw). Usted paga impuestos sobre la ganancia del negocio, no sobre los retiros.", "h2a": "Cómo ve el IRS una LLC de un dueño", "p1": "Por defecto, el IRS trata a una LLC de un solo miembro como \"ignorada\" (disregarded) para el impuesto sobre la renta. Eso quiere decir que el negocio no presenta su propia declaración de impuestos. Su ganancia va en la declaración personal del dueño, normalmente en el Anexo C (Schedule C), igual que un negocio propio.", "p2": "Por eso, usted no es empleado de su propia LLC. No hay cheque de pago. Hace retiros cuando le conviene.", "h2b": "Cómo funciona un retiro del dueño", "p3": "1. Tenga una cuenta de banco separada para el negocio (si aún no la tiene, <a href=\"/tips-separate-business-account\">aquí le explicamos por qué importa</a>).<br>2. Pase dinero a su cuenta personal cuando lo necesite.<br>3. Anótelo como \"retiro del dueño\" en sus libros. No es un gasto del negocio, así que no baja su ganancia.", "h2c": "¿Y los impuestos?", "p4": "Usted debe impuestos sobre la <b>ganancia</b> del negocio, la saque o la deje en la cuenta. Además del impuesto sobre la renta, los dueños pagan el impuesto de trabajo por cuenta propia, que cubre el Seguro Social y Medicare. La tasa del IRS es 15.3%: 12.4% para el Seguro Social y 2.9% para Medicare. Aplica cuando las ganancias netas por cuenta propia son de $400 o más.", "p5": "Como nadie le retiene impuestos de sus retiros, muchos dueños apartan dinero cada mes y hacen pagos estimados. Nuestra <a href=\"/tax-calculator\">calculadora para apartar impuestos</a> le muestra cuánto guardar.", "h2d": "¿Cuándo conviene un salario?", "p6": "Una LLC puede escoger pagar impuestos como corporación (presentando el Formulario 8832, o eligiendo ser corporación S). Entonces usted se pagaría un salario por nómina. Algunos dueños lo hacen cuando la ganancia es lo bastante grande para ahorrar impuestos. Agrega trámites y costos, así que es una decisión para tomar con un profesional de impuestos, no a ciegas.", "h2e": "El hábito que lo hace fácil", "p7": "Escoja un día cada mes. Mire su ganancia, aparte la parte de impuestos y luego haga su retiro con lo que queda. Con libros mensuales limpios, esto toma cinco minutos. <a href=\"/services\">Nuestra contabilidad mensual</a> le da ese número cada mes."};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
+let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+set(l);document.getElementById('lang').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
+</script>
+<div id="cfab"><div id="cfabm" hidden><a href="/start"><b data-cf="1">Start a project</b><span data-cf="2">Pick what you need</span></a><a href="https://wa.me/15512458522?text=Hi%21%20I%20have%20a%20question%20for%20Cuccio%20%26%20Co." target="_blank" rel="noopener"><b>WhatsApp</b><span>551-245-8522</span></a><a href="mailto:nick@cuccioandco.com"><b data-cf="3">Email</b><span>nick@cuccioandco.com</span></a></div><button type="button" id="cfabb" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span data-cf="0">Contact</span></button></div>
+<style>#cfab{position:fixed;right:18px;bottom:18px;z-index:50;font-family:inherit}#cfabb{display:flex;align-items:center;gap:8px;background:#0d3f29;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:600 15px inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}#cfabb:hover{background:#14623f}#cfabm{position:absolute;right:0;bottom:56px;width:250px;background:#fff;color:#11181c;border:1px solid #dde7e2;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.18);overflow:hidden}#cfabm a{display:block;padding:12px 16px;text-decoration:none;color:inherit;border-top:1px solid #eef3f0}#cfabm a:first-child{border-top:0}#cfabm a:hover{background:#f4f8f6}#cfabm b{display:block;font-size:15px}#cfabm span{font-size:13px;color:#4a5a55}</style>
+<script>(function(){const b=document.getElementById('cfabb'),m=document.getElementById('cfabm');
+const T={en:['Contact','Start a project','Pick what you need','Email'],es:['Contacto','Empezar un proyecto','Escoja lo que necesita','Correo']};
+const L=()=>{const t=T[document.documentElement.lang==='es'?'es':'en'];document.querySelectorAll('[data-cf]').forEach(e=>e.textContent=t[+e.dataset.cf])};
+b.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)};document.addEventListener('click',e=>{if(!document.getElementById('cfab').contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}});
+L();new MutationObserver(L).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
+<script src="/a11y.js" defer></script>
+</body>
+</html>
