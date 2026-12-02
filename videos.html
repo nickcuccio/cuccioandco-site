@@ -38,6 +38,7 @@ main.wide{max-width:1040px}
 .vid{border:1px solid var(--rule);border-radius:14px;overflow:hidden}
 .vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
 .vid.short iframe{aspect-ratio:9/16}
+.vid video{width:100%;display:block;background:#000;aspect-ratio:16/9}.vid.short video{aspect-ratio:9/16}
 .vid p{margin:10px 14px 14px;font-weight:600}
 .empty{border:2px dashed var(--rule);border-radius:14px;padding:28px;text-align:center;color:var(--soft)}
 .social a{margin-right:14px;font-weight:700}
@@ -57,10 +58,11 @@ main.wide{max-width:1040px}
 // short:true makes it a tall Shorts player.
 const VIDEOS = [
   // {id:"VIDEO_ID", title:"Title of the video", short:true},
+  {src:"/video/why-i-started.mp4", poster:"/video/why-i-started.jpg", title:"Why I Started Cuccio & Co.", short:true},
 ];
 const box=document.getElementById('vids');
 VIDEOS.forEach(v=>{const d=document.createElement('div');d.className='vid'+(v.short?' short':'');
- d.innerHTML='<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+v.id+'" title="'+v.title.replace(/"/g,'&quot;')+'" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><p>'+v.title+'</p>';box.appendChild(d)});
+ d.innerHTML=(v.src?'<video controls playsinline preload="none" poster="'+v.poster+'" src="'+v.src+'" title="'+v.title.replace(/"/g,'&quot;')+'"></video>':'<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+v.id+'" title="'+v.title.replace(/"/g,'&quot;')+'" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>')+'<p>'+v.title+'</p>';box.appendChild(d)});
 if(VIDEOS.length)document.getElementById('empty').style.display='none';
 </script>
 <div class="box">
