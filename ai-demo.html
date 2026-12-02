@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See AI at Work: Demo of an AI Receptionist, Analyst & More | Cuccio & Co.</title>
+<meta name="description" content="Try a demo of AI for your business: sample replies from an AI receptionist, analyst, collections and marketing assistant in English, Spanish or Arabic.">
+<link rel="canonical" href="https://cuccioandco.com/ai-demo">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#e7f2ec,#14241c);--rule:light-dark(#cfe3d8,#25392f)}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.65 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14623f;padding:16px 20px;display:flex;align-items:center}
+header a{color:#fff;font-weight:800;text-decoration:none}
+header nav{display:inline;margin-left:18px}
+header nav a{font-weight:600;font-size:15px;opacity:.9}
+main{max-width:680px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px}
+h2{font-size:22px;margin:32px 0 6px}
+.lede{color:var(--soft);font-size:19px}
+a{color:var(--green)}
+.card{display:block;border:1px solid var(--rule);border-radius:14px;padding:20px 22px;margin:16px 0;text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:20px;color:var(--green)}
+.card span{color:var(--soft)}
+.box{background:var(--green2);border-radius:14px;padding:22px;margin-top:40px}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:13px 24px;border-radius:999px;text-decoration:none;margin-top:8px}
+.note{color:var(--soft);font-size:15px;margin-top:28px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:24px}
+#lang{margin-left:auto;background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:2px 12px;font:600 14px "Public Sans",sans-serif;cursor:pointer}
+main.wide{max-width:1040px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:16px}
+.panel{border:1px solid var(--rule);border-radius:14px;padding:12px;min-height:200px;overflow:hidden}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--green2);color:var(--green);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px}
+.vid{border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid.short iframe{aspect-ratio:9/16}
+.vid p{margin:10px 14px 14px;font-weight:600}
+.empty{border:2px dashed var(--rule);border-radius:14px;padding:28px;text-align:center;color:var(--soft)}
+.social a{margin-right:14px;font-weight:700}
+</style>
+<style id="bankhdr">.bankutil{background:#0a2f1f;color:#cfe3d8;font-size:13px;padding:6px 20px}header{background:#fff!important;border-bottom:1px solid #e3ebe6}header a{color:#0d3f29!important}header nav a{color:#22302b!important;font-weight:600}header nav a:hover{color:#14623f!important}header #lang{color:#14623f!important;border-color:#14623f!important;background:none}footer{background:#0a2f1f!important;color:#cfe3d8!important}footer a{color:#cfe3d8!important}.bankleg{display:block;font-size:12px;color:#9fbcae;margin-top:8px}</style></head>
+<body>
+<div class="bankutil">Bookkeeping · Advisory · Capital · Real Estate · AI Consulting · Markets · Design</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/services" data-t="nav">Services</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><button id="lang" type="button">ES</button></header>
+<main class="wide"><style>
+.demo{border:1.5px solid var(--rule);border-radius:18px;padding:18px;margin:18px 0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.pick button{font:inherit;font-weight:700;font-size:15px;border:1.5px solid #cfe3d8;background:none;color:#14623f;border-radius:999px;padding:7px 14px;cursor:pointer}
+.pick button.on{background:#0d3f29;color:#fff;border-color:#0d3f29}
+.lbl{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:12px 0 6px}
+.chat{background:#efeae2;border-radius:14px;padding:16px;min-height:220px;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:80%;padding:10px 14px;border-radius:14px;font-size:16px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub.in{background:#fff;align-self:flex-start}.bub.out{background:#d9fdd3;align-self:flex-end}
+.bub small{display:block;font-size:11px;font-weight:700;color:#5b6b63;margin-bottom:3px}
+.bub[dir=rtl]{text-align:right}
+.typing{align-self:flex-end;font-size:14px;color:#5b6b63}
+.biz{font-size:14px;color:var(--soft);margin:8px 0 0}
+.again{margin-top:12px}
+@media (prefers-reduced-motion:reduce){.bub{animation:none}}
+</style>
+<p class="note" data-t="kick" style="margin:0 0 6px">Cuccio AI · Demo</p>
+<h1 data-t="h">See AI at work</h1>
+<p class="lede" data-t="l">Pick a role, a question and a language. See the kind of reply your customers or you would get. Every setup is built and checked by Nicholas.</p>
+<div class="demo">
+<p class="lbl" data-t="p1">1. Role</p><div class="pick" id="roles"></div>
+<p class="lbl" data-t="p2">2. Question</p><div class="pick" id="qs"></div>
+<p class="lbl" data-t="p3">3. Reply language</p><div class="pick" id="langs"></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<p class="biz" id="biz"></p>
+</div>
+<p class="note" data-t="nt">These are sample replies written to show how each role works, with example businesses and numbers. Your setup uses your own prices, hours and data.</p>
+<p data-t="more">Like what you see? <a href="/automation">See the roles and prices</a> or <a href="/ai-analyst-start">start with the AI Analyst</a>.</p>
+<div class="box">
+  <p data-t="cta1"><b>Want help getting your numbers in order?</b></p>
+  <p data-t="cta2">Message us on WhatsApp or email, in your language. No call needed.</p>
+  <a class="btn" href="/start" data-t="cta3">Get started</a> <a href="https://wa.me/15512458522?text=Hi%21%20I%20have%20a%20question%20for%20Cuccio%20%26%20Co.%20/%20%C2%A1Hola%21%20Tengo%20una%20pregunta." target="_blank" rel="noopener" data-t="cta4" style="margin-left:10px">or message us on WhatsApp</a>
+</div>
+<script>
+const D={"rec": {"en": "AI Receptionist", "es": "Recepcionista de IA", "biz": {"en": "Example: a barbershop", "es": "Ejemplo: una barbería"}, "s": [{"en": ["Are you open Sunday?", "Yes! We're open Sunday from 10 AM to 4 PM. Want me to book you a time?"], "es": ["¿Abren el domingo?", "¡Sí! Abrimos el domingo de 10 AM a 4 PM. ¿Quiere que le reserve una hora?"], "ar": ["هل أنتم مفتوحون يوم الأحد؟", "نعم! نفتح يوم الأحد من 10 صباحًا حتى 4 مساءً. هل تريد أن أحجز لك موعدًا؟"]}, {"en": ["How much is a men's cut?", "A men's cut is $30 and takes about 30 minutes. I have openings today at 3:00 and 4:30. Which works for you?"], "es": ["¿Cuánto cuesta un corte de caballero?", "El corte de caballero cuesta $30 y dura unos 30 minutos. Tengo espacio hoy a las 3:00 y a las 4:30. ¿Cuál le queda mejor?"], "ar": ["كم سعر قص الشعر للرجال؟", "قص الشعر للرجال بـ 30 دولارًا ويستغرق حوالي 30 دقيقة. لدي مواعيد متاحة اليوم الساعة 3:00 و4:30. أيهما يناسبك؟"]}]}, "ana": {"en": "AI Analyst", "es": "Analista de IA", "biz": {"en": "Example: a bakery", "es": "Ejemplo: una panadería"}, "s": [{"en": ["How did last week go?", "Weekly note: Sales were $4,820, up 8% from the week before. Flour and supplies cost more than usual. Two invoices are past 30 days, $640 total. Do this: send those two reminders today."], "es": ["¿Cómo nos fue la semana pasada?", "Nota semanal: Las ventas fueron $4,820, 8% más que la semana anterior. La harina y los insumos costaron más de lo normal. Dos facturas pasan de 30 días, $640 en total. Hágalo: mande esos dos recordatorios hoy."], "ar": ["كيف كان الأسبوع الماضي؟", "ملاحظة أسبوعية: بلغت المبيعات 4,820 دولارًا، بزيادة 8% عن الأسبوع السابق. كلفة الطحين والمستلزمات أعلى من المعتاد. هناك فاتورتان متأخرتان أكثر من 30 يومًا بمجموع 640 دولارًا. الخطوة التالية: أرسل تذكيرين اليوم."]}, {"en": ["Why was profit lower this month?", "Sales were about the same as last month. The difference is supplies: up $420, mostly from one vendor. Worth checking that vendor's last two invoices."], "es": ["¿Por qué ganamos menos este mes?", "Las ventas fueron casi iguales al mes pasado. La diferencia está en los insumos: subieron $420, casi todo de un proveedor. Vale la pena revisar sus dos últimas facturas."], "ar": ["لماذا كان الربح أقل هذا الشهر؟", "المبيعات تقريبًا مثل الشهر الماضي. الفرق في المستلزمات: زادت 420 دولارًا، معظمها من مورد واحد. يستحق مراجعة آخر فاتورتين من هذا المورد."]}]}, "col": {"en": "AI Collections Assistant", "es": "Asistente de cobros de IA", "biz": {"en": "Example: a cleaning company", "es": "Ejemplo: una compañía de limpieza"}, "s": [{"en": ["(Invoice #1042 is 7 days late)", "Hi Maria, a friendly reminder that invoice #1042 for $350 was due on November 20. You can pay here with one tap. Thank you!"], "es": ["(La factura #1042 tiene 7 días de atraso)", "Hola María, un recordatorio amable: la factura #1042 por $350 venció el 20 de noviembre. Puede pagar aquí con un toque. ¡Gracias!"], "ar": ["(الفاتورة رقم 1042 متأخرة 7 أيام)", "مرحبًا ماريا، تذكير لطيف بأن الفاتورة رقم 1042 بقيمة 350 دولارًا كان موعدها 20 نوفمبر. يمكنك الدفع هنا بلمسة واحدة. شكرًا لك!"]}, {"en": ["Can I pay next Friday?", "Of course. I've noted next Friday and I'll send the payment link that morning. Thank you for letting us know!"], "es": ["¿Puedo pagar el próximo viernes?", "Claro que sí. Anoté el próximo viernes y le mando el enlace de pago esa mañana. ¡Gracias por avisarnos!"], "ar": ["هل يمكنني الدفع يوم الجمعة القادم؟", "بالطبع. سجّلت يوم الجمعة القادم وسأرسل لك رابط الدفع في ذلك الصباح. شكرًا لإبلاغنا!"]}]}, "mkt": {"en": "AI Marketing Assistant", "es": "Asistente de marketing de IA", "biz": {"en": "Example: a nail salon", "es": "Ejemplo: un salón de uñas"}, "s": [{"en": ["(Visit finished an hour ago)", "Thanks for coming in today, Jasmine! If you loved your nails, a quick Google review helps us a lot. It takes one tap."], "es": ["(La cita terminó hace una hora)", "¡Gracias por venir hoy, Jasmine! Si le encantaron sus uñas, una reseña rápida en Google nos ayuda mucho. Es un solo toque."], "ar": ["(انتهت الزيارة قبل ساعة)", "شكرًا لزيارتك اليوم يا ياسمين! إذا أعجبتك أظافرك، فإن تقييمًا سريعًا على Google يساعدنا كثيرًا. يستغرق لمسة واحدة."]}, {"en": ["Draft this week's post", "Draft for your approval: \"Holiday hours are here! We're open Sundays all December. Book your spot on WhatsApp before the weekends fill up.\""], "es": ["Escribe la publicación de esta semana", "Borrador para su aprobación: \"¡Llegó el horario de fiestas! Abrimos todos los domingos de diciembre. Reserve por WhatsApp antes de que se llenen los fines de semana.\""], "ar": ["اكتب منشور هذا الأسبوع", "مسودة للموافقة: \"وصلت مواعيد العطلات! نفتح كل يوم أحد في ديسمبر. احجز مكانك عبر واتساب قبل أن تمتلئ عطلات نهاية الأسبوع.\""]}]}};
+const U={en:{you:"You",cust:"Customer",ai:"AI reply",typing:"typing…",langs:{en:"English",es:"Español",ar:"العربية"}},es:{you:"Usted",cust:"Cliente",ai:"Respuesta de IA",typing:"escribiendo…",langs:{en:"English",es:"Español",ar:"العربية"}}};
+let role="rec",q=0,rl="en",timer;
+const site=()=>document.documentElement.lang==="es"?"es":"en";
+function btns(el,items,cur,fn){el.innerHTML="";items.forEach(([k,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;if(k===cur)b.className="on";b.setAttribute("aria-pressed",k===cur);b.onclick=()=>fn(k);el.appendChild(b)})}
+function draw(){const s=site(),u=U[s],R=D[role];
+ btns(document.getElementById("roles"),Object.keys(D).map(k=>[k,D[k][s]]),role,k=>{role=k;q=0;draw()});
+ btns(document.getElementById("qs"),R.s.map((x,i)=>[i,x[s][0]]),q,k=>{q=k;draw()});
+ btns(document.getElementById("langs"),Object.entries(u.langs),rl,k=>{rl=k;draw()});
+ document.getElementById("biz").textContent=R.biz[s];
+ const c=document.getElementById("chat");c.innerHTML="";clearTimeout(timer);
+ const [a,b]=R.s[q][rl],owner=(role==="ana"||role==="mkt"&&q===1);
+ const m=(t,cls,who)=>{const d=document.createElement("div");d.className="bub "+cls;if(rl==="ar")d.dir="rtl";const sm=document.createElement("small");sm.textContent=who;d.appendChild(sm);d.appendChild(document.createTextNode(t));c.appendChild(d)};
+ m(a,"in",owner?u.you:u.cust);
+ const ty=document.createElement("div");ty.className="typing";ty.textContent=u.typing;c.appendChild(ty);
+ const fast=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ timer=setTimeout(()=>{ty.remove();m(b,"out",u.ai)},fast?0:900);
+}
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+draw();
+</script>
+</main>
+<footer>© 2026 Cuccio &amp; Company LLC · <a href="/">cuccioandco.com</a> · <a href="/standards">Our standards</a> · <a href="/accessibility">Accessibility</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a><div class="langsel" id="langselWrap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><select id="langSel" aria-label="Language / Idioma"><option value="en">English (US)</option><option value="es">Español (EE. UU.)</option><option value="ko">한국어</option><option value="pl">Polski</option><option value="ar">العربية</option></select></div>
+<style>#lang{display:none!important}nav ul li:has(#lang){display:none!important}.langsel{display:inline-flex;align-items:center;gap:8px;margin:14px 8px 4px;padding:6px 10px;border:1px solid currentColor;border-radius:8px;opacity:.9}.langsel select{background:transparent!important;color:inherit!important;border:0!important;padding:0 2px!important;min-height:0!important;width:auto!important;font:inherit;font-size:14px!important;cursor:pointer;outline:none;box-shadow:none!important}.langsel select option{color:#111}</style>
+<script>(function(){const s=document.getElementById('langSel'),b=document.getElementById('lang');if(!s)return;
+const L=()=>{const l=(document.documentElement.lang||'en').slice(0,2);return ['es','ko','pl','ar'].includes(l)?l:'en'};const sync=()=>{s.value=L()};sync();
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return;
+ if(want==='ko'){location.href='/korean-bookkeeping';return}if(want==='pl'){location.href='/ksiegowosc-po-polsku';return}if(want==='ar'){location.href='/arabic-bookkeeping';return}
+ if(cur==='ko'||cur==='pl'||cur==='ar'){try{localStorage.setItem('lang',want)}catch(e){}location.href=want==='es'?'/contabilidad-en-espanol':'/';return}
+ if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
+</footer>
+<script>
+const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Empezar", "cta4": "o escríbanos por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "kick": "Cuccio AI · Demostración", "h": "Vea la IA en acción", "l": "Escoja un puesto, una pregunta y un idioma. Vea el tipo de respuesta que recibirían sus clientes o usted. Cada instalación la hace y la revisa Nicholas.", "p1": "1. Puesto", "p2": "2. Pregunta", "p3": "3. Idioma de la respuesta", "nt": "Estas son respuestas de muestra escritas para mostrar cómo funciona cada puesto, con negocios y números de ejemplo. Su instalación usa sus propios precios, horarios y datos.", "more": "¿Le gusta? <a href=\"/automation\">Vea los puestos y precios</a> o <a href=\"/ai-analyst-start\">empiece con el Analista de IA</a>."};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
+let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+set(l);document.getElementById('lang').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
+</script>
+<div id="cfab"><div id="cfabm" hidden><a href="/start"><b data-cf="1">Start a project</b><span data-cf="2">Pick what you need</span></a><a href="https://wa.me/15512458522?text=Hi%21%20I%20have%20a%20question%20for%20Cuccio%20%26%20Co." target="_blank" rel="noopener"><b>WhatsApp</b><span>551-245-8522</span></a><a href="mailto:nick@cuccioandco.com"><b data-cf="3">Email</b><span>nick@cuccioandco.com</span></a></div><button type="button" id="cfabb" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span data-cf="0">Contact</span></button></div>
+<style>#cfab{position:fixed;right:18px;bottom:18px;z-index:50;font-family:inherit}#cfabb{display:flex;align-items:center;gap:8px;background:#0d3f29;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:600 15px inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}#cfabb:hover{background:#14623f}#cfabm{position:absolute;right:0;bottom:56px;width:250px;background:#fff;color:#11181c;border:1px solid #dde7e2;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.18);overflow:hidden}#cfabm a{display:block;padding:12px 16px;text-decoration:none;color:inherit;border-top:1px solid #eef3f0}#cfabm a:first-child{border-top:0}#cfabm a:hover{background:#f4f8f6}#cfabm b{display:block;font-size:15px}#cfabm span{font-size:13px;color:#4a5a55}</style>
+<script>(function(){const b=document.getElementById('cfabb'),m=document.getElementById('cfabm');
+const T={en:['Contact','Start a project','Pick what you need','Email'],es:['Contacto','Empezar un proyecto','Escoja lo que necesita','Correo']};
+const L=()=>{const t=T[document.documentElement.lang==='es'?'es':'en'];document.querySelectorAll('[data-cf]').forEach(e=>e.textContent=t[+e.dataset.cf])};
+b.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)};document.addEventListener('click',e=>{if(!document.getElementById('cfab').contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}});
+L();new MutationObserver(L).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
+<script src="/a11y.js" defer></script>
+</body>
+</html>
