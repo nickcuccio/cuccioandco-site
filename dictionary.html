@@ -64,7 +64,7 @@ main.wide{max-width:1040px}
 <div class="alpha" id="al"></div>
 <p id="cnt"></p>
 <div id="list"></div>
-<p data-t="more">Words make sense but the numbers don't? We can <a href="/cleanup">clean up your books</a>, or try our <a href="/tools">free tools</a>.</p>
+<p data-t="more">Words make sense but the numbers don't? We can <a href="/cleanup">clean up your books</a>, or try our <a href="/tools">tools</a>.</p>
 <div class="box">
   <p data-t="cta1"><b>Want help getting your numbers in order?</b></p>
   <p data-t="cta2">Message us on WhatsApp or email, in your language. No call needed.</p>
@@ -102,7 +102,7 @@ s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return
  if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
 </footer>
 <script>
-const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Empezar", "cta4": "o escríbanos por WhatsApp", "disc": "Información general, no es asesoría fiscal ni legal.", "h": "Diccionario de contabilidad: inglés ↔ español", "l": "Las palabras de dinero que más escuchan los dueños de negocios, en palabras sencillas. Busque en cualquiera de los dos idiomas.", "more": "¿Entiende las palabras pero no los números? Podemos <a href=\"/cleanup\">limpiar sus cuentas</a>, o pruebe nuestras <a href=\"/tools\">herramientas gratis</a>."};
+const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere ayuda para poner sus números en orden?</b>", "cta2": "Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Empezar", "cta4": "o escríbanos por WhatsApp", "disc": "Información general, no es asesoría fiscal ni legal.", "h": "Diccionario de contabilidad: inglés ↔ español", "l": "Las palabras de dinero que más escuchan los dueños de negocios, en palabras sencillas. Busque en cualquiera de los dos idiomas.", "more": "¿Entiende las palabras pero no los números? Podemos <a href=\"/cleanup\">limpiar sus cuentas</a>, o pruebe nuestras <a href=\"/tools\">herramientas</a>."};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
