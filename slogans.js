@@ -19,7 +19,7 @@
       "Your Business, In Your Language."
     ],
     es: [
-      "Libros Limpios. Números Claros. Así de Simple.",
+      "Cuentas Limpias. Números Claros. Así de Simple.",
       "Personas Reales. Números Reales.",
       "Sus Números, en Buenas Manos.",
       "Personas Reales. Herramientas Inteligentes.",
