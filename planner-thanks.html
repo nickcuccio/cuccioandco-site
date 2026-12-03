@@ -58,7 +58,7 @@ s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return
 const ES={t1:"<b>¿Quiere el juego completo?</b>",t2:"El kit de dinero para negocios: 6 herramientas de Excel para cualquier negocio (ingresos y gastos, facturas, precios, presupuesto, flujo de caja e impuestos). En su idioma, $29.",tb:"Ver las plantillas",h:"¡Gracias! Su planificador está listo.",p:"La descarga debería empezar sola. Si no, haga clic en el botón de abajo.",dl:"Descargar el planificador (Excel)",b1:"<b>¿Quiere que alguien revise sus números?</b>",b2:"¿Preguntas sobre su plan? Escríbanos por WhatsApp o correo, en su idioma. Sin llamadas.",cal:"Escríbanos por WhatsApp",chk:"Haga el chequeo gratis de sus cuentas"};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=(l==='es'?ES:EN)[e.dataset.t]);document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
-let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+let l='en';try{l=((x=>/^(en|es)$/.test(x||'')?x:'')(new URLSearchParams(location.search).get('lang')))||localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
 set(l);document.getElementById('lang').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
 setTimeout(()=>{const a=document.createElement('a');a.href='/Cuccio-Cash-Flow-Planner.xlsx';a.download='';document.body.appendChild(a);a.click();a.remove();},800);
 </script>
