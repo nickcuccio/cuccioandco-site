@@ -1,0 +1,172 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cuccio & Co.//2027 Tax Dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2027 Tax Dates (Cuccio & Co.)
+BEGIN:VEVENT
+UID:cc-taxdates-2027-0-en@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Last 2026 estimated tax payment
+DESCRIPTION:4th quarter payment to the IRS and NJ\, if you pay quarterly.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last 2026 estimated tax payment
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-1-en@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:W-2s and 1099-NEC due
+DESCRIPTION:Send W-2s to employees and 1099-NEC to contractors and the IRS. NJ-927 for Q4 2026 is due too.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:W-2s and 1099-NEC due
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-2-en@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:NJ-W-3 and NJ copies of 1099s
+DESCRIPTION:Yearly NJ payroll recap and New Jersey copies of 1099s.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NJ-W-3 and NJ copies of 1099s
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-3-en@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:S-corp and partnership returns
+DESCRIPTION:2026 returns for S-corps and partnerships (multi-member LLCs)\, or file an extension.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:S-corp and partnership returns
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-4-en@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Tax Day
+DESCRIPTION:2026 personal and C-corp returns (IRS and NJ)\, or file an extension. 1st 2027 estimated payment too.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tax Day
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-5-en@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:NJ-927 for Q1
+DESCRIPTION:NJ employer quarterly report for Jan to Mar.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NJ-927 for Q1
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-6-en@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:2nd estimated tax payment
+DESCRIPTION:For April and May income.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2nd estimated tax payment
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-7-en@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:NJ-927 for Q2
+DESCRIPTION:NJ employer quarterly report for Apr to Jun.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NJ-927 for Q2
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-8-en@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:3rd estimated tax payment
+DESCRIPTION:For June to August income. Extended S-corp and partnership returns are due too.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:3rd estimated tax payment
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-9-en@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Extended personal returns
+DESCRIPTION:Last day if you filed an extension in April.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Extended personal returns
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-10-en@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:NJ-927 for Q3
+DESCRIPTION:NJ employer quarterly report for Jul to Sep. Moved from Oct 30 (a Saturday).\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NJ-927 for Q3
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

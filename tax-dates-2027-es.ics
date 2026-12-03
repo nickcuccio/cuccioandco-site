@@ -1,0 +1,172 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cuccio & Co.//2027 Tax Dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fechas de impuestos 2027 (Cuccio & Co.)
+BEGIN:VEVENT
+UID:cc-taxdates-2027-0-es@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Último pago estimado de 2026
+DESCRIPTION:Pago del 4.º trimestre al IRS y a NJ\, si paga cada trimestre.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Último pago estimado de 2026
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-1-es@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Vencen los W-2 y 1099-NEC
+DESCRIPTION:Mande los W-2 a empleados y los 1099-NEC a contratistas y al IRS. También vence el NJ-927 del 4.º trimestre de 2026.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Vencen los W-2 y 1099-NEC
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-2-es@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:NJ-W-3 y copias de 1099 para NJ
+DESCRIPTION:Resumen anual de nómina de NJ y copias de los 1099 para Nueva Jersey.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NJ-W-3 y copias de 1099 para NJ
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-3-es@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Declaraciones de S-corp y sociedades
+DESCRIPTION:Declaraciones de 2026 de S-corps y sociedades (LLC con varios socios)\, o pida una extensión.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Declaraciones de S-corp y sociedades
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-4-es@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Día de impuestos
+DESCRIPTION:Declaraciones personales y de C-corp de 2026 (IRS y NJ)\, o pida una extensión. También el 1.er pago estimado de 2027.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día de impuestos
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-5-es@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:NJ-927 del 1.er trimestre
+DESCRIPTION:Reporte trimestral de empleador de NJ de enero a marzo.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NJ-927 del 1.er trimestre
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-6-es@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:2.º pago estimado
+DESCRIPTION:Por los ingresos de abril y mayo.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2.º pago estimado
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-7-es@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:NJ-927 del 2.º trimestre
+DESCRIPTION:Reporte trimestral de empleador de NJ de abril a junio.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NJ-927 del 2.º trimestre
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-8-es@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:3.er pago estimado
+DESCRIPTION:Por los ingresos de junio a agosto. También vencen las declaraciones extendidas de S-corp y sociedades.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:3.er pago estimado
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-9-es@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Declaraciones personales extendidas
+DESCRIPTION:Último día si pidió extensión en abril.\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Declaraciones personales extendidas
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cc-taxdates-2027-10-es@cuccioandco.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:NJ-927 del 3.er trimestre
+DESCRIPTION:Reporte trimestral de empleador de NJ de julio a septiembre. Pasó del 30 de oct. (sábado).\n\ncuccioandco.com/tax-dates-2027
+URL:https://cuccioandco.com/tax-dates-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NJ-927 del 3.er trimestre
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
