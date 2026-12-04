@@ -7,6 +7,8 @@ from bs4 import BeautifulSoup
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 PAGES = {
+ "watch": ("En Vivo: Noticias de Dinero, Así de Fácil | Cuccio & Co.",
+   "Vea a Cuccio & Co. en vivo: las noticias de negocios y dinero de la semana en palabras sencillas, y respuestas a sus preguntas de dinero. En vivo en YouTube y Twitch."),
  "templates": ("Plantillas de Excel para el Dinero de su Negocio (Español + Inglés) | Cuccio & Co.",
    "Plantillas de Excel para cualquier negocio: ingresos y gastos, facturas, precios, presupuesto, flujo de caja e impuestos. Llene las celdas amarillas y la cuenta se hace sola."),
  "tools": ("Herramientas y Calculadoras para Negocios | Cuccio & Co.",
