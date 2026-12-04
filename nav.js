@@ -13,10 +13,9 @@
     "/learn": { en: "Learn", es: "Aprenda", groups: [
       { en: "Guides", es: "Guías", links: [["/tips", "All Guides", "Todas las Guías"], ["/1099-nec-guide-2026", "1099-NEC for 2026", "1099-NEC para 2026"], ["/new-jersey-sales-tax-basics", "NJ Sales Tax Basics", "Impuesto de Ventas de NJ"], ["/how-to-price-a-job", "How to Price a Job", "Cómo Poner Precio"]] },
       { en: "Media", es: "Medios", links: [["/blog", "Blog", "Blog"], ["/videos", "Videos", "Videos"], ["/money-quiz", "Money Quiz", "Quiz de Dinero"], ["/dictionary", "Money Dictionary", "Diccionario"]] }] },
-    "/companies": { en: "Companies", es: "Empresas", groups: [
-      { en: "The Cuccio & Co. Group", es: "El Grupo Cuccio & Co.", links: [["/services", "Cuccio Books", "Cuccio Books"], ["/advisory", "Cuccio Advisory", "Cuccio Advisory"], ["/capital", "Cuccio Capital", "Cuccio Capital"]] },
-      { en: " ", es: " ", links: [["/real-estate", "Cuccio Properties", "Cuccio Properties"], ["/markets", "Cuccio Markets", "Cuccio Markets"], ["/websites", "Cuccio Studio", "Cuccio Studio"], ["/templates", "Cuccio Shop", "Cuccio Shop"]] },
-      { en: "All", es: "Todas", links: [["/companies", "All Companies", "Todas las Empresas"]] }] }
+    "/companies": { en: "What We Do", es: "Lo Que Hacemos", groups: [
+      { en: "Cuccio & Co.", es: "Cuccio & Co.", links: [["/services", "Bookkeeping", "Contabilidad"], ["/payroll", "Payroll", "Nómina"], ["/business-setup", "Business Setup", "Abra su Negocio"], ["/advisory", "Advisory", "Consultoría"], ["/capital", "Capital & Loans", "Capital y Préstamos"]] },
+      { en: " ", es: " ", links: [["/real-estate", "Real Estate", "Bienes Raíces"], ["/markets", "Markets", "Mercados"], ["/websites", "Websites & Design", "Sitios Web y Diseño"], ["/templates", "Shop", "Tienda"], ["/companies", "Everything We Do", "Todo Lo Que Hacemos"]] }] }
   };
   var css = ".ddw{position:relative;display:inline-block}" +
     ".ddb{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:6px 4px;font-weight:inherit}" +
@@ -32,7 +31,7 @@
   var hasCompanies = !!nav.querySelector('a[href="/companies"]');
   if (!hasCompanies) {
     var learn = nav.querySelector('a[href="/learn"]');
-    if (learn) { var c = document.createElement("a"); c.href = "/companies"; c.textContent = "Companies"; learn.insertAdjacentElement("afterend", c); learn.insertAdjacentText("afterend", "  "); }
+    if (learn) { var c = document.createElement("a"); c.href = "/companies"; c.textContent = "What We Do"; learn.insertAdjacentElement("afterend", c); learn.insertAdjacentText("afterend", "  "); }
   }
   var L = function () { return document.documentElement.lang === "es" ? "es" : "en"; };
   var built = [];
