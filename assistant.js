@@ -5,9 +5,26 @@
   var RELAY = "https://ovel.cuccio-nicholas.workers.dev";
   var KEY = "cc-assistant-chat";
   var T = {
-    en: { item: "Ask our assistant", itemSub: "Answers in seconds", title: "Cuccio & Co. Assistant", sub: "Questions about bookkeeping, payroll, prices", hi: "Hi! I'm the Cuccio & Co. assistant. Ask me about bookkeeping, payroll, starting a business or our prices.", ph: "Type your question…", send: "Send", close: "Close", fresh: "New chat", wa: "Message Nicholas on WhatsApp", err: "Sorry, I can't answer right now. Message us on WhatsApp: (551) 245-8522.", limit: "You've reached today's limit. Message us on WhatsApp: (551) 245-8522.", chips: ["How much is bookkeeping?", "I'm behind on my books", "Help me start an LLC"], btn: "Ask us" },
-    es: { item: "Pregunte a nuestro asistente", itemSub: "Respuestas en segundos", title: "Asistente de Cuccio & Co.", sub: "Preguntas sobre contabilidad, nómina, precios", hi: "¡Hola! Soy el asistente de Cuccio & Co. Pregúnteme sobre contabilidad, nómina, cómo abrir un negocio o nuestros precios.", ph: "Escriba su pregunta…", send: "Enviar", close: "Cerrar", fresh: "Nuevo chat", wa: "Escríbale a Nicholas por WhatsApp", err: "Perdón, no puedo responder ahora. Escríbanos por WhatsApp: (551) 245-8522.", limit: "Llegó al límite de hoy. Escríbanos por WhatsApp: (551) 245-8522.", chips: ["¿Cuánto cuesta la contabilidad?", "Estoy atrasado con mis cuentas", "Quiero abrir una LLC"], btn: "Pregúntenos" }
+    en: { item: "Ask our assistant", itemSub: "Answers in seconds", title: "Cuccio & Co. Assistant", sub: "Questions about bookkeeping, payroll, prices", hi: "Hi! I'm the Cuccio & Co. assistant. Ask me about bookkeeping, payroll, starting a business or our prices.", ph: "Type your question…", send: "Send", close: "Close", fresh: "New chat", wa: "Message Nicholas on WhatsApp", err: "Sorry, I can't answer right now. Message us on WhatsApp: (551) 245-8522.", limit: "You've reached today's limit. Message us on WhatsApp: (551) 245-8522.", chips: ["How much is bookkeeping?", "I'm behind on my books", "Help me start an LLC"], btn: "Ask us", hand: "Want Nicholas to take it from here? Send him this chat and he'll reply in writing, usually within one business day.", handWa: "Send on WhatsApp", handEm: "Send by email", waHi: "Hi Nicholas! I was chatting with your website assistant.", waQ: "My question: ", emSub: "Question from the website" },
+    es: { item: "Pregunte a nuestro asistente", itemSub: "Respuestas en segundos", title: "Asistente de Cuccio & Co.", sub: "Preguntas sobre contabilidad, nómina, precios", hi: "¡Hola! Soy el asistente de Cuccio & Co. Pregúnteme sobre contabilidad, nómina, cómo abrir un negocio o nuestros precios.", ph: "Escriba su pregunta…", send: "Enviar", close: "Cerrar", fresh: "Nuevo chat", wa: "Escríbale a Nicholas por WhatsApp", err: "Perdón, no puedo responder ahora. Escríbanos por WhatsApp: (551) 245-8522.", limit: "Llegó al límite de hoy. Escríbanos por WhatsApp: (551) 245-8522.", chips: ["¿Cuánto cuesta la contabilidad?", "Estoy atrasado con mis cuentas", "Quiero abrir una LLC"], btn: "Pregúntenos", hand: "¿Quiere que Nicholas siga desde aquí? Envíele este chat y le responderá por escrito, normalmente en un día hábil.", handWa: "Enviar por WhatsApp", handEm: "Enviar por correo", waHi: "¡Hola Nicholas! Estaba hablando con el asistente de su sitio web.", waQ: "Mi pregunta: ", emSub: "Pregunta desde el sitio web" }
   };
+  var PAGE = {
+    payroll: [["How much is payroll for 5 people?", "What do I need to start payroll?"], ["¿Cuánto cuesta la nómina para 5 personas?", "¿Qué necesito para empezar la nómina?"]],
+    cleanup: [["I'm a year behind. What does it cost?", "What do you need from me?"], ["Tengo un año atrasado. ¿Cuánto cuesta?", "¿Qué necesita de mí?"]],
+    "business-setup": [["Should I form an LLC?", "How much is setup?"], ["¿Debo formar una LLC?", "¿Cuánto cuesta abrir el negocio?"]],
+    "real-estate": [["I have 3 rentals. Which plan fits?", "What is the Deal Check?"], ["Tengo 3 rentas. ¿Qué plan me conviene?", "¿Qué es el Deal Check?"]],
+    capital: [["How do I get loan-ready?", "Can you review a loan offer?"], ["¿Cómo me preparo para un préstamo?", "¿Pueden revisar una oferta de préstamo?"]],
+    websites: [["What comes with a website?", "Can you fix my Google listing?"], ["¿Qué incluye un sitio web?", "¿Pueden arreglar mi perfil de Google?"]],
+    advisory: [["Are my prices too low?", "What is the 90-Day Growth Plan?"], ["¿Mis precios están muy bajos?", "¿Qué es el plan de 90 días?"]],
+    checkup: [["What happens in a Money Check-Up?"], ["¿Qué incluye el chequeo de dinero?"]],
+    templates: [["Which template should I start with?"], ["¿Con qué plantilla empiezo?"]],
+    "tax-calculator": [["How much should I set aside for taxes?"], ["¿Cuánto debo apartar para impuestos?"]]
+  };
+  function pageChips(i) {
+    var k = location.pathname.replace(/^\/|\.html$|\/$/g, "");
+    if (/calculator|checker|maker|planner/.test(k) && !PAGE[k]) return i ? ["¿Me ayuda a entender mi resultado?"] : ["Can you help me read my result?"];
+    return PAGE[k] ? PAGE[k][i] : null;
+  }
   function lang() { return (document.documentElement.lang || "en").slice(0, 2) === "es" ? "es" : "en"; }
   function t() { return T[lang()]; }
   var css = document.createElement("style");
@@ -37,6 +54,10 @@
     "@keyframes ccd{0%,100%{opacity:.25}50%{opacity:1}}" +
     "#ccAbtn{position:fixed;right:18px;bottom:18px;z-index:50;background:#0d3f29;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:600 15px 'Public Sans',sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}" +
     "#cfabm a.ccai b{color:#0d3f29}#cfabm a.ccai{background:#edf5ee}" +
+    "#ccA .hand{align-self:stretch;background:#fff;border:1px solid #cfe0d6;border-left:4px solid #c8102e;border-radius:14px;padding:11px 12px;font-size:14px}" +
+    "#ccA .hand p{margin:0 0 8px}#ccA .hand .r{display:flex;gap:8px;flex-wrap:wrap}" +
+    "#ccA .hand a{border-radius:999px;padding:8px 14px;font:700 13.5px inherit;text-decoration:none}" +
+    "#ccA .hand a.w{background:#14623f;color:#fff}#ccA .hand a.e{border:1.5px solid #14623f;color:#14623f}" +
     "@media print{#ccA,#ccAbtn{display:none!important}}";
   document.head.appendChild(css);
 
@@ -50,6 +71,41 @@
   var msgs = []; try { msgs = JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (e) {}
   var busy = false;
   function save() { try { localStorage.setItem(KEY, JSON.stringify(msgs.slice(-20))); } catch (e) {} }
+  function summary() {
+    var L = t(), qs = msgs.filter(function (m) { return m.role === "user"; }).map(function (m) { return m.content; });
+    var body = L.waHi + (qs.length ? "\n\n" + L.waQ + qs.slice(-3).join(" / ") : "") + "\n\n(" + location.pathname + ")";
+    return body.slice(0, 1500);
+  }
+  function waUrl() { return "https://wa.me/15512458522?text=" + encodeURIComponent(summary()); }
+  function emUrl() { return "mailto:nick@cuccioandco.com?subject=" + encodeURIComponent("Cuccio & Co. — " + t().emSub) + "&body=" + encodeURIComponent(summary()); }
+  function screen() {
+    try {
+      var root = document.querySelector("main") || document.body, skip = "#ccA,#ccs,#cfab,nav,header,footer";
+      var f = [].filter.call(root.querySelectorAll("input,select,textarea"), function (el) { return !el.closest(skip) && el.type !== "hidden" && el.type !== "search" && el.offsetParent; });
+      var out = [];
+      f.slice(0, 30).forEach(function (el) {
+        var lb = (el.id && document.querySelector('label[for="' + el.id + '"]')) || el.closest("label"), name = "";
+        if (lb) { var c = lb.cloneNode(true); [].forEach.call(c.querySelectorAll("input,select,textarea,option"), function (x) { x.remove(); }); name = c.textContent; }
+        if (!name.trim()) name = el.getAttribute("aria-label") || el.name || el.placeholder || el.id || "";
+        var v = el.tagName === "SELECT" ? (el.options[el.selectedIndex] || {}).text : (el.type === "checkbox" || el.type === "radio") ? (el.checked ? "yes" : "no") : el.value;
+        out.push(name.replace(/\s+/g, " ").trim().slice(0, 60) + ": " + String(v || "").slice(0, 80));
+      });
+      var box = f.length ? f[0].parentNode : null;
+      while (box && box !== root && f.some(function (el) { return !box.contains(el); })) box = box.parentNode;
+      while (box && box !== root && box.parentNode && box.parentNode !== root && box.parentNode.innerText.length < 1800) box = box.parentNode;
+      var txt = ((box && box.innerText) || ((document.querySelector("h1") || {}).innerText || "") + "\n" + root.innerText.slice(0, 900)).replace(/\n{2,}/g, "\n");
+      return ((out.length ? "Inputs:\n" + out.join("\n") + "\n\nOn screen:\n" : "") + txt).slice(0, 2000);
+    } catch (e) { return ""; }
+  }
+  var handShown = false;
+  function handCard() {
+    if (handShown) return; handShown = true; var L = t();
+    var c = document.createElement("div"); c.className = "hand";
+    c.innerHTML = "<p>" + esc(L.hand) + '</p><div class="r"><a class="w" target="_blank" rel="noopener"></a><a class="e"></a></div>';
+    c.querySelector(".w").textContent = L.handWa; c.querySelector(".w").href = waUrl();
+    c.querySelector(".e").textContent = L.handEm; c.querySelector(".e").href = emUrl();
+    log.appendChild(c); log.scrollTop = log.scrollHeight;
+  }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function linkify(s) {
     return esc(s).replace(/(https?:\/\/[^\s)<]+)|(^|[\s(])(\/[a-z0-9\-\/.#?=]*[a-z0-9\/#])/gi, function (m, full, lead, path) {
@@ -65,8 +121,9 @@
     input.placeholder = L.ph; input.setAttribute("aria-label", L.ph);
     box.querySelector("form button").textContent = L.send;
     box.querySelector(".wa").textContent = L.wa; box.querySelector(".nw").textContent = L.fresh;
-    log.innerHTML = ""; bubble("assistant", L.hi); msgs.forEach(function (m) { bubble(m.role, m.content); });
-    chips.innerHTML = ""; if (!msgs.length) L.chips.forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = c; b.onclick = function () { ask(c); }; chips.appendChild(b); });
+    log.innerHTML = ""; handShown = false; bubble("assistant", L.hi); msgs.forEach(function (m) { bubble(m.role, m.content); });
+    var pc = pageChips(lang() === "es" ? 1 : 0), list = pc ? pc.concat(L.chips).slice(0, 3) : L.chips;
+    chips.innerHTML = ""; if (!msgs.length) list.forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = c; b.onclick = function () { ask(c); }; chips.appendChild(b); });
     var it = document.querySelector("#cfabm a.ccai"); if (it) { it.querySelector("b").textContent = L.item; it.querySelector("span").textContent = L.itemSub; }
     if (btn) btn.textContent = L.btn;
   }
@@ -74,10 +131,14 @@
     q = (q || "").trim(); if (!q || busy) return; busy = true; input.value = ""; chips.innerHTML = "";
     msgs.push({ role: "user", content: q }); save(); bubble("user", q);
     var w = bubble("assistant", ""); w.innerHTML = '<span class="dots"><span></span><span></span><span></span></span>';
-    fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: "chat", messages: msgs.slice(-12), page: location.pathname, title: document.title + (lang() === "es" ? " (visitor reading in Spanish)" : "") }) })
+    fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: "chat", messages: msgs.slice(-12), page: location.pathname, title: document.title + (lang() === "es" ? " (visitor reading in Spanish)" : ""), screen: screen() }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
-        if (res.ok && res.j.text) { msgs.push({ role: "assistant", content: res.j.text }); save(); w.innerHTML = linkify(res.j.text); }
+        if (res.ok && res.j.text) {
+          msgs.push({ role: "assistant", content: res.j.text }); save(); w.innerHTML = linkify(res.j.text);
+          var nu = msgs.filter(function (m) { return m.role === "user"; }).length;
+          if (nu >= 2 || /price|cost|how much|start|sign up|hire|behind|catch up|setup|set up|llc|payroll|precio|cuesta|cu[aá]nto|empez|contratar|atrasad|abrir|n[oó]mina/i.test(q)) handCard();
+        }
         else { msgs.pop(); save(); w.innerHTML = linkify(res.j && res.j.error === "limit_user" ? t().limit : t().err); }
       })
       .catch(function () { msgs.pop(); save(); w.innerHTML = linkify(t().err); })
@@ -87,7 +148,8 @@
   function close() { box.classList.remove("on"); }
   box.querySelector(".x").onclick = close;
   box.querySelector("form").onsubmit = function (e) { e.preventDefault(); ask(input.value); };
-  box.querySelector(".nw").onclick = function () { msgs = []; save(); draw(); };
+  box.querySelector(".nw").onclick = function () { msgs = []; save(); handShown = false; draw(); };
+  box.querySelector(".wa").addEventListener("click", function () { this.href = msgs.length ? waUrl() : "https://wa.me/15512458522"; });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.classList.contains("on")) close(); });
 
   var btn = null, menu = document.getElementById("cfabm");
@@ -102,5 +164,6 @@
   document.addEventListener("click", function (e) { var l = e.target.closest && e.target.closest('a[href$="#ask"]'); if (l && !l.classList.contains("ccai")) { e.preventDefault(); open(); } });
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   draw();
+  window.CCAssistant = { open: open, ask: function (q) { open(); ask(q); } };
   if (location.hash === "#ask") setTimeout(open, 300);
 })();

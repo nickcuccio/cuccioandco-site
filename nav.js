@@ -74,8 +74,8 @@
 (function () {
   var nav = document.querySelector("nav"); if (!nav || document.getElementById("ccs-btn")) return;
   var ES = function () { return (document.documentElement.lang || "").slice(0, 2) === "es"; };
-  var T = { en: { b: "Search", ph: "Search tools, guides and services", none: "No matches. Try another word, or message us on WhatsApp.", hint: "Try: taxes, payroll, invoice, loan, 1099" },
-            es: { b: "Buscar", ph: "Busque herramientas, guías y servicios", none: "Nada encontrado. Pruebe otra palabra, o escríbanos por WhatsApp.", hint: "Pruebe: impuestos, nómina, factura, préstamo, 1099" } };
+  var T = { en: { b: "Search", ph: "Search tools, guides and services", none: "No matches. Try another word, or ask our assistant below.", hint: "Try: taxes, payroll, invoice, loan, 1099", ask: "Ask our assistant", askS: "Get an answer in seconds" },
+            es: { b: "Buscar", ph: "Busque herramientas, guías y servicios", none: "Nada encontrado. Pruebe otra palabra, o pregunte a nuestro asistente abajo.", hint: "Pruebe: impuestos, nómina, factura, préstamo, 1099", ask: "Pregunte a nuestro asistente", askS: "Respuesta en segundos" } };
   var css = "#ccs-btn{font:inherit;background:none;border:0;cursor:pointer;padding:6px 6px;color:inherit;display:inline-flex;align-items:center;vertical-align:middle}" +
     "#ccs-btn svg{width:19px;height:19px}" +
     "#ccs{position:fixed;inset:0;z-index:200;background:rgba(13,63,41,.45);display:none;align-items:flex-start;justify-content:center;padding:70px 12px 12px}" +
@@ -86,7 +86,8 @@
     "#ccs li a{display:block;padding:11px 20px;text-decoration:none;color:#14231c}" +
     "#ccs li a b{display:block;color:#0d3f29;font-size:16px}#ccs li a span{font-size:13px;color:#5b6b62}" +
     "#ccs li a:hover,#ccs li a.sel{background:#edf5ee}" +
-    "#ccs .msg{padding:14px 20px;color:#5b6b62;font-size:14px}";
+    "#ccs .msg{padding:14px 20px;color:#5b6b62;font-size:14px}" +
+    "#ccs li a.ccs-ask{border-top:1px solid #e4ede8}#ccs li a.ccs-ask b{color:#c8102e}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var btn = document.createElement("button"); btn.id = "ccs-btn"; btn.type = "button";
   btn.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/></svg>";
@@ -118,8 +119,15 @@
       a.href = e.u + (l === "es" ? "?lang=es" : ""); b.textContent = l === "es" && e.te ? e.te : e.t; var dd = l === "es" && e.de ? e.de : e.d; s.textContent = dd.length > 110 ? dd.slice(0, 110).replace(/\s+\S*$/, "") + "…" : dd;
       a.appendChild(b); a.appendChild(s); if (i === 0) a.className = "sel"; li.appendChild(a); ul.appendChild(li);
     });
+    if (window.CCAssistant) {
+      var li2 = document.createElement("li"), a2 = document.createElement("a"), b2 = document.createElement("b"), s2 = document.createElement("span"), qq = inp.value.trim();
+      a2.href = "#ask"; a2.className = "ccs-ask" + (hits.length ? "" : " sel"); b2.textContent = T[l].ask + ": \u201c" + qq.slice(0, 60) + "\u201d"; s2.textContent = T[l].askS;
+      a2.appendChild(b2); a2.appendChild(s2); a2.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); askAI(); });
+      li2.appendChild(a2); ul.appendChild(li2);
+    }
   }
-  function mark() { [].forEach.call(ul.querySelectorAll("a"), function (a, i) { a.className = i === sel ? "sel" : ""; if (i === sel) a.scrollIntoView({ block: "nearest" }); }); }
+  function askAI() { var q = inp.value.trim(); if (!q || !window.CCAssistant) return; ov.classList.remove("on"); window.CCAssistant.ask(q); }
+  function mark() { [].forEach.call(ul.querySelectorAll("a"), function (a, i) { a.classList.toggle("sel", i === sel); if (i === sel) a.scrollIntoView({ block: "nearest" }); }); }
   function open() { ov.classList.add("on"); inp.value = ""; msg.style.display = "block"; msg.textContent = T[ES() ? "es" : "en"].hint; ul.innerHTML = ""; load(function () {}); setTimeout(function () { inp.focus(); }, 30); }
   function close() { ov.classList.remove("on"); btn.focus(); }
   btn.addEventListener("click", function (e) { e.stopPropagation(); open(); });
@@ -130,13 +138,13 @@
     if (e.key === "Escape") close();
     else if (e.key === "ArrowDown" && n) { e.preventDefault(); sel = (sel + 1) % n; mark(); }
     else if (e.key === "ArrowUp" && n) { e.preventDefault(); sel = (sel - 1 + n) % n; mark(); }
-    else if (e.key === "Enter" && n) { e.preventDefault(); location.href = ul.querySelectorAll("a")[sel].href; }
+    else if (e.key === "Enter" && n) { e.preventDefault(); var t = ul.querySelectorAll("a")[sel]; if (t.className.indexOf("ccs-ask") > -1) askAI(); else location.href = t.href; }
   });
   document.addEventListener("keydown", function (e) { if (e.key === "/" && !/input|textarea|select/i.test((document.activeElement || {}).tagName || "") && !ov.classList.contains("on")) { e.preventDefault(); open(); } });
 })();
 
 /* Cuccio & Co. assistant (chat), opened from the Contact button. */
 (function () {
-  function go() { if (document.getElementById("ccA-loader")) return; var s = document.createElement("script"); s.id = "ccA-loader"; s.src = "/assistant.js?v=1"; s.defer = true; document.body.appendChild(s); }
+  function go() { if (document.getElementById("ccA-loader")) return; var s = document.createElement("script"); s.id = "ccA-loader"; s.src = "/assistant.js?v=2"; s.defer = true; document.body.appendChild(s); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();

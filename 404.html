@@ -59,7 +59,7 @@ main.wide{max-width:1040px}
 <input id="q" type="search" placeholder="Try: taxes, invoice, templates" aria-label="Search the site" data-tp="ph">
 <ul id="res"></ul>
 <div class="pop">
-<a href="/" data-t="p1">Home</a><a href="/services" data-t="p2">Services &amp; prices</a><a href="/websites" data-t="p3">Websites</a><a href="/tools" data-t="p4">Tools</a><a href="/templates" data-t="p5">Excel templates</a><a href="/start" data-t="p6">Get started</a>
+<a href="/" data-t="p1">Home</a><a href="/services" data-t="p2">Services &amp; prices</a><a href="/websites" data-t="p3">Websites</a><a href="/tools" data-t="p4">Tools</a><a href="/templates" data-t="p5">Excel templates</a><a href="/start" data-t="p6">Get started</a><a href="#ask" data-t="p7">Ask our assistant</a>
 </div>
 </div>
 <script>
@@ -85,7 +85,7 @@ s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return
  if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
 </footer>
 <script>
-const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere una mano con sus números?</b>", "cta2": "Mándeme un mensaje por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Saludar", "cta4": "o escríbame por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "h": "Esta página no está aquí.", "l": "El enlace puede ser viejo o tener un error. Busque lo que necesita:", "p1": "Inicio", "p2": "Servicios y precios", "p3": "Sitios web", "p4": "Herramientas", "p5": "Plantillas de Excel", "p6": "Empezar"};
+const ES={"p7": "Pregunte a nuestro asistente", "nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere una mano con sus números?</b>", "cta2": "Mándeme un mensaje por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Saludar", "cta4": "o escríbame por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "h": "Esta página no está aquí.", "l": "El enlace puede ser viejo o tener un error. Busque lo que necesita:", "p1": "Inicio", "p2": "Servicios y precios", "p3": "Sitios web", "p4": "Herramientas", "p5": "Plantillas de Excel", "p6": "Empezar"};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=((x=>/^(en|es)$/.test(x||'')?x:'')(new URLSearchParams(location.search).get('lang')))||localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
@@ -99,6 +99,6 @@ const L=()=>{const t=T[document.documentElement.lang==='es'?'es':'en'];document.
 b.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)};document.addEventListener('click',e=>{if(!document.getElementById('cfab').contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}});
 L();new MutationObserver(L).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
 <script src="/a11y.js" defer></script>
-<script src="/nav.js?v=20261204" defer></script>
+<script src="/nav.js?v=20261205" defer></script>
 </body>
 </html>
