@@ -71,7 +71,7 @@ main.wide{max-width:1040px}
 <li data-t="n1">We reply in writing, usually within one business day.</li>
 <li data-t="n2">You get the price in writing before any work starts.</li>
 <li data-t="n3">You get a code to <a href="/track">track your order</a>.</li>
-<li data-t="n4">We deliver, explain it in plain words, and fix anything that isn't right for free.</li>
+<li data-t="n4">We deliver, explain it in plain words, and fix anything that isn't right.</li>
 </ol>
 <div class="box">
   <p data-t="cta1"><b>Want a hand with your numbers?</b></p>
@@ -102,7 +102,7 @@ s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return
  if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
 </footer>
 <script>
-const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere una mano con sus números?</b>", "cta2": "Mándeme un mensaje por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Saludar", "cta4": "o escríbame por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "h": "Empiece aquí", "l": "Tres pasos rápidos. Sin formularios ni llamadas.", "s1": "¿Qué necesita?", "s2": "Qué mandarnos", "s3": "Mándelo como prefiera", "tip": "Fotos del teléfono están bien. ¿No tiene todo? Mande lo que tenga y nosotros seguimos.", "wa": "Mandar por WhatsApp", "em": "Mandar por correo", "n0": "Qué pasa después", "n1": "Le respondemos por escrito, normalmente en un día hábil.", "n2": "Recibe el precio por escrito antes de empezar.", "n3": "Recibe un código para <a href='/track'>seguir su pedido</a>.", "n4": "Entregamos, lo explicamos en palabras sencillas y arreglamos gratis lo que no esté bien."};
+const ES={"nav": "Servicios", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere una mano con sus números?</b>", "cta2": "Mándeme un mensaje por WhatsApp o correo, en su idioma. Sin llamadas.", "cta3": "Saludar", "cta4": "o escríbame por WhatsApp", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "h": "Empiece aquí", "l": "Tres pasos rápidos. Sin formularios ni llamadas.", "s1": "¿Qué necesita?", "s2": "Qué mandarnos", "s3": "Mándelo como prefiera", "tip": "Fotos del teléfono están bien. ¿No tiene todo? Mande lo que tenga y nosotros seguimos.", "wa": "Mandar por WhatsApp", "em": "Mandar por correo", "n0": "Qué pasa después", "n1": "Le respondemos por escrito, normalmente en un día hábil.", "n2": "Recibe el precio por escrito antes de empezar.", "n3": "Recibe un código para <a href='/track'>seguir su pedido</a>.", "n4": "Entregamos, lo explicamos en palabras sencillas y arreglamos lo que no esté bien."};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=((x=>/^(en|es)$/.test(x||'')?x:'')(new URLSearchParams(location.search).get('lang')))||localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
