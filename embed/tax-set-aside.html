@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax Set-Aside Calculator (NJ) | Cuccio &amp; Co.</title>
+<meta name="description" content="How much to set aside for taxes if you work for yourself in New Jersey. A calculator by Cuccio &amp; Co.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://cuccioandco.com/tax-calculator">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffaf3;--ink:#11181c;--soft:#4a5a55;--g:#14623f;--gd:#0d3f29;--g2:#edf5ee;--red:#c8102e;--rule:#dfe8e2}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{font:15px/1.45 "Public Sans",system-ui,sans-serif;background:transparent;color:var(--ink)}
+html.solo{background:var(--bg)}html.solo body{max-width:600px;margin:16px auto;padding:0 12px}
+.w{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg)}
+.top{background:var(--gd);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.top h1{font-size:16px;margin:0;flex:1;line-height:1.25;font-weight:800}
+.lg{background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:1px 11px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;flex:none}
+.bd{padding:12px 14px 14px}
+label{display:block;font-weight:600;font-size:14px;margin:4px 0 4px}
+input,select{font-family:inherit;font-weight:700;font-size:17px;padding:8px 10px;border:1.5px solid #cbd9d0;border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus{outline:2px solid var(--g);outline-offset:1px}
+.row{display:flex;gap:8px;align-items:center}.row .cur{font-weight:800;font-size:18px}.row input{flex:1;width:100%}.row select{font-size:14px;font-weight:600;padding:9px 6px}
+.res{background:var(--g2);border-radius:12px;padding:10px 12px;margin-top:12px}
+.big{font-size:15px;margin:0 0 8px}.big b{font-size:28px;color:var(--g);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.grid div{background:#fff;border-radius:10px;padding:7px 8px}
+.grid small{display:block;color:var(--soft);font-size:12px;line-height:1.25}.grid b{font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}td{padding:5px 0;border-top:1px solid #d3e3d8}td+td{text-align:right;font-weight:700;white-space:nowrap;padding-left:8px}
+.note{font-size:12px;color:var(--soft);margin:8px 0 0}
+.ft{font-size:12.5px;padding:8px 14px;border-top:1px solid var(--rule);text-align:center}
+.ft a{color:var(--g);font-weight:700;text-decoration:none}.ft a:hover{text-decoration:underline}
+@media(max-width:400px){.grid b{font-size:15px}.grid small{font-size:11.5px}}
+</style>
+</head>
+<body>
+<script>try{if(window.self===window.top)document.documentElement.classList.add('solo')}catch(e){}</script>
+<div class="w">
+<div class="top"><h1 data-t="h">How much should I set aside for taxes?</h1><button class="lg" id="lg" type="button" aria-label="Español">ES</button></div>
+<div class="bd">
+<label for="amt" data-t="q1">Your business profit (after expenses)</label>
+<div class="row"><span class="cur">$</span><input id="amt" type="number" inputmode="decimal" min="0" step="100" value="3000">
+<select id="per" aria-label="Period"><option value="12" data-t="o1">per month</option><option value="52" data-t="o3">per week</option><option value="1" data-t="o2">per year</option></select></div>
+<div class="res">
+<p class="big"><span data-t="r1">Set aside about</span> <b id="pct">–</b> <span data-t="r2">of your profit</span></p>
+<div class="grid">
+<div><small data-t="g1">Each month</small><b id="mo">–</b></div>
+<div><small data-t="g2">Each quarter</small><b id="qt">–</b></div>
+<div><small data-t="g3">For the year</small><b id="yr">–</b></div>
+</div>
+<table><tr><td data-t="t1">Self-employment tax</td><td id="se">–</td></tr>
+<tr><td data-t="t2">Federal income tax</td><td id="fed">–</td></tr>
+<tr><td data-t="t3">New Jersey income tax</td><td id="nj">–</td></tr></table>
+</div>
+<p class="note" data-t="disc">Estimate for New Jersey: 2026 rates, single filer, standard deduction, this business as your only income. General information, not tax or legal advice.</p>
+</div>
+<div class="ft"><a id="home" href="https://cuccioandco.com/tax-calculator" target="_blank" rel="noopener">Calculator by Cuccio &amp; Co. · cuccioandco.com</a></div>
+</div>
+<script>
+(function(){
+const ES={"h":"¿Cuánto debo apartar para impuestos?","q1":"La ganancia de su negocio (después de gastos)","o1":"por mes","o3":"por semana","o2":"por año","r1":"Aparte aproximadamente","r2":"de su ganancia","g1":"Cada mes","g2":"Cada trimestre","g3":"En el año","t1":"Impuesto de trabajo por cuenta propia","t2":"Impuesto federal sobre ingresos","t3":"Impuesto de Nueva Jersey","disc":"Cálculo para Nueva Jersey: tasas de 2026, persona soltera, deducción estándar, este negocio como su único ingreso. Información general, no es asesoría fiscal ni legal.","home":"Calculadora de Cuccio &amp; Co. · cuccioandco.com"};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);EN.home=document.getElementById('home').innerHTML;
+const URL_EN='https://cuccioandco.com/tax-calculator';
+function set(l){const d=l==='es'?ES:EN;document.querySelectorAll('[data-t]').forEach(e=>{if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});
+ const h=document.getElementById('home');h.innerHTML=d.home;h.href=l==='es'?URL_EN+'?lang=es':URL_EN;
+ const b=document.getElementById('lg');b.textContent=l==='es'?'EN':'ES';b.setAttribute('aria-label',l==='es'?'English':'Español');document.documentElement.lang=l}
+let l='en';try{l=new URLSearchParams(location.search).get('lang')==='es'?'es':'en'}catch(e){}
+set(l);document.getElementById('lg').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
+/* Same math as /tax-calculator */
+function br(x,b){let t=0;for(let i=0;i<b.length;i++){const lo=b[i][0],hi=i+1<b.length?b[i+1][0]:Infinity;if(x>lo)t+=(Math.min(x,hi)-lo)*b[i][1]}return t}
+const FED=[[0,.10],[12400,.12],[50400,.22],[105700,.24],[201775,.32],[256225,.35],[640600,.37]];
+const NJ=[[0,.014],[20000,.0175],[35000,.035],[40000,.05525],[75000,.0637],[500000,.0897],[1000000,.1075]];
+const $=n=>'$'+Math.round(n).toLocaleString('en-US');
+function go(){const a=parseFloat(document.getElementById('amt').value)||0,p=+document.getElementById('per').value,P=Math.max(0,a*p);
+const base=P*0.9235;let se=0;if(base>=400){se=0.124*Math.min(base,184500)+0.029*base+0.009*Math.max(0,base-200000)}
+const fed=br(Math.max(0,P-se/2-16100),FED),nj=br(Math.max(0,P-1000),NJ),tot=se+fed+nj;
+document.getElementById('pct').textContent=P?Math.round(tot/P*100)+'%':'–';
+document.getElementById('mo').textContent=$(tot/12);document.getElementById('qt').textContent=$(tot/4);document.getElementById('yr').textContent=$(tot);
+document.getElementById('se').textContent=$(se);document.getElementById('fed').textContent=$(fed);document.getElementById('nj').textContent=$(nj);}
+document.getElementById('amt').oninput=go;document.getElementById('per').onchange=go;go();
+})();
+</script>
+</body>
+</html>

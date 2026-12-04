@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing Calculator: What Should I Charge? | Cuccio &amp; Co.</title>
+<meta name="description" content="Find the price that covers your costs, your time and your profit, with the markup on cost. A calculator by Cuccio &amp; Co.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://cuccioandco.com/pricing-calculator">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffaf3;--ink:#11181c;--soft:#4a5a55;--g:#14623f;--gd:#0d3f29;--g2:#edf5ee;--red:#c8102e;--rule:#dfe8e2}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{font:15px/1.45 "Public Sans",system-ui,sans-serif;background:transparent;color:var(--ink)}
+html.solo{background:var(--bg)}html.solo body{max-width:600px;margin:16px auto;padding:0 12px}
+.w{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg)}
+.top{background:var(--gd);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.top h1{font-size:16px;margin:0;flex:1;line-height:1.25;font-weight:800}
+.lg{background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:1px 11px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;flex:none}
+.bd{padding:6px 14px 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:end}
+label{display:block;font-weight:600;font-size:13.5px;line-height:1.3;margin:6px 0 0}
+input{display:block;width:100%;margin-top:3px;font-family:inherit;font-weight:700;font-size:16px;padding:7px 9px;border:1.5px solid #cbd9d0;border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+input:focus{outline:2px solid var(--g);outline-offset:1px}
+.res{background:var(--g2);border-radius:12px;padding:10px 12px;margin-top:12px}
+.big{margin:0;font-size:15px}.big b{display:block;font-size:30px;line-height:1.1;color:var(--g);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}td{padding:5px 0;border-top:1px solid #d3e3d8}td+td{text-align:right;font-weight:700;white-space:nowrap;padding-left:8px}
+.warn{color:var(--red);font-weight:700;font-size:13.5px;margin:8px 0 0}
+.note{font-size:12px;color:var(--soft);margin:8px 0 0}
+.ft{font-size:12.5px;padding:8px 14px;border-top:1px solid var(--rule);text-align:center}
+.ft a{color:var(--g);font-weight:700;text-decoration:none}.ft a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<script>try{if(window.self===window.top)document.documentElement.classList.add('solo')}catch(e){}</script>
+<div class="w">
+<div class="top"><h1 data-t="h">What should I charge?</h1><button class="lg" id="lg" type="button" aria-label="Español">ES</button></div>
+<div class="bd">
+<div class="two">
+<label><span data-t="q1">Supplies per job ($)</span><input id="mat" type="number" inputmode="decimal" min="0" step="1" value="35"></label>
+<label><span data-t="q2">Other costs per job ($)</span><input id="oth" type="number" inputmode="decimal" min="0" step="1" value="10"></label>
+<label><span data-t="q3">Hours of work per job</span><input id="hrs" type="number" inputmode="decimal" min="0" step="0.25" value="3"></label>
+<label><span data-t="q4">Pay you want per hour ($)</span><input id="rate" type="number" inputmode="decimal" min="0" step="1" value="25"></label>
+<label><span data-t="q5">Monthly overhead ($)</span><input id="ovh" type="number" inputmode="decimal" min="0" step="10" value="600"></label>
+<label><span data-t="q6">Jobs per month</span><input id="jobs" type="number" inputmode="numeric" min="1" step="1" value="40"></label>
+<label><span data-t="q7">Profit margin you want (%)</span><input id="mgn" type="number" inputmode="decimal" min="0" max="90" step="1" value="20"></label>
+<label><span data-t="q8">Card or app fee (%)</span><input id="fee" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="3"></label>
+</div>
+<div class="res">
+<p class="big"><span data-t="r1">Charge at least</span> <b id="price">–</b></p>
+<table>
+<tr><td data-t="t1">Total cost per job</td><td id="cost">–</td></tr>
+<tr><td data-t="t2">Profit per job (after fees)</td><td id="ppj">–</td></tr>
+<tr><td data-t="t3">Markup on cost</td><td id="mk">–</td></tr>
+<tr><td data-t="t4">Profit per month at this volume</td><td id="ppm">–</td></tr>
+<tr><td data-t="t5">Jobs per month to cover overhead</td><td id="be">–</td></tr>
+</table>
+<p id="msg" class="warn" style="display:none"></p>
+</div>
+<p class="note" data-t="disc">General information, not financial, tax or legal advice.</p>
+</div>
+<div class="ft"><a id="home" href="https://cuccioandco.com/pricing-calculator" target="_blank" rel="noopener">Calculator by Cuccio &amp; Co. · cuccioandco.com</a></div>
+</div>
+<script>
+(function(){
+const ES={"h":"¿Cuánto debo cobrar?","q1":"Materiales por trabajo ($)","q2":"Otros costos por trabajo ($)","q3":"Horas de trabajo por trabajo","q4":"Pago por hora que quiere ($)","q5":"Gastos fijos del mes ($)","q6":"Trabajos al mes","q7":"Margen de ganancia que quiere (%)","q8":"Comisión de tarjeta o app (%)","r1":"Cobre por lo menos","t1":"Costo total por trabajo","t2":"Ganancia por trabajo (después de comisiones)","t3":"Recargo sobre el costo","t4":"Ganancia al mes con este volumen","t5":"Trabajos al mes para cubrir gastos fijos","disc":"Información general, no es asesoría financiera, fiscal ni legal.","home":"Calculadora de Cuccio &amp; Co. · cuccioandco.com"};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);EN.home=document.getElementById('home').innerHTML;
+const URL_EN='https://cuccioandco.com/pricing-calculator';
+const $=id=>document.getElementById(id), n=id=>Math.max(0,parseFloat($(id).value)||0);
+function set(l){const d=l==='es'?ES:EN;document.querySelectorAll('[data-t]').forEach(e=>{if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});
+ const h=$('home');h.innerHTML=d.home;h.href=l==='es'?URL_EN+'?lang=es':URL_EN;
+ const b=$('lg');b.textContent=l==='es'?'EN':'ES';b.setAttribute('aria-label',l==='es'?'English':'Español');document.documentElement.lang=l;calc()}
+/* Same math as /pricing-calculator */
+const usd=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+ const es=document.documentElement.lang==='es';
+ const direct=n('mat')+n('oth')+n('hrs')*n('rate'), jobs=Math.max(1,n('jobs')), ovj=n('ovh')/jobs, cost=direct+ovj;
+ const m=n('mgn')/100, f=n('fee')/100, msg=$('msg');
+ if(1-m-f<=0.05){$('price').textContent='–';['cost','ppj','mk','ppm','be'].forEach(k=>$(k).textContent='–');msg.style.display='block';msg.textContent=es?'El margen más la comisión es demasiado alto. Bájelos.':'Margin plus fee is too high. Lower them.';return}
+ msg.style.display='none';
+ const price=Math.ceil(cost/(1-m-f)), ppj=price*(1-f)-cost, contrib=price*(1-f)-direct;
+ $('price').textContent=usd(price).replace('.00','');
+ $('cost').textContent=usd(cost); $('ppj').textContent=usd(ppj);
+ $('mk').textContent=cost>0?Math.round((price/cost-1)*100)+'%':'–';
+ $('ppm').textContent=usd(ppj*jobs);
+ $('be').textContent=contrib>0?Math.ceil(n('ovh')/contrib):(es?'Precio muy bajo':'Price too low');
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+let l='en';try{l=new URLSearchParams(location.search).get('lang')==='es'?'es':'en'}catch(e){}
+set(l);$('lg').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
+})();
+</script>
+</body>
+</html>
