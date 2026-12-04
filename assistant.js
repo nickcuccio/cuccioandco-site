@@ -5,21 +5,15 @@
   var RELAY = "https://ovel.cuccio-nicholas.workers.dev";
   var KEY = "cc-assistant-chat";
   var T = {
-    en: { item: "Ask our assistant", itemSub: "Answers in seconds", title: "Cuccio & Co. Assistant", sub: "Questions about bookkeeping, payroll, prices", hi: "Hi! I'm the Cuccio & Co. assistant. Ask me about bookkeeping, payroll, starting a business or our prices.", ph: "Type your question…", send: "Send", close: "Close", fresh: "New chat", wa: "Message Nicholas on WhatsApp", err: "Sorry, I can't answer right now. Message us on WhatsApp: (551) 245-8522.", limit: "You've reached today's limit. Message us on WhatsApp: (551) 245-8522.", chips: ["How much is bookkeeping?", "I'm behind on my books", "Help me start an LLC"], btn: "Ask us", hand: "Want Nicholas to take it from here? Send him this chat and he'll reply in writing, usually within one business day.", handWa: "Send on WhatsApp", handEm: "Send by email", waHi: "Hi Nicholas! I was chatting with your website assistant.", waQ: "My question: ", emSub: "Question from the website" },
-    es: { item: "Pregunte a nuestro asistente", itemSub: "Respuestas en segundos", title: "Asistente de Cuccio & Co.", sub: "Preguntas sobre contabilidad, nómina, precios", hi: "¡Hola! Soy el asistente de Cuccio & Co. Pregúnteme sobre contabilidad, nómina, cómo abrir un negocio o nuestros precios.", ph: "Escriba su pregunta…", send: "Enviar", close: "Cerrar", fresh: "Nuevo chat", wa: "Escríbale a Nicholas por WhatsApp", err: "Perdón, no puedo responder ahora. Escríbanos por WhatsApp: (551) 245-8522.", limit: "Llegó al límite de hoy. Escríbanos por WhatsApp: (551) 245-8522.", chips: ["¿Cuánto cuesta la contabilidad?", "Estoy atrasado con mis cuentas", "Quiero abrir una LLC"], btn: "Pregúntenos", hand: "¿Quiere que Nicholas siga desde aquí? Envíele este chat y le responderá por escrito, normalmente en un día hábil.", handWa: "Enviar por WhatsApp", handEm: "Enviar por correo", waHi: "¡Hola Nicholas! Estaba hablando con el asistente de su sitio web.", waQ: "Mi pregunta: ", emSub: "Pregunta desde el sitio web" }
+    en: { item: "Ask our assistant", itemSub: "Answers in seconds", title: "Cuccio & Co. Assistant", sub: "Questions about templates, tools and money", hi: "Hi! I'm the Cuccio & Co. assistant. Ask me about our Excel templates, our calculators or any money question for your business.", ph: "Type your question…", send: "Send", close: "Close", fresh: "New chat", wa: "See the Templates", err: "Sorry, I can't answer right now. Please try again in a little while.", limit: "You've reached today's limit. Please come back tomorrow.", chips: ["Which template should I start with?", "What's in the Money Kit?", "How much should I save for taxes?"], btn: "Ask us", hand: "Ready to get organized? Our Excel templates do the math for you, in English and Spanish.", handWa: "Get the Money Kit ($29)", handEm: "See all templates", waHi: "Hi Nicholas! I was chatting with your website assistant.", waQ: "My question: ", emSub: "Question from the website" },
+    es: { item: "Pregunte a nuestro asistente", itemSub: "Respuestas en segundos", title: "Asistente de Cuccio & Co.", sub: "Preguntas sobre plantillas, herramientas y dinero", hi: "¡Hola! Soy el asistente de Cuccio & Co. Pregúnteme sobre nuestras plantillas de Excel, nuestras calculadoras o cualquier pregunta de dinero para su negocio.", ph: "Escriba su pregunta…", send: "Enviar", close: "Cerrar", fresh: "Nuevo chat", wa: "Ver las Plantillas", err: "Perdón, no puedo responder ahora. Intente de nuevo en un rato.", limit: "Llegó al límite de hoy. Vuelva mañana.", chips: ["¿Con qué plantilla empiezo?", "¿Qué trae el Kit de Dinero?", "¿Cuánto guardo para impuestos?"], btn: "Pregúntenos", hand: "¿Listo para organizarse? Nuestras plantillas de Excel hacen las cuentas por usted, en inglés y español.", handWa: "Comprar el Kit de Dinero ($29)", handEm: "Ver todas las plantillas", waHi: "¡Hola Nicholas! Estaba hablando con el asistente de su sitio web.", waQ: "Mi pregunta: ", emSub: "Pregunta desde el sitio web" }
   };
   var PAGE = {
-    payroll: [["How much is payroll for 5 people?", "What do I need to start payroll?"], ["¿Cuánto cuesta la nómina para 5 personas?", "¿Qué necesito para empezar la nómina?"]],
-    cleanup: [["I'm a year behind. What does it cost?", "What do you need from me?"], ["Tengo un año atrasado. ¿Cuánto cuesta?", "¿Qué necesita de mí?"]],
-    "business-setup": [["Should I form an LLC?", "How much is setup?"], ["¿Debo formar una LLC?", "¿Cuánto cuesta abrir el negocio?"]],
-    "real-estate": [["I have 3 rentals. Which plan fits?", "What is the Deal Check?"], ["Tengo 3 rentas. ¿Qué plan me conviene?", "¿Qué es el Deal Check?"]],
-    capital: [["How do I get loan-ready?", "Can you review a loan offer?"], ["¿Cómo me preparo para un préstamo?", "¿Pueden revisar una oferta de préstamo?"]],
-    websites: [["What comes with a website?", "Can you fix my Google listing?"], ["¿Qué incluye un sitio web?", "¿Pueden arreglar mi perfil de Google?"]],
-    advisory: [["Are my prices too low?", "What is the 90-Day Growth Plan?"], ["¿Mis precios están muy bajos?", "¿Qué es el plan de 90 días?"]],
-    checkup: [["What happens in a Money Check-Up?"], ["¿Qué incluye el chequeo de dinero?"]],
-    templates: [["Which template should I start with?"], ["¿Con qué plantilla empiezo?"]],
-    "tax-calculator": [["How much should I set aside for taxes?"], ["¿Cuánto debo apartar para impuestos?"]]
+    templates: [["Which template should I start with?", "What's the difference between Simple and Pro?"], ["¿Con qué plantilla empiezo?", "¿Cuál es la diferencia entre Simple y Pro?"]],
+    "tax-calculator": [["Can you help me read my result?", "How much should I set aside for taxes?"], ["¿Me ayuda a entender mi resultado?", "¿Cuánto debo apartar para impuestos?"]],
+    checkup: [["What does my score mean?"], ["¿Qué significa mi puntaje?"]]
   };
+
   function pageChips(i) {
     var k = location.pathname.replace(/^\/|\.html$|\/$/g, "");
     if (/calculator|checker|maker|planner/.test(k) && !PAGE[k]) return i ? ["¿Me ayuda a entender mi resultado?"] : ["Can you help me read my result?"];
@@ -65,7 +59,7 @@
   box.innerHTML = '<div class="h"><span class="av">C&amp;Co</span><span><b class="tt"></b><small class="ts"></small></span><button type="button" class="x" aria-label="Close">×</button></div>' +
     '<div class="log" aria-live="polite"></div><div class="chips"></div>' +
     '<form><input maxlength="1000" autocomplete="off"><button type="submit"></button></form>' +
-    '<div class="f"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/15512458522"></a><button type="button" class="nw"></button></div>';
+    '<div class="f"><a class="wa" href="/templates"></a><button type="button" class="nw"></button></div>';
   document.body.appendChild(box);
   var log = box.querySelector(".log"), input = box.querySelector("input"), chips = box.querySelector(".chips");
   var msgs = []; try { msgs = JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (e) {}
@@ -102,8 +96,8 @@
     if (handShown) return; handShown = true; var L = t();
     var c = document.createElement("div"); c.className = "hand";
     c.innerHTML = "<p>" + esc(L.hand) + '</p><div class="r"><a class="w" target="_blank" rel="noopener"></a><a class="e"></a></div>';
-    c.querySelector(".w").textContent = L.handWa; c.querySelector(".w").href = waUrl();
-    c.querySelector(".e").textContent = L.handEm; c.querySelector(".e").href = emUrl();
+    c.querySelector(".w").textContent = L.handWa; c.querySelector(".w").href = "https://cuccio.gumroad.com/l/money-kit";
+    c.querySelector(".e").textContent = L.handEm; c.querySelector(".e").href = "/templates";
     log.appendChild(c); log.scrollTop = log.scrollHeight;
   }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -137,7 +131,7 @@
         if (res.ok && res.j.text) {
           msgs.push({ role: "assistant", content: res.j.text }); save(); w.innerHTML = linkify(res.j.text);
           var nu = msgs.filter(function (m) { return m.role === "user"; }).length;
-          if (nu >= 2 || /price|cost|how much|start|sign up|hire|behind|catch up|setup|set up|llc|payroll|precio|cuesta|cu[aá]nto|empez|contratar|atrasad|abrir|n[oó]mina/i.test(q)) handCard();
+          if (nu >= 3 || /price|cost|how much|template|excel|kit|track|organi[sz]|buy|start|precio|cuesta|cu[aá]nto|plantilla|kit|comprar|empez|organiz/i.test(q)) handCard();
         }
         else { msgs.pop(); save(); w.innerHTML = linkify(res.j && res.j.error === "limit_user" ? t().limit : t().err); }
       })
@@ -149,7 +143,7 @@
   box.querySelector(".x").onclick = close;
   box.querySelector("form").onsubmit = function (e) { e.preventDefault(); ask(input.value); };
   box.querySelector(".nw").onclick = function () { msgs = []; save(); handShown = false; draw(); };
-  box.querySelector(".wa").addEventListener("click", function () { this.href = msgs.length ? waUrl() : "https://wa.me/15512458522"; });
+  
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.classList.contains("on")) close(); });
 
   var btn = null, menu = document.getElementById("cfabm");

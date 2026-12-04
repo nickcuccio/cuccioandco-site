@@ -1,10 +1,9 @@
 /* Cuccio & Co. grouped menu: turns Services, Tools, Learn and Companies into dropdowns. */
 (function () {
   var M = {
-    "/services": { en: "Services", es: "Servicios", groups: [
-      { en: "Bookkeeping", es: "Contabilidad", links: [["/services", "Monthly Bookkeeping", "Contabilidad Mensual"], ["/cleanup", "Clean Up Your Books", "Ponga sus Libros al Día"], ["/business-setup", "Business Setup", "Abra su Negocio"], ["/payroll", "Payroll", "Nómina"], ["/build-your-plan", "Build Your Plan", "Arme su Plan"], ["/start", "Get Started", "Empiece Aquí"]] },
-      { en: "Grow", es: "Crezca", links: [["/advisory", "Advisory", "Consultoría"], ["/capital", "Capital & Loans", "Capital y Préstamos"], ["/real-estate", "Real Estate", "Bienes Raíces"]] },
-      { en: "Design", es: "Diseño", links: [["/websites", "Websites", "Sitios Web"], ["/google-listing", "Google Listing", "Perfil de Google"], ["/translation", "Translation", "Traducción"]] }] },
+    "/services": { en: "Shop", es: "Tienda", groups: [
+      { en: "Excel Templates", es: "Plantillas de Excel", links: [["/templates", "All Templates", "Todas las Plantillas"], ["https://cuccio.gumroad.com/l/money-kit", "Business Money Kit · $29", "Kit de Dinero · $29"], ["https://cuccio.gumroad.com/l/all-in-bundle", "All-in Bundle · $49", "Paquete Completo · $49"], ["https://cuccio.gumroad.com/l/year-end-kit", "Close Out Your Year Kit · $19", "Kit de Cierre de Año · $19"]] },
+      { en: "Single Trackers", es: "Hojas Sueltas", links: [["https://cuccio.gumroad.com/l/cash-log", "Daily Cash & Sales Log · $9", "Registro Diario de Caja · $9"], ["https://cuccio.gumroad.com/l/tax-tracker", "Tax Set-Aside Tracker · $7", "Apartado para Impuestos · $7"], ["https://cuccio.gumroad.com/l/contractor-job-costing", "Job & Project Costing · $9", "Costos por Trabajo · $9"], ["https://cuccio.gumroad.com/l/free-planner", "12-Month Cash-Flow Planner", "Planificador de Flujo de Caja"]] }] },
     "/tools": { en: "Tools", es: "Herramientas", groups: [
       { en: "Calculators", es: "Calculadoras", links: [["/pricing-calculator", "Pricing Calculator", "Calculadora de Precios"], ["/margin-calculator", "Margin & Markup", "Margen y Recargo"], ["/loan-calculator", "Loan Calculator", "Calculadora de Préstamos"], ["/tax-calculator", "Tax Set-Aside", "Apartado para Impuestos"], ["/nj-minimum-wage-calculator", "2027 NJ Minimum Wage", "Salario Mínimo NJ 2027"], ["/nj-employee-cost-calculator", "True Cost of an Employee", "Costo Real de un Empleado"], ["/break-even-calculator", "Break-Even Calculator", "Punto de Equilibrio"]] },
       { en: "Paperwork", es: "Papeleo", links: [["/invoice-maker", "Invoice Maker", "Facturas"], ["/get-paid", "Payment Reminders", "Recordatorios de Pago"], ["/1099-checker", "1099 Checker", "Revisor de 1099"], ["/w9-request", "W-9 Request Message", "Mensaje para Pedir el W-9"], ["/year-end-checklist", "Year-End Checklist", "Lista de Fin de Año"], ["/tax-dates-2027", "2027 Tax Dates", "Fechas de Impuestos 2027"]] },
@@ -14,8 +13,8 @@
       { en: "Guides", es: "Guías", links: [["/tips", "All Guides", "Todas las Guías"], ["/1099-nec-guide-2026", "1099-NEC for 2026", "1099-NEC para 2026"], ["/new-jersey-sales-tax-basics", "NJ Sales Tax Basics", "Impuesto de Ventas de NJ"], ["/how-to-price-a-job", "How to Price a Job", "Cómo Poner Precio"]] },
       { en: "Media", es: "Medios", links: [["/blog", "Blog", "Blog"], ["/videos", "Videos", "Videos"], ["/money-quiz", "Money Quiz", "Quiz de Dinero"], ["/dictionary", "Money Dictionary", "Diccionario"]] }] },
     "/companies": { en: "What We Do", es: "Lo Que Hacemos", groups: [
-      { en: "Cuccio & Co.", es: "Cuccio & Co.", links: [["/services", "Bookkeeping", "Contabilidad"], ["/payroll", "Payroll", "Nómina"], ["/business-setup", "Business Setup", "Abra su Negocio"], ["/advisory", "Advisory", "Consultoría"], ["/capital", "Capital & Loans", "Capital y Préstamos"]] },
-      { en: " ", es: " ", links: [["/real-estate", "Real Estate", "Bienes Raíces"], ["/markets", "Markets", "Mercados"], ["/websites", "Websites & Design", "Sitios Web y Diseño"], ["/templates", "Shop", "Tienda"], ["/companies", "Everything We Do", "Todo Lo Que Hacemos"]] }] }
+      { en: "Cuccio & Co.", es: "Cuccio & Co.", links: [["/templates", "Excel Templates", "Plantillas de Excel"], ["/tools", "Calculators & Tools", "Calculadoras y Herramientas"], ["/tips", "Money Guides", "Guías de Dinero"], ["/dictionary", "Money Dictionary", "Diccionario"]] },
+      { en: "News", es: "Noticias", links: [["/live", "Live Now", "En Vivo"], ["/market-recap", "Daily Market Recap", "Resumen Diario del Mercado"], ["/nj-business-news", "NJ Business News", "Noticias de Negocios NJ"], ["/videos", "Videos", "Videos"]] }] }
   };
   var css = ".ddw{position:relative;display:inline-block}" +
     ".ddb{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:6px 4px;font-weight:inherit}" +
@@ -145,6 +144,6 @@
 
 /* Cuccio & Co. assistant (chat), opened from the Contact button. */
 (function () {
-  function go() { if (document.getElementById("ccA-loader")) return; var s = document.createElement("script"); s.id = "ccA-loader"; s.src = "/assistant.js?v=2"; s.defer = true; document.body.appendChild(s); }
+  function go() { if (document.getElementById("ccA-loader")) return; var s = document.createElement("script"); s.id = "ccA-loader"; s.src = "/assistant.js?v=3"; s.defer = true; document.body.appendChild(s); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
