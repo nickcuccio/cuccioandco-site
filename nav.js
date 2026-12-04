@@ -91,7 +91,9 @@
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var btn = document.createElement("button"); btn.id = "ccs-btn"; btn.type = "button";
   btn.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/></svg>";
-  nav.appendChild(btn);
+  var navUl = nav.querySelector("ul");
+  if (navUl) { var li = document.createElement("li"); li.appendChild(btn); var before = navUl.querySelector(".navcta") || navUl.querySelector("#lang") && navUl.querySelector("#lang").closest("li"); if (before) navUl.insertBefore(li, before); else navUl.appendChild(li); }
+  else { var holder = nav.querySelector(".wrap") || nav; var last = holder.lastElementChild; if (last && last.tagName !== "A" && holder === nav.querySelector(".wrap")) last.appendChild(btn); else holder.appendChild(btn); }
   var ov = document.createElement("div"); ov.id = "ccs"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
   ov.innerHTML = "<div class='bx'><input type='search' autocomplete='off' spellcheck='false'><div class='msg'></div><ul></ul></div>";
   document.body.appendChild(ov);
