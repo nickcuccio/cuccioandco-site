@@ -134,3 +134,9 @@
   });
   document.addEventListener("keydown", function (e) { if (e.key === "/" && !/input|textarea|select/i.test((document.activeElement || {}).tagName || "") && !ov.classList.contains("on")) { e.preventDefault(); open(); } });
 })();
+
+/* Cuccio & Co. assistant (chat), opened from the Contact button. */
+(function () {
+  function go() { if (document.getElementById("ccA-loader")) return; var s = document.createElement("script"); s.id = "ccA-loader"; s.src = "/assistant.js?v=1"; s.defer = true; document.body.appendChild(s); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
