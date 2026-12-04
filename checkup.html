@@ -133,7 +133,7 @@ qs:[
 ["¿Tiene un presupuesto para el año?",["Sí, y lo reviso","Tengo una idea general","No tengo presupuesto"],["Haga un presupuesto sencillo","Aunque sea de una página, un presupuesto le ayuda a prepararse para meses lentos y decidir cuándo contratar o comprar equipo."]],
 ["¿Qué tan preparado está para la temporada de impuestos?",["Listo para entregar todo","Me tocará correr un poco","Me preocupa mucho"],["Prepárese temprano para los impuestos","Reúna ahora 12 meses de estados de cuenta, ventas, recibos de compras grandes e información de contratistas, no la semana antes de su cita."]]
 ]}};
-let lang=(()=>{try{const s=localStorage.getItem('lang');if(s==='es'||s==='en')return s}catch(e){}return (navigator.language||'').toLowerCase().startsWith('es')?'es':'en'})();
+let lang=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='es'||q==='en')return q;const s=localStorage.getItem('lang');if(s==='es'||s==='en')return s}catch(e){}return (navigator.language||'').toLowerCase().startsWith('es')?'es':'en'})();
 let i=0,ans=[];
 const $=id=>document.getElementById(id);
 function applyLang(){const d=T[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(d[k])el.textContent=d[k]});$('lang').textContent=d.langBtn;$('lang').setAttribute('aria-label',d.langLabel);if($('result').style.display==='block')showResult();else render()}
