@@ -2,6 +2,7 @@
    New article? Add one line to A below: slug, topic, English title, Spanish title (use "" when the page has only one language). */
 (function () {
   var A = [
+    ["economic-calendar", "markets", "Economic Calendar 2027: Fed Meetings, Jobs Report, Inflation and Market Holidays", "Calendario Económico 2027: Fed, Empleo, Inflación y Feriados del Mercado"],
     ["market-week-2026-12-04", "markets", "Week in the Markets: Nov. 30–Dec. 4, 2026", ""],
     ["1099-nec-guide-2026", "tax", "1099-NEC for 2026: Who Gets One, the New $2,000 Rule and the Deadline", "1099-NEC para 2026: Quién lo Recibe, la Nueva Regla de $2,000 y la Fecha Límite"],
     ["tips-before-tax-season", "tax", "5 Things to Do Before Tax Season", "5 Cosas que Hacer Antes de la Temporada de Impuestos"],
