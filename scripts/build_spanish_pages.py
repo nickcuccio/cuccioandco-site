@@ -34,7 +34,7 @@ PAGES = {
  "cash-sales-log-template": ("Plantilla de Registro Diario de Efectivo y Ventas (Excel) | Cuccio & Co.",
    "Registro diario en Excel: ventas en efectivo, con tarjeta y otras, sobrante o faltante en la caja, depósitos pendientes y resumen mensual. En español e inglés. $9."),
  "trade-journal-template": ("Plantilla de Excel: Diario de Operaciones (Trading) | Cuccio & Co.",
-   "Diario de operaciones en Excel para acciones y opciones: registro de 500 operaciones, porcentaje de aciertos, factor de ganancia, resultados por estrategia y gráfica mensual. Hoja en inglés. $19."),
+   "Diario de operaciones en Excel para acciones y opciones: registro de 500 operaciones, porcentaje de aciertos, factor de ganancia, resultados por estrategia y gráfica mensual. En español e inglés. $19."),
  "self-employed-tax-tracker-template": ("Control de Apartado para Impuestos por Cuenta Propia (Excel, Nueva Jersey) | Cuccio & Co.",
    "Control en Excel para los impuestos de quien trabaja por cuenta propia en Nueva Jersey: cuánto apartar cada mes, si va adelantado o atrasado y sus 4 pagos trimestrales. $7."),
 }
