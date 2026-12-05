@@ -49,7 +49,7 @@ main.wide{max-width:1040px}
 <div class="bankutil">Questions about a template? Ask our assistant, any time.</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/templates" data-t="nav">Templates</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><button id="lang" type="button">ES</button></header>
 <main>
 <h1 data-t="h">Blog</h1>
-<p class="lede" data-t="l">Money tips for business owners, plamarket notes, and tools. </p>
+<p class="lede" data-t="l">Money tips for business owners, plain-word market notes, and tools. In your language.</p>
 <p><a href="/markets" data-t="mk">See today's markets →</a></p>
 <div id="posts">
 <!--post--><a class="card" href="/market-week-2026-12-04"><span class="tag">Market note</span><b>Week in the Markets: Nov. 30–Dec. 4, 2026</b><span>Stocks flat for the week, jobs fell in November, and the Fed meets next.</span></a>
@@ -102,6 +102,30 @@ const T={en:['Contact','Shop templates','Excel, English + Spanish','Email'],es:[
 const L=()=>{const t=T[document.documentElement.lang==='es'?'es':'en'];document.querySelectorAll('[data-cf]').forEach(e=>e.textContent=t[+e.dataset.cf])};
 b.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)};document.addEventListener('click',e=>{if(!document.getElementById('cfab').contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}});
 L();new MutationObserver(L).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
+<script>(function(){
+const TAG={"Market note":"Nota del mercado","Markets":"Mercados","Guide":"Guía","Tool":"Herramienta","Money tip":"Consejo de dinero","En español":"En español"};
+const C={"/market-week-2026-12-04":["La Semana en los Mercados: 30 de nov. al 4 de dic. de 2026","Las acciones terminaron la semana casi igual, el empleo bajó en noviembre y la Fed se reúne pronto."],
+"/stock-market-tracker":["Rastreador de la Bolsa en Vivo","Gráfica en vivo de cualquier acción, mapa de calor del mercado y las acciones que más se mueven hoy."],
+"/ai-powered-trading":["Trading con IA: lo que la IA puede y no puede hacer","Use la IA para leer los mercados más rápido, y aprenda a reconocer las estafas."],
+"/1099-nec-guide-2026":["El 1099-NEC en 2026: la nueva regla de $2,000","Quién lo recibe, los formularios W-9 y la fecha límite del 1 de febrero."],
+"/get-paid":["Cobre lo suyo: recordatorios de pago","¿Un cliente no le ha pagado? Haga un recordatorio amable o firme y mándelo por WhatsApp."],
+"/where-does-100-go":["¿A dónde se van $100 de ventas?","Escoja su tipo de negocio y vea cómo $100 se reparten entre costos y ganancia."],
+"/dictionary":["Diccionario de contabilidad: inglés ↔ español","51 palabras de dinero en inglés sencillo y en español sencillo."],
+"/margin-calculator":["Calculadora de margen de ganancia y markup","Escriba dos de estos: costo, precio, margen o markup."],
+"/loan-calculator":["Calculadora de préstamos para negocios","Pago mensual, interés total y lo que le cuesta un cambio de 1% en la tasa."],
+"/invoice-maker":["Hacer facturas","Haga una factura y guárdela como PDF. Sin registrarse."],
+"/pricing-calculator":["¿Cuánto debo cobrar? (calculadora de precios)","Escriba sus costos y la ganancia que quiere, y vea el precio que debe cobrar."],
+"/tips-before-tax-season":["5 cosas que hacer antes de la temporada de impuestos","Una lista corta para que los impuestos le cuesten menos y le den menos estrés."],
+"/tips-separate-business-account":["Por qué su negocio necesita su propia cuenta de banco","La forma más fácil de poner orden en sus cuentas."],
+"/tax-calculator":["Calculadora de cuánto apartar para impuestos","Escriba su ganancia y vea cuánto guardar para impuestos."],
+"/checkup":["¿Qué tan sanas están sus cuentas? (chequeo de 2 minutos)","Conteste 8 preguntas y reciba una calificación y 3 cosas que arreglar."]};
+const cards=[...document.querySelectorAll('#posts a.card')];
+const EN=cards.map(a=>[...a.children].map(e=>e.textContent));
+function tr(){const es=document.documentElement.lang==='es';cards.forEach((a,i)=>{const k=a.getAttribute('href'),t=a.querySelector('.tag'),b=a.querySelector('b'),sp=a.querySelector('b+span'),c=C[k];
+ if(t)t.textContent=es&&TAG[EN[i][0]]?TAG[EN[i][0]]:EN[i][0];
+ if(b)b.textContent=es&&c?c[0]:EN[i][1];
+ if(sp)sp.textContent=es&&c?c[1]:EN[i][2];});}
+tr();new MutationObserver(tr).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
 <script src="/a11y.js" defer></script>
 <script src="/nav.js?v=20261207" defer></script>
 </body>
