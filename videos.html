@@ -50,7 +50,7 @@ main.wide{max-width:1040px}
 <div class="bankutil">Questions about a template? Ask our assistant, any time.</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/templates" data-t="nav">Templates</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><button id="lang" type="button">ES</button></header>
 <main class="wide">
 <h1 data-t="h">Videos</h1>
-<p class="lede" data-t="l">Short videos on money, business and the economy, explained in plain English (y en español).</p>
+<p class="lede" data-t="l">Short videos on money, business and the economy (y en español).</p>
 <p class="social"><a href="https://www.youtube.com/@cuccioandco" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/cuccio.and.co" target="_blank" rel="noopener">Instagram</a></p>
 <div class="vids" id="vids"></div>
 <div class="empty" id="empty" data-t="empty"><b>New videos are on the way.</b><br>Follow on YouTube or TikTok to see them first.</div>
@@ -84,7 +84,7 @@ s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return
  if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
 </footer>
 <script>
-const ES={"nav": "Plantillas", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere todas las herramientas de dinero en un solo lugar?</b>", "cta2": "Consiga nuestras plantillas de Excel en inglés y español. Llene las celdas amarillas y la cuenta se hace sola.", "cta3": "Ver las Plantillas", "cta4": "o pregunte a nuestro asistente", "disc": "Información general, no es asesoría fiscal, legal ni de inversión.", "h": "Videos", "l": "Videos cortos sobre dinero, negocios y la economía, explicados de forma sencilla (and in English).", "empty": "<b>Pronto habrá videos nuevos.</b><br>Síganos en YouTube o TikTok para verlos primero."};
+const ES={"nav": "Plantillas", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere todas las herramientas de dinero en un solo lugar?</b>", "cta2": "Consiga nuestras plantillas de Excel en inglés y español. Llene las celdas amarillas y la cuenta se hace sola.", "cta3": "Ver las Plantillas", "cta4": "o pregunte a nuestro asistente", "disc": "Información general, no es asesoría fiscal, legal ni de inversión.", "h": "Videos", "l": "Videos cortos sobre dinero, negocios y la economía (and in English).", "empty": "<b>Pronto habrá videos nuevos.</b><br>Síganos en YouTube o TikTok para verlos primero."};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=((x=>/^(en|es)$/.test(x||'')?x:'')(new URLSearchParams(location.search).get('lang')))||localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
