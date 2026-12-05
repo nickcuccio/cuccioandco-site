@@ -147,3 +147,9 @@
   function go() { if (document.getElementById("ccA-loader")) return; var s = document.createElement("script"); s.id = "ccA-loader"; s.src = "/assistant.js?v=4"; s.defer = true; document.body.appendChild(s); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
+
+/* Feedback tab on every page (the /feedback page shows the form inline instead). */
+(function () {
+  function go() { if (document.querySelector('script[src*="feedback.js"]')) return; var s = document.createElement("script"); s.src = "/feedback.js?v=1"; s.defer = true; document.body.appendChild(s); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
