@@ -1,0 +1,108 @@
+/* Article pages: reading time and share buttons under the headline, and "Read Next" links at the end. English and Spanish.
+   New article? Add one line to A below: slug, topic, English title, Spanish title (use "" when the page has only one language). */
+(function () {
+  var A = [
+    ["market-week-2026-12-04", "markets", "Week in the Markets: Nov. 30–Dec. 4, 2026", ""],
+    ["1099-nec-guide-2026", "tax", "1099-NEC for 2026: Who Gets One, the New $2,000 Rule and the Deadline", "1099-NEC para 2026: Quién lo Recibe, la Nueva Regla de $2,000 y la Fecha Límite"],
+    ["tips-before-tax-season", "tax", "5 Things to Do Before Tax Season", "5 Cosas que Hacer Antes de la Temporada de Impuestos"],
+    ["year-end-checklist", "tax", "Close Out 2026: Year-End Checklist for Business Owners", "Cierre su 2026: Lista de Fin de Año para Negocios"],
+    ["how-long-to-keep-business-records", "tax", "How Long Should You Keep Business Receipts and Records?", "¿Cuánto Tiempo Debe Guardar los Recibos y Registros de su Negocio?"],
+    ["new-jersey-sales-tax-basics", "tax", "New Jersey Sales Tax Basics for Shops, Restaurants and Service Businesses", "Lo Básico del Impuesto de Ventas de Nueva Jersey"],
+    ["cuanto-apartar-para-impuestos-nj", "tax", "", "¿Cuánto Debo Apartar para Impuestos si Trabajo por mi Cuenta en Nueva Jersey?"],
+    ["como-deducir-millas-negocio", "tax", "", "Cómo Deducir las Millas de su Carro de Negocio en 2026"],
+    ["employee-or-contractor-new-jersey", "people", "Employee or Independent Contractor? How to Tell in New Jersey", "¿Empleado o Contratista Independiente? Cómo Saberlo en Nueva Jersey"],
+    ["how-to-pay-yourself-single-member-llc", "money", "How Do You Pay Yourself From a Single-Member LLC?", "¿Cómo se Paga a sí Mismo Desde una LLC de un Solo Dueño?"],
+    ["bookkeeping-vs-accounting", "money", "Bookkeeping vs. Accounting: What's the Difference?", "Contabilidad Diaria vs. Contaduría: ¿Cuál es la Diferencia?"],
+    ["what-is-a-profit-and-loss-statement", "money", "What Is a Profit and Loss Statement?", "¿Qué es un Estado de Ganancias y Pérdidas?"],
+    ["where-does-100-go", "money", "Where Does $100 of Sales Go?", "¿A Dónde se Van $100 de Ventas?"],
+    ["tips-separate-business-account", "money", "Why Your Business Needs Its Own Bank Account", "Por Qué su Negocio Necesita su Propia Cuenta de Banco"],
+    ["how-to-track-cash-sales", "money", "How to Keep Track of Cash Sales", "Cómo Llevar el Control de las Ventas en Efectivo"],
+    ["how-to-price-a-job", "money", "How to Price a Job So It Actually Makes Money", "Cómo Ponerle Precio a un Trabajo para que Deje Ganancia"]
+  ];
+  var NEAR = { tax: ["people", "money"], people: ["tax", "money"], money: ["tax", "markets"], markets: ["money", "tax"] };
+  var slug = location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "");
+  var me = null;
+  A.forEach(function (a) { if (a[0] === slug) me = a; });
+  var main = document.querySelector("main"), h1 = main && main.querySelector("h1");
+  if (!me || !h1) return;
+
+  var es = function () { return (document.documentElement.lang || "").slice(0, 2) === "es"; };
+  var L = {
+    en: { min: " min read", share: "Share", copy: "Copy Link", copied: "Link copied", email: "Email", next: "Read Next", all: "All guides →" },
+    es: { min: " min de lectura", share: "Compartir", copy: "Copiar Enlace", copied: "Enlace copiado", email: "Correo", next: "Lea También", all: "Todas las guías →" }
+  };
+  var url = location.origin + "/" + slug;
+
+  var css = document.createElement("style");
+  css.textContent = ".artbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:6px 0 18px;font-size:14px}" +
+    ".artbar .rt{color:var(--muted,#5d6b62);margin-right:6px}" +
+    ".artbar a,.artbar button{font:inherit;font-size:13px;font-weight:700;color:var(--green,#14623f);background:transparent;border:1px solid var(--rule,#cfdccf);border-radius:999px;padding:6px 12px;cursor:pointer;text-decoration:none;line-height:1.2}" +
+    ".artbar a:hover,.artbar button:hover{border-color:var(--green,#14623f)}" +
+    ".artbar .sh{background:var(--green,#14623f);color:#fff;border-color:var(--green,#14623f)}" +
+    ".readnext{margin:34px 0 10px;padding-top:18px;border-top:2px solid var(--green,#14623f)}" +
+    ".readnext h2{font-size:20px;margin:0 0 12px}" +
+    ".readnext ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}" +
+    ".readnext li a{display:block;padding:12px 14px;border:1px solid var(--rule,#cfdccf);border-radius:14px;text-decoration:none;color:inherit;font-weight:600;background:var(--card,#fff)}" +
+    ".readnext li a:hover{border-color:var(--green,#14623f)}" +
+    ".readnext li small{display:block;font-weight:400;font-size:12px;color:var(--red,#c8102e);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}" +
+    ".readnext .all{display:inline-block;margin-top:12px;font-weight:700;color:var(--green,#14623f)}" +
+    "@media print{.artbar,.readnext{display:none}}";
+  document.head.appendChild(css);
+
+  var bar = document.createElement("div");
+  bar.className = "artbar";
+  h1.parentNode.insertBefore(bar, h1.nextSibling);
+  var rn = document.createElement("section");
+  rn.className = "readnext";
+  main.appendChild(rn);
+
+  var TOPIC = { en: { tax: "Taxes", people: "Hiring", money: "Money Basics", markets: "Markets" }, es: { tax: "Impuestos", people: "Contratar", money: "Finanzas Básicas", markets: "Mercados" } };
+
+  var hasRT = /min read|min de lectura/i.test(main.textContent.slice(0, main.textContent.indexOf(h1.textContent)));
+  function words() {
+    var t = 0;
+    Array.prototype.forEach.call(main.children, function (c) { if (c !== bar && c !== rn) t += (c.innerText || "").split(/\s+/).filter(Boolean).length; });
+    return t;
+  }
+  function picks(lang) {
+    var col = lang === "es" ? 3 : 2;
+    var pool = A.filter(function (a) { return a[0] !== slug && a[col]; });
+    var order = [me[1]].concat(NEAR[me[1]] || []);
+    pool.sort(function (x, y) {
+      var dx = order.indexOf(x[1]), dy = order.indexOf(y[1]);
+      return (dx < 0 ? 9 : dx) - (dy < 0 ? 9 : dy);
+    });
+    // start at this page's spot so neighbouring articles don't all point to the same three
+    var same = pool.filter(function (a) { return a[1] === me[1]; }), rest = pool.filter(function (a) { return a[1] !== me[1]; });
+    var i = A.indexOf(me) % (same.length || 1);
+    same = same.slice(i).concat(same.slice(0, i));
+    return same.slice(0, 2).concat(rest.slice(0, 1), same.slice(2), rest.slice(1)).slice(0, 3);
+  }
+  function render() {
+    var lang = es() ? "es" : "en", t = L[lang];
+    var title = (h1.innerText || h1.textContent || "").trim();
+    var mins = Math.max(1, Math.round(words() / 230));
+    var enc = encodeURIComponent, u = url + (lang === "es" && me[2] ? "?lang=es" : "");
+    bar.innerHTML = (hasRT ? "" : '<span class="rt">' + mins + t.min + "</span>") +
+      (navigator.share ? '<button type="button" class="sh">' + t.share + "</button>" : "") +
+      '<button type="button" class="cp">' + t.copy + "</button>" +
+      '<a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + enc(u) + '">LinkedIn</a>' +
+      '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + enc(u) + '">Facebook</a>' +
+      '<a target="_blank" rel="noopener" href="https://x.com/intent/post?url=' + enc(u) + "&text=" + enc(title) + '">X</a>' +
+      '<a href="mailto:?subject=' + enc(title) + "&body=" + enc(u) + '">' + t.email + "</a>";
+    var sh = bar.querySelector(".sh");
+    if (sh) sh.addEventListener("click", function () { navigator.share({ title: title, url: u }).catch(function () {}); });
+    var cp = bar.querySelector(".cp");
+    cp.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { cp.textContent = t.copied; setTimeout(function () { cp.textContent = t.copy; }, 1800); });
+      else prompt("", u);
+    });
+    var items = picks(lang);
+    rn.innerHTML = "<h2>" + t.next + "</h2><ul>" + items.map(function (a) {
+      var href = "/" + a[0] + (lang === "es" && a[2] ? "?lang=es" : "");
+      return '<li><a href="' + href + '"><small>' + TOPIC[lang][a[1]] + "</small>" + (lang === "es" ? a[3] : a[2]) + "</a></li>";
+    }).join("") + '</ul><a class="all" href="/blog' + (lang === "es" ? "?lang=es" : "") + '">' + t.all + "</a>";
+  }
+  render();
+  new MutationObserver(function () { setTimeout(render, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
