@@ -32,7 +32,7 @@
     '<form action="https://app.kit.com/forms/10289646/subscriptions" method="post" target="_blank">' +
     '<label class="sr" for="nlx-email"><span class="en">Email address</span><span class="es">Correo electrónico</span></label>' +
     '<input id="nlx-email" type="email" name="email_address" required placeholder="you@email.com" autocomplete="email">' +
-    '<button type="submit"><span class="en">Send Me Friday's Brief</span><span class="es">Quiero el Resumen</span></button></form>' +
+    '<button type="submit"><span class="en">Send Me Friday\'s Brief</span><span class="es">Quiero el Resumen</span></button></form>' +
     '<small><span class="en">Once a week. Unsubscribe any time.</span><span class="es">Una vez por semana. Cancele cuando quiera.</span></small>';
   var spot = main.querySelector("[data-nl]");
   function place() {
