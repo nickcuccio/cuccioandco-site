@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Prompter | Cuccio &amp; Co.</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0d3f29;color:#fffaf3;font:17px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#prompt{position:relative;height:38vh;overflow:hidden;background:#000;flex:none}
+#txt{position:absolute;left:0;right:0;top:0;padding:8px 9vw 60vh;font-size:clamp(24px,7vw,34px);line-height:1.3;font-weight:600;text-align:center;will-change:transform}
+#prompt:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,#000);pointer-events:none}
+#camwrap{flex:1;position:relative;background:#062a1b;min-height:0}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#play{transform:none}
+#count{position:absolute;inset:0;display:none;place-items:center;font-size:96px;font-weight:800;background:#0006}
+#rec{position:absolute;top:10px;left:10px;display:none;background:#c8102e;color:#fff;font-weight:700;padding:4px 10px;border-radius:20px;font-size:14px}
+#msg{position:absolute;left:12px;right:12px;bottom:12px;background:#000a;padding:10px 12px;border-radius:10px;font-size:15px;display:none}
+#bar{flex:none;padding:10px 12px 14px;background:#0d3f29;display:grid;gap:10px}
+.row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:0 16px;background:#edf5ee;color:#0d3f29}
+button[aria-pressed=true]{background:#fffaf3;outline:3px solid #c8102e}
+#go{background:#c8102e;color:#fff;min-width:170px;font-size:19px}
+#save,#again{display:none}
+#save{background:#fffaf3}
+.sp{min-width:48px}
+#spd{min-width:70px;text-align:center;font-size:15px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="prompt"><div id="txt"></div></div>
+  <div id="camwrap">
+    <video id="cam" playsinline muted autoplay></video>
+    <video id="play" playsinline controls style="display:none"></video>
+    <div id="count"></div><div id="rec">REC</div><div id="msg"></div>
+  </div>
+  <div id="bar">
+    <div class="row" id="picks"></div>
+    <div class="row"><button class="sp" id="slow" aria-label="Slower">&minus;</button><span id="spd"></span><button class="sp" id="fast" aria-label="Faster">+</button><button id="go">Start</button></div>
+    <div class="row"><button id="save">Save video</button><button id="again">Try again</button></div>
+  </div>
+</div>
+<script>
+{
+const S=[
+ ["Loan","Quick money tip. Before you sign for a loan, look at the total you will pay, not just the monthly payment. A longer term can mean a smaller payment, but more interest overall. Put both options into a loan calculator and compare them side by side. Want more like this? Get the Weekly Money Brief every Friday at cuccioandco.com/newsletter."],
+ ["Budget","Here is a simple way to start a budget. Write down what comes in each month. Then list what has to go out: rent, bills, food. What is left is the money you get to plan with. Do it once a month and it gets easier every time. Get the Weekly Money Brief every Friday at cuccioandco.com/newsletter."],
+ ["Compound","Compound interest in one sentence: you earn on what you saved, and then you earn on what that earned. Time does a lot of the work, so starting small still counts. Try your own numbers on our compound interest calculator. And get the Weekly Money Brief every Friday at cuccioandco.com/newsletter."]
+];
+const $=id=>document.getElementById(id);
+const txt=$('txt'),cam=$('cam'),play=$('play'),msg=$('msg');
+let cur=0,speed=1,stream=null,rec=null,chunks=[],blob=null,raf=0,y=0,last=0,running=false;
+const say=t=>{msg.textContent=t;msg.style.display=t?'block':'none'};
+function pick(i){cur=i;txt.textContent=S[i][1];y=0;txt.style.transform='translateY(0)';
+ $('picks').innerHTML=S.map((s,j)=>'<button data-i="'+j+'" aria-pressed="'+(j===i)+'">'+(j+1)+'. '+s[0]+'</button>').join('');}
+$('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!running)pick(+b.dataset.i)});
+const showSpd=()=>$('spd').textContent='Speed '+speed.toFixed(1);
+$('slow').onclick=()=>{speed=Math.max(0.4,speed-0.1);showSpd()};
+$('fast').onclick=()=>{speed=Math.min(2.5,speed+0.1);showSpd()};
+async function startCam(){
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:{echoCancellation:true,noiseSuppression:true}});
+  cam.srcObject=stream;say('');}
+ catch(e){say('Tap Allow for the camera and mic, then reload this page.');}
+}
+function scroll(t){if(!running)return;if(last)y+=(t-last)/1000*30*speed;last=t;
+ const max=txt.scrollHeight-$('prompt').clientHeight*0.4;if(y>max)y=max;
+ txt.style.transform='translateY('+(-y)+'px)';raf=requestAnimationFrame(scroll);}
+function mime(){for(const m of['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp8,opus','video/webm'])if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m;return ''}
+async function go(){
+ if(running){stop();return}
+ if(!stream){await startCam();if(!stream)return}
+ pick(cur);play.style.display='none';cam.style.display='block';$('save').style.display=$('again').style.display='none';
+ const c=$('count');c.style.display='grid';
+ for(const n of[3,2,1]){c.textContent=n;await new Promise(r=>setTimeout(r,800))}
+ c.style.display='none';
+ chunks=[];const m=mime();
+ rec=new MediaRecorder(stream,m?{mimeType:m,videoBitsPerSecond:2500000,audioBitsPerSecond:128000}:{videoBitsPerSecond:2500000});
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ rec.onstop=done;rec.start(1000);
+ running=true;last=0;$('go').textContent='Stop';$('rec').style.display='block';raf=requestAnimationFrame(scroll);
+}
+function stop(){running=false;cancelAnimationFrame(raf);$('rec').style.display='none';$('go').textContent='Start';if(rec&&rec.state!=='inactive')rec.stop();}
+function done(){
+ blob=new Blob(chunks,{type:(rec.mimeType||'video/mp4').split(';')[0]});
+ play.src=URL.createObjectURL(blob);cam.style.display='none';play.style.display='block';
+ $('save').style.display=$('again').style.display='inline-block';
+ say('Watch it back. Happy? Tap Save video. ('+(blob.size/1048576).toFixed(1)+' MB)');
+}
+$('go').onclick=go;
+$('again').onclick=()=>{play.style.display='none';cam.style.display='block';$('save').style.display=$('again').style.display='none';say('');pick(cur)};
+$('save').onclick=async()=>{
+ const ext=blob.type.includes('webm')?'webm':'mp4';
+ const f=new File([blob],'cuccio-'+S[cur][0].toLowerCase()+'.'+ext,{type:blob.type});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});say('Saved. Pick the next script.');return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();say('Saved to Downloads. Pick the next script.');
+};
+pick(0);showSpd();startCam();
+}
+</script>
+</body>
+</html>
