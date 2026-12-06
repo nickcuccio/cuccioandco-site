@@ -1,6 +1,8 @@
 /* Weekly Money Brief sign-up box for article, news and calculator pages (EN + ES).
    Goes before "Read Next" when the page has it, else at the end of <main>. Skipped on pages that already have #newsletter. */
 (function () {
+  // share links (ref.js) ride along with every sign-up box
+  if (!window.CCRef && !document.querySelector('script[src^="/ref.js"]')) { var rs = document.createElement("script"); rs.src = "/ref.js?v=1"; rs.defer = true; document.head.appendChild(rs); }
   if (document.getElementById("newsletter") || document.querySelector(".nlx")) return;
   var main = document.querySelector("main");
   if (!main) return;
@@ -39,6 +41,7 @@
     if (rn) main.insertBefore(s, rn); else main.appendChild(s);
   }
   place();
+  if (window.CCRef) window.CCRef.scan();
   // article.js may add "Read Next" after this runs: keep the box above it
   if (!spot && !main.querySelector(".readnext")) {
     new MutationObserver(function (m, o) { var rn = main.querySelector(".readnext"); if (rn) { main.insertBefore(s, rn); o.disconnect(); } })
