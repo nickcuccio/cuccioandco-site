@@ -100,7 +100,7 @@ main.wide{max-width:1040px}
 <p class="note" data-t="disc">Información general, no es asesoría financiera, fiscal ni legal.</p>
 <script>
 const $=id=>document.getElementById(id), n=id=>Math.max(0,parseFloat($(id).value)||0);
-const usd=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const usd=v=>!isFinite(v)?'–':'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 function calc(){
  const es=document.documentElement.lang==='es';
  const direct=n('mat')+n('oth')+n('hrs')*n('rate'), jobs=Math.max(1,n('jobs')), ovj=n('ovh')/jobs, cost=direct+ovj;
@@ -110,7 +110,7 @@ function calc(){
  const price=Math.ceil(cost/(1-m-f)), ppj=price*(1-f)-cost, contrib=price*(1-f)-direct;
  $('price').textContent=usd(price).replace('.00','');
  $('cost').textContent=usd(cost); $('ppj').textContent=usd(ppj);
- $('mk').textContent=cost>0?Math.round((price/cost-1)*100)+'%':'–';
+ $('mk').textContent=cost>0&&isFinite(price/cost)?Math.round((price/cost-1)*100)+'%':'–';
  $('ppm').textContent=usd(ppj*jobs);
  $('be').textContent=contrib>0?Math.ceil(n('ovh')/contrib):(es?'Precio muy bajo':'Price too low');
 }

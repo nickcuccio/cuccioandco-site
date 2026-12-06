@@ -93,7 +93,7 @@ table.ref{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}tabl
 const $=id=>document.getElementById(id);
 const v=id=>$(id).value===''?null:parseFloat($(id).value);
 ['c','p','m','k'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='m')$('k').value='';if(id==='k')$('m').value='';if(id==='p'){$('m').value='';$('k').value=''}calc()}));
-const usd=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),pct=x=>(Math.round(x*10)/10)+'%';
+const usd=x=>!isFinite(x)?'–':'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),pct=x=>!isFinite(x)?'–':(Math.round(x*10)/10)+'%';
 function calc(){let c=v('c'),p=v('p'),m=v('m'),k=v('k');
  if(m!==null&&m>=100)m=null;
  if(m!==null&&c!==null)p=c/(1-m/100);

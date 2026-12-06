@@ -95,7 +95,7 @@ main.wide{max-width:1040px}
 </div>
 <p class="note" data-t="disc">Estimates only, for fixed-rate loans with equal monthly payments. Real offers depend on the lender, fees and your credit. General information, not financial or legal advice.</p>
 <script>
-const $=id=>document.getElementById(id), usd=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const $=id=>document.getElementById(id), usd=v=>!isFinite(v)?'–':'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 function pmt(P,apr,n){const r=apr/1200;return r===0?P/n:P*r/(1-Math.pow(1+r,-n))}
 function calc(){const P=Math.max(0,+$('amt').value||0),apr=Math.max(0,+$('apr').value||0),n=+$('term').value;
  const p=pmt(P,apr,n);$('pay').textContent=usd(p);$('int').textContent=usd(p*n-P);$('tot').textContent=usd(p*n);

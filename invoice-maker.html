@@ -119,12 +119,12 @@ function addItem(d='',q=1,p=0){const w=document.createElement('div');w.className
  w.innerHTML='<input placeholder="Description" class="d" aria-label="Description"><input type="number" min="0" step="0.25" class="q" aria-label="Quantity"><input type="number" min="0" step="0.01" class="p" aria-label="Price"><button type="button" aria-label="Remove">×</button>';
  w.querySelector('.d').value=d;w.querySelector('.q').value=q;w.querySelector('.p').value=p;
  w.querySelector('button').onclick=()=>{w.remove();render()};w.querySelectorAll('input').forEach(i=>i.oninput=render);$('items').appendChild(w)}
-function money(v){const c=$('cur').value;return (c==='EUR'?'€':'$')+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+(c==='MXN'?' MXN':'')}
+function money(v){const c=$('cur').value;if(!isFinite(v))v=0;return (c==='EUR'?'€':'$')+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+(c==='MXN'?' MXN':'')}
 function fmtDate(s,lang){if(!s)return'';const d=new Date(s+'T12:00:00');return d.toLocaleDateString(lang==='es'?'es-US':'en-US',{year:'numeric',month:'short',day:'numeric'})}
 function render(){const t=L[$('ilang').value],lang=$('ilang').value;let sub=0,rows='';
- document.querySelectorAll('#items .item').forEach(w=>{const q=parseFloat(w.querySelector('.q').value)||0,p=parseFloat(w.querySelector('.p').value)||0,a=q*p;sub+=a;
+ document.querySelectorAll('#items .item').forEach(w=>{const q=Math.max(0,parseFloat(w.querySelector('.q').value)||0),p=Math.max(0,parseFloat(w.querySelector('.p').value)||0),a=q*p;sub+=a;
   rows+='<tr><td>'+esc(w.querySelector('.d').value)+'</td><td class="r">'+q+'</td><td class="r">'+money(p)+'</td><td class="r">'+money(a)+'</td></tr>'});
- const disc=Math.min(sub,parseFloat($('disc').value)||0),tax=(sub-disc)*(parseFloat($('tax').value)||0)/100,tot=sub-disc+tax;
+ const disc=Math.min(sub,Math.max(0,parseFloat($('disc').value)||0)),tax=(sub-disc)*Math.max(0,parseFloat($('tax').value)||0)/100,tot=sub-disc+tax;
  const dd=$('date').value,due=dd?new Date(new Date(dd+'T12:00:00').getTime()+Math.min(3650,Math.max(0,parseInt($('terms').value)||0))*864e5).toISOString().slice(0,10):'';
  $('paper').innerHTML='<div class="top"><div><h2>'+t.inv+'</h2><div style="margin-top:10px"><b>'+esc($('biz').value)+'</b><div class="muted">'+esc($('bizinfo').value)+'</div></div></div>'+
  '<div class="r"><div>'+t.no+' <b>'+esc($('num').value)+'</b></div><div>'+t.date+': '+fmtDate(dd,lang)+'</div><div>'+t.due+': <b>'+fmtDate(due,lang)+'</b></div></div></div>'+
@@ -135,7 +135,7 @@ function render(){const t=L[$('ilang').value],lang=$('ilang').value;let sub=0,ro
  ($('notes').value?'<div class="muted" style="margin-top:20px">'+esc($('notes').value)+'</div>':'')+'<div class="foot">Made with cuccioandco.com</div>';
  try{localStorage.setItem('cc_inv_biz',JSON.stringify({biz:$('biz').value,bizinfo:$('bizinfo').value,num:$('num').value}))}catch(e){}}
 try{const s=JSON.parse(localStorage.getItem('cc_inv_biz')||'null');if(s){$('biz').value=s.biz;$('bizinfo').value=s.bizinfo;$('num').value=s.num}}catch(e){}
-$('date').value=new Date().toISOString().slice(0,10);
+{const n=new Date();$('date').value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')}
 addItem('Service or product',1,150);addItem('Materials',2,25);
 document.querySelectorAll('.form input,.form textarea,.form select').forEach(i=>i.addEventListener('input',render));
 $('add').onclick=()=>{addItem();render()};$('print').onclick=()=>window.print();

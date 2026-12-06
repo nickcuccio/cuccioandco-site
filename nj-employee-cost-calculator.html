@@ -118,17 +118,17 @@ table.ref{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}tabl
 (function(){
 const $=id=>document.getElementById(id);
 const es=()=>document.documentElement.lang.startsWith('es');
-const f=v=>'$'+Math.round(v).toLocaleString('en-US');
-const f2=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const f=v=>isFinite(v)?'$'+Math.round(v).toLocaleString('en-US'):'–';
+const f2=v=>!isFinite(v)?'–':'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const SS=0.062,SSB=192300,MED=0.0145,FUTA=0.006,FUB=7000,NJB=46400,WF=0.001175,DI=0.005;
 function run(){
  const sal=$('mode').value==='s';
  $('hr').hidden=sal;$('sl').hidden=!sal;
  const wks=Math.min(52,Math.max(1,+$('wks').value||52)),n=Math.max(1,+$('n').value||1);
- const hrs=+$('hrs').value||0;
- const pay=sal?(+$('sal').value||0):(+$('rate').value||0)*hrs*wks;
- const ui=(+$('ui').value||0)/100;
- const c=[Math.min(pay,SSB)*SS,pay*MED,Math.min(pay,FUB)*FUTA,Math.min(pay,NJB)*(ui+WF),Math.min(pay,NJB)*DI,(+$('oth').value||0)*12];
+ const P=id=>Math.max(0,+$(id).value||0),hrs=P('hrs');
+ const pay=sal?P('sal'):P('rate')*hrs*wks;
+ const ui=P('ui')/100;
+ const c=[Math.min(pay,SSB)*SS,pay*MED,Math.min(pay,FUB)*FUTA,Math.min(pay,NJB)*(ui+WF),Math.min(pay,NJB)*DI,P('oth')*12];
  const tot=pay+c.reduce((a,b)=>a+b,0);
  $('o0').textContent=f(pay);c.forEach((v,i)=>$('o'+(i+1)).textContent=f(v));
  $('o7').textContent=f(tot);
@@ -136,7 +136,7 @@ function run(){
  $('o8').textContent=hours>0?f2(tot/hours):'–';
  $('o9').textContent=f(tot*n);
  const extra=tot-pay,pct=pay>0?extra/pay*100:0;
- $('msg').textContent=pay>0?(es()?'Por cada $1 de paga, usted gasta cerca de '+f2(tot/pay)+' en total ('+pct.toFixed(1)+'% más).':'For every $1 of pay, you spend about '+f2(tot/pay)+' in total ('+pct.toFixed(1)+'% on top).'):'';
+ $('msg').textContent=pay>0&&isFinite(tot)?(es()?'Por cada $1 de paga, usted gasta cerca de '+f2(tot/pay)+' en total ('+pct.toFixed(1)+'% más).':'For every $1 of pay, you spend about '+f2(tot/pay)+' in total ('+pct.toFixed(1)+'% on top).'):'';
  const taxes=c.slice(0,5).reduce((a,b)=>a+b,0),oth=c[5];
  $('bar').innerHTML=tot>0?'<i style="width:'+(pay/tot*100)+'%;background:#14623f"></i><i style="width:'+(taxes/tot*100)+'%;background:#c8102e"></i><i style="width:'+(oth/tot*100)+'%;background:#9bbfa9"></i>':'';
  $('leg').innerHTML=es()?'<b style="color:#14623f">&#9632;</b> Paga &nbsp; <b style="color:#c8102e">&#9632;</b> Impuestos del empleador &nbsp; <b style="color:#9bbfa9">&#9632;</b> Otros':'<b style="color:#14623f">&#9632;</b> Pay &nbsp; <b style="color:#c8102e">&#9632;</b> Employer taxes &nbsp; <b style="color:#9bbfa9">&#9632;</b> Other';
