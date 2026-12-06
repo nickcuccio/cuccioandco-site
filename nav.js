@@ -14,7 +14,7 @@
       { en: "Media", es: "Medios", links: [["/blog", "Blog", "Blog"], ["/videos", "Videos", "Videos"], ["/money-quiz", "Money Quiz", "Quiz de Dinero"], ["/dictionary", "Money Dictionary", "Diccionario"]] }] },
     "/companies": { en: "What We Do", es: "Lo Que Hacemos", groups: [
       { en: "Cuccio & Co.", es: "Cuccio & Co.", links: [["/templates", "Excel Templates", "Plantillas de Excel"], ["/tools", "Calculators & Tools", "Calculadoras y Herramientas"], ["/tips", "Money Guides", "Guías de Dinero"], ["/dictionary", "Money Dictionary", "Diccionario"]] },
-      { en: "News", es: "Noticias", links: [["/live", "Live Now", "En Vivo"], ["/morning-brief", "The Morning Brief", "El Informe de la Mañana"], ["/market-recap", "Daily Market Recap", "Resumen Diario del Mercado"], ["/market-week", "Week in the Markets", "La Semana en los Mercados"], ["/nj-business-news", "NJ Business News", "Noticias de Negocios NJ"], ["/videos", "Videos", "Videos"]] }] }
+      { en: "News", es: "Noticias", links: [["/live", "Live Now", "En Vivo"], ["/morning-brief", "The Morning Brief", "El Informe de la Mañana"], ["/es/noticias", "Noticias en Español", "Noticias en Español"], ["/market-recap", "Daily Market Recap", "Resumen Diario del Mercado"], ["/market-week", "Week in the Markets", "La Semana en los Mercados"], ["/nj-business-news", "NJ Business News", "Noticias de Negocios NJ"], ["/videos", "Videos", "Videos"]] }] }
   };
   var css = ".ddw{position:relative;display:inline-block}" +
     ".ddb{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:6px 4px;font-weight:inherit}" +
