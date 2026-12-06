@@ -103,6 +103,15 @@
       var t = e.target.closest && e.target.closest("[data-cookie-settings]");
       if (t) { e.preventDefault(); show(); }
     });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || skip || !window.gtag) return;
+      var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+      var host = u.hostname.toLowerCase(), merchant = "";
+      if (host === "gumroad.com" || /\.gumroad\.com$/.test(host)) merchant = "gumroad";
+      else if (host === "etsy.com" || /\.etsy\.com$/.test(host)) merchant = "etsy";
+      if (merchant) gtag("event", "store_outbound_click", { merchant: merchant, page_path: path });
+    });
     if (!skip && saved !== "granted" && saved !== "denied" && !gpc) show();
     new MutationObserver(function () { render(); var l = document.querySelector(".ccck-line"); if (l) { l.remove(); footerLink(); } })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
