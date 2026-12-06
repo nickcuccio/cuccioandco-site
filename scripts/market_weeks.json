@@ -1,0 +1,113 @@
+[
+ {
+  "date": "2026-12-04",
+  "published": "2026-12-04",
+  "modified": "2026-12-05",
+  "range_en": "Nov. 30–Dec. 4, 2026",
+  "range_es": "30 de nov. al 4 de dic. de 2026",
+  "headline_en": "Stocks Finish Flat After a Friday AI Sell-Off as Hiring Stalls",
+  "headline_es": "Las Acciones Terminan Planas Tras la Caída de la IA del Viernes y el Empleo se Frena",
+  "dek_en": "The S&amp;P 500 was up 1.4% by Wednesday, then gave it all back. Employers cut 6,000 jobs in November, and the Fed decides on rates Wednesday.",
+  "dek_es": "El S&amp;P 500 subía 1.4% el miércoles y luego lo devolvió todo. Los empleadores recortaron 6,000 empleos en noviembre y la Fed decide sobre las tasas el miércoles.",
+  "card_en": "A 1.5% Friday drop erased the week's gain. Jobs fell in November, and the Fed meets next.",
+  "card_es": "Una caída de 1.5% el viernes borró la ganancia de la semana. El empleo bajó en noviembre y la Fed se reúne pronto.",
+  "table": [
+   {
+    "name": "S&P 500",
+    "close": "7,297.07",
+    "week_pts": -0.42,
+    "ytd_pts": 451.57
+   },
+   {
+    "name": "Dow",
+    "close": "50,760.79",
+    "week_pts": -14.15,
+    "ytd_pts": 2697.5
+   },
+   {
+    "name": "Nasdaq",
+    "close": "24,186.78",
+    "week_pts": 57.28,
+    "ytd_pts": 944.79
+   },
+   {
+    "name": "Russell 2000",
+    "close": "2,772.90",
+    "week_pts": 22.61,
+    "ytd_pts": 291.0
+   }
+  ],
+  "table_note_en": "Closing levels on Friday, Dec. 4. Weekly and 2026 changes from The Associated Press.",
+  "table_note_es": "Cierres del viernes 4 de diciembre. Cambios de la semana y de 2026 según The Associated Press.",
+  "moved_en": [
+   "<b>A strong week, gone in a day.</b> The S&amp;P 500 was up 1.4% for the week through Wednesday. A 1.5% drop on Friday left it 0.42 points lower than where it started.",
+   "<b>AI stocks led the slide.</b> Nvidia fell 7.8% on Friday and weighed on the market more than any other stock, as doubts grew about whether spending on AI chips and data centers will pay off. Its CEO faced questions from senators on Thursday.",
+   "<b>Most stocks held up better.</b> More stocks in the S&amp;P 500 rose than fell on Friday, and the Russell 2000 of smaller companies gained 0.8% for the week.",
+   "<b>Hiring stalled.</b> Employers cut 6,000 jobs in November, and unemployment held at 4.0%. September and October were revised down by a combined 78,000 jobs. Average hourly pay rose 3.0% from a year earlier.",
+   "<b>Rates and oil eased on Friday.</b> The 10-year Treasury yield fell to 5.01% from 5.07% after the jobs report, and Brent crude fell 1.4% to $91.63 a barrel."
+  ],
+  "moved_es": [
+   "<b>Una buena semana, perdida en un día.</b> El S&amp;P 500 subía 1.4% en la semana hasta el miércoles. Una caída de 1.5% el viernes lo dejó 0.42 puntos por debajo de donde empezó.",
+   "<b>Las acciones de IA encabezaron la caída.</b> Nvidia bajó 7.8% el viernes y pesó sobre el mercado más que cualquier otra acción, porque crecen las dudas sobre si el gasto en chips y centros de datos de IA va a dar ganancias. Su director enfrentó preguntas de senadores el jueves.",
+   "<b>La mayoría de las acciones aguantó mejor.</b> El viernes subieron más acciones del S&amp;P 500 de las que bajaron, y el Russell 2000 de empresas más pequeñas ganó 0.8% en la semana.",
+   "<b>La contratación se frenó.</b> Los empleadores recortaron 6,000 empleos en noviembre y el desempleo se quedó en 4.0%. Septiembre y octubre se revisaron a la baja en 78,000 empleos en total. El pago promedio por hora subió 3.0% en un año.",
+   "<b>Las tasas y el petróleo bajaron el viernes.</b> El rendimiento del bono del Tesoro a 10 años bajó a 5.01% desde 5.07% después del informe de empleo, y el petróleo Brent bajó 1.4% a $91.63 por barril."
+  ],
+  "money_en": [
+   "<b>Borrowing:</b> With the 10-year yield near 5% and the Fed widely expected to raise its key rate on Wednesday, card and loan rates aren't likely to fall soon. If you carry a card balance or a variable-rate loan, the <a href=\"/loan-calculator\">loan calculator</a> shows what a higher rate costs each month. More in <a href=\"/what-a-fed-rate-hike-means-for-you\">What a Fed Rate Hike Means for You</a>.",
+   "<b>Jobs and pay:</b> Employers added 3,000 jobs in September and 144,000 in October, then cut 6,000 in November. Pay is still up 3.0% from a year ago. A slower job market is a good reason to keep a cushion of savings in reach.",
+   "<b>Gas and deliveries:</b> Oil eased on Friday, a small help for fuel and shipping costs.",
+   "<b>The bigger picture:</b> Even after Friday, the S&amp;P 500 is up 6.6% for 2026 and the Russell 2000 is up 11.7%."
+  ],
+  "money_es": [
+   "<b>Préstamos:</b> Con el rendimiento a 10 años cerca de 5% y con la Fed que, según se espera, subirá su tasa principal el miércoles, es poco probable que las tasas de tarjetas y préstamos bajen pronto. Si tiene saldo en una tarjeta o un préstamo de tasa variable, la <a href=\"/loan-calculator\">calculadora de préstamos</a> le muestra cuánto le cuesta al mes una tasa más alta. Más en <a href=\"/what-a-fed-rate-hike-means-for-you\">¿Qué Pasa Cuando la Fed Sube las Tasas?</a>.",
+   "<b>Empleo y sueldos:</b> Los empleadores sumaron 3,000 empleos en septiembre y 144,000 en octubre, y luego recortaron 6,000 en noviembre. Los sueldos siguen 3.0% más altos que hace un año. Un mercado laboral más lento es buena razón para tener un colchón de ahorros a la mano.",
+   "<b>Gasolina y envíos:</b> El petróleo bajó el viernes, una pequeña ayuda para los costos de combustible y envío.",
+   "<b>El panorama general:</b> Aun después del viernes, el S&amp;P 500 sube 6.6% en 2026 y el Russell 2000 sube 11.7%."
+  ],
+  "ahead": [
+   {
+    "when_en": "Wed., Dec. 9 · 2 p.m. ET",
+    "when_es": "Miér. 9 de dic. · 2 p.m. ET",
+    "en": "The Fed announces its rate decision after its Dec. 8–9 meeting; the chair's press conference follows at 2:30 p.m. A rate increase is widely expected.",
+    "es": "La Fed anuncia su decisión de tasas tras su reunión del 8 y 9 de diciembre; la conferencia de prensa del presidente de la Fed sigue a las 2:30 p.m. Se espera un aumento de tasas."
+   },
+   {
+    "when_en": "Thu., Dec. 10 · 8:30 a.m. ET",
+    "when_es": "Jue. 10 de dic. · 8:30 a.m. ET",
+    "en": "November inflation (Consumer Price Index) from the Bureau of Labor Statistics.",
+    "es": "Inflación de noviembre (Índice de Precios al Consumidor) de la Oficina de Estadísticas Laborales."
+   }
+  ],
+  "sources": [
+   [
+    "The Associated Press: How major US stock indexes fared Friday 12/4/2026 (via KRMG)",
+    "https://krmg.com/2026/12/04/how-major-us-stock-indexes-fared-friday-12-4-2026/"
+   ],
+   [
+    "The Associated Press: Sharp drops for Nvidia and other AI stocks wipe out Wall Street's gain for the week (via The New Pulse FM)",
+    "https://www.thenewpulsefm.com/2026/12/04/the-closing-bell-sharp-drops-for-nvidia-and-other-ai-stocks-wipe-out-wall-streets-gain-for-the-week/"
+   ],
+   [
+    "The Associated Press: How major US stock indexes fared Thursday 12/3/2026 (via KRMG)",
+    "https://krmg.com/2026/12/03/how-major-us-stock-indexes-fared-thursday-12-3-2026/"
+   ],
+   [
+    "The Associated Press: How major US stock indexes fared Wednesday 12/2/2026 (via WTOP)",
+    "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-wednesday-12-2-2026"
+   ],
+   [
+    "Bureau of Labor Statistics: The Employment Situation, November 2026",
+    "https://www.bls.gov/news.release/empsit.nr0.htm"
+   ],
+   [
+    "Federal Reserve: December 2026 calendar",
+    "https://www.federalreserve.gov/newsevents/2026-December.htm"
+   ],
+   [
+    "Bureau of Labor Statistics: CPI release schedule",
+    "https://www.bls.gov/schedule/news_release/cpi.htm"
+   ]
+  ]
+ }
+]
