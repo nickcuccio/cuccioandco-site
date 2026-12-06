@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-04", "issue": "sample (week of Nov. 30)",
+ "en": {
+  "title": "A Strong Week for Stocks, Gone in One Day",
+  "hook": {"say": "The S&P 500 was up 1.4% this week. Then Friday took it all back.", "screen": "Up 1.4% by Wednesday. Flat by Friday."},
+  "beats": [
+   {"say": "A 1.5% drop on Friday left the S&P 500 a fraction of a point below where it started the week. Chip stocks led the slide, with Nvidia down 7.8% in one day.", "screen": "1.5% drop Friday. Nvidia down 7.8%."},
+   {"say": "Most stocks held up better. Smaller companies in the Russell 2000 gained 0.8% for the week.", "screen": "Russell 2000 of smaller companies: up 0.8%"},
+   {"say": "Hiring stalled. Employers cut 6,000 jobs in November, and unemployment held at 4%.", "screen": "6,000 jobs cut in November. Unemployment 4.0%."},
+   {"say": "And the Fed decides on rates Wednesday. With the 10-year Treasury yield near 5%, card and loan rates aren't likely to fall soon.", "screen": "Fed decides Wednesday. 10-year yield: 5.01%"}
+  ],
+  "cta": {"say": "That's the week in one minute. Get the full Weekly Money Brief every Friday, in English and Spanish, at cuccioandco.com/newsletter.", "screen": "cuccioandco.com/newsletter"},
+  "caption": "Stocks gave back a whole week's gain on Friday, hiring stalled, and the Fed meets next. Here is what moved and what it means for your money."
+ },
+ "es": {
+  "title": "Una Buena Semana en la Bolsa, Perdida en un Día",
+  "hook": {"say": "El S&P 500 subía 1.4% esta semana. Y el viernes lo devolvió todo.", "screen": "Subía 1.4% el miércoles. Plano el viernes."},
+  "beats": [
+   {"say": "Una caída de 1.5% el viernes dejó al S&P 500 apenas por debajo de donde empezó la semana. Las acciones de chips encabezaron la caída: Nvidia bajó 7.8% en un día.", "screen": "Caída de 1.5% el viernes. Nvidia bajó 7.8%."},
+   {"say": "La mayoría de las acciones aguantó mejor. Las empresas más pequeñas del Russell 2000 ganaron 0.8% en la semana.", "screen": "Russell 2000, empresas más pequeñas: +0.8%"},
+   {"say": "La contratación se frenó. Los empleadores recortaron 6,000 empleos en noviembre y el desempleo se quedó en 4%.", "screen": "6,000 empleos menos en noviembre. Desempleo: 4.0%"},
+   {"say": "Y la Fed decide sobre las tasas el miércoles. Con el bono a 10 años cerca de 5%, las tasas de tarjetas y préstamos no parecen ir a bajar pronto.", "screen": "La Fed decide el miércoles. Bono a 10 años: 5.01%"}
+  ],
+  "cta": {"say": "Esa fue la semana en un minuto. Reciba el Resumen Semanal de Dinero completo cada viernes, en español e inglés, en cuccioandco.com/newsletter.", "screen": "cuccioandco.com/newsletter"},
+  "caption": "La bolsa devolvió la ganancia de toda una semana el viernes, el empleo se frenó y la Fed se reúne pronto. Esto fue lo que se movió y lo que significa para su dinero."
+ }
+}
