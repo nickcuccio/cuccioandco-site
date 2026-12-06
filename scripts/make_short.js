@@ -2,6 +2,8 @@
 // Usage: node scripts/make_short.js spec.json out.mp4
 // spec.json = {"kicker":"The Morning Brief","hook":"Max ~60 chars","points":["3 short lines, ~70 chars each"],
 //              "cta":"cuccioandco.com/morning-brief","date":"Week of Dec. 7, 2026"}
+// Optional: "durs":[seconds per slide] (hook, each point, cta) for longer videos such as the 60 s Money Brief video
+// (scripts/brief_video.py builds that spec). Any number of points works when durs is given.
 // Needs Playwright (require('playwright')) and ffmpeg. Brand: greens #0d3f29/#14623f/#edf5ee, red #c8102e, warm white #fffaf3. Never orange.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
@@ -36,7 +38,7 @@ const slides = [
     await pg.screenshot({ path: `${dir}/s${i}.png` });
   }
   await b.close();
-  const dur = [5, 4.5, 4.5, 4.5, 5].slice(0, slides.length), fade = 0.5;
+  const dur = S.durs || slides.map((_, i) => (i === 0 || i === slides.length - 1) ? 5 : 4.5), fade = 0.5;
   const args = ['-y'];
   slides.forEach((_, i) => args.push('-loop', '1', '-t', String(dur[i] || 4.5), '-i', `${dir}/s${i}.png`));
   let f = '', last = '[0:v]', off = 0;
