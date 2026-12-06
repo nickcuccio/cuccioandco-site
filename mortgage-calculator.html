@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Calculator: Monthly Payment With Taxes, Insurance &amp; PMI | Cuccio &amp; Co.</title>
+<meta name="description" content="Mortgage calculator with property tax, home insurance, PMI and HOA. See your full monthly payment, total interest and 15 vs 30 years.">
+<link rel="canonical" href="https://cuccioandco.com/mortgage-calculator">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png"><link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#0e1512);--ink:light-dark(#11181c,#e8efeb);--soft:light-dark(#4a5a55,#a9bbb3);--green:light-dark(#14623f,#1d7a52);--green2:light-dark(#edf5ee,#14241c);--rule:light-dark(#e8ddcc,#25392f)}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.65 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14623f;padding:16px 20px;display:flex;align-items:center}
+header a{color:#fff;font-weight:800;text-decoration:none}
+header nav{display:inline;margin-left:18px}
+header nav a{font-weight:600;font-size:15px;opacity:.9}
+main{max-width:680px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px}
+h2{font-size:22px;margin:32px 0 6px}
+.lede{color:var(--soft);font-size:19px}
+a{color:var(--green)}
+.card{display:block;border:1px solid var(--rule);border-radius:14px;padding:20px 22px;margin:16px 0;text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:20px;color:var(--green)}
+.card span{color:var(--soft)}
+.box{background:var(--green2);border-radius:14px;padding:22px;margin-top:40px}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:13px 24px;border-radius:999px;text-decoration:none;margin-top:8px}
+.note{color:var(--soft);font-size:15px;margin-top:28px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:24px}
+#lang{margin-left:auto;background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:2px 12px;font:600 14px "Public Sans",sans-serif;cursor:pointer}
+main.wide{max-width:1040px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:16px}
+.panel{border:1px solid var(--rule);border-radius:14px;padding:12px;min-height:200px;overflow:hidden}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--green2);color:var(--green);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px}
+.vid{border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid.short iframe{aspect-ratio:9/16}
+.vid p{margin:10px 14px 14px;font-weight:600}
+.empty{border:2px dashed var(--rule);border-radius:14px;padding:28px;text-align:center;color:var(--soft)}
+.social a{margin-right:14px;font-weight:700}
+</style>
+<style id="bankhdr">.bankutil{background:#0a2f1f;color:#cfe3d8;font-size:13px;padding:6px 20px}header{background:#fff!important;border-bottom:1px solid #e3ebe6}header a{color:#0d3f29!important}header nav a{color:#22302b!important;font-weight:600}header nav a:hover{color:#14623f!important}header #lang{color:#14623f!important;border-color:#14623f!important;background:none}footer{background:#0a2f1f!important;color:#cfe3d8!important}footer a{color:#cfe3d8!important}.bankleg{display:block;font-size:12px;color:#9fbcae;margin-top:8px}</style>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Cuccio &amp; Co."><meta property="og:title" content="Mortgage Calculator: Monthly Payment With Taxes, Insurance &amp; PMI | Cuccio &amp; Co."><meta property="og:description" content="Mortgage calculator with property tax, home insurance, PMI and HOA. See your full monthly payment, total interest and 15 vs 30 years."><meta property="og:url" content="https://cuccioandco.com/mortgage-calculator"><meta property="og:image" content="https://cuccioandco.com/img/share/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mortgage Calculator: Monthly Payment With Taxes, Insurance &amp; PMI | Cuccio &amp; Co."><meta name="twitter:description" content="Mortgage calculator with property tax, home insurance, PMI and HOA. See your full monthly payment, total interest and 15 vs 30 years."><meta name="twitter:image" content="https://cuccioandco.com/img/share/default.jpg"><!--/og-->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mortgage Calculator: Monthly Payment With Taxes, Insurance & PMI", "description": "Mortgage calculator with property tax, home insurance, PMI and HOA. See your full monthly payment, total interest and 15 vs 30 years.", "url": "https://cuccioandco.com/mortgage-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": ["en", "es"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Cuccio & Co.", "url": "https://cuccioandco.com/"}}</script>
+<script src="/consent.js?v=2" defer></script>
+<link rel="alternate" hreflang="en" href="https://cuccioandco.com/mortgage-calculator"><link rel="alternate" hreflang="es" href="https://cuccioandco.com/es/calculadora-de-hipoteca"><link rel="alternate" hreflang="x-default" href="https://cuccioandco.com/mortgage-calculator">
+</head>
+<body>
+<div class="bankutil">Questions about a template? Ask our assistant, any time.</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav><a href="/templates" data-t="nav">Templates</a> &nbsp; <a href="/tools" data-t="nav2">Tools</a> &nbsp; <a href="/learn" data-t="nav3">Learn</a></nav><button id="lang" type="button">ES</button></header>
+<main><style>
+.calc{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;margin:18px 0}
+.calc label{display:block;margin:10px 0 2px;font-weight:600;font-size:16px}
+.calc input,.calc select{width:100%;font:inherit;padding:9px 12px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+.res{background:var(--green2);border-radius:14px;padding:18px 20px;margin-top:18px}
+.res .big b{font-size:38px;color:var(--green);display:block;line-height:1.1}
+.res table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}.res td{padding:6px 0;border-top:1px solid var(--rule)}.res td+td{text-align:right;font-weight:700}
+.cmp{margin-top:14px;font-size:15px}
+#bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:14px}
+#bars div{flex:1;display:flex;flex-direction:column-reverse;min-width:2px}
+#bars i{display:block}
+.key{font-size:13px;color:var(--soft);margin-top:6px}.key span{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:middle}
+@media(max-width:520px){.three{grid-template-columns:1fr}}
+.res .big small{display:block;font-size:15px;color:var(--soft);font-weight:600}
+.split{display:flex;height:22px;border-radius:8px;overflow:hidden;margin-top:14px}.split i{display:block;height:100%}
+.hb{margin-top:12px;font-size:14px}.hb div{display:flex;align-items:center;gap:10px;margin:6px 0}.hb span{width:110px;flex:none;color:var(--soft)}.hb i{display:block;height:16px;border-radius:6px;min-width:2px}.hb b{white-space:nowrap}
+.warn{color:#c8102e;font-weight:700}
+.res table.t3 td+td{white-space:nowrap;padding-left:10px}.res table.t3 td+td+td{font-weight:400}.res table.t3 tr:first-child td{font-size:13px;color:var(--soft);border-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:520px){.two{grid-template-columns:1fr}.hb span{width:84px}}
+</style>
+<h1 data-t="h">Mortgage Calculator</h1>
+<p class="lede" data-t="l">The whole monthly payment: loan, property tax, insurance, PMI and HOA.</p>
+<div class="calc">
+<div class="two">
+<label><span data-t="q1">Home price ($)</span><input id="price" type="number" min="0" step="5000" value="400000" inputmode="decimal"></label>
+<label><span data-t="q2">Down payment (%)</span><input id="down" type="number" min="0" max="100" step="1" value="20" inputmode="decimal"></label>
+<label><span data-t="q3">Interest rate (%)</span><input id="rate" type="number" min="0" step="0.05" value="6.5" inputmode="decimal"></label>
+<label><span data-t="q4">Loan length</span><select id="term"><option value="360" selected data-t="o30">30 years</option><option value="240" data-t="o20">20 years</option><option value="180" data-t="o15">15 years</option><option value="120" data-t="o10">10 years</option></select></label>
+<label><span data-t="q5">Property tax per year ($)</span><input id="tax" type="number" min="0" step="100" value="7000" inputmode="decimal"></label>
+<label><span data-t="q6">Home insurance per year ($)</span><input id="ins" type="number" min="0" step="100" value="1600" inputmode="decimal"></label>
+<label><span data-t="q7">HOA or condo fee per month ($)</span><input id="hoa" type="number" min="0" step="25" value="0" inputmode="decimal"></label>
+<label><span data-t="q8">PMI per year (% of loan)</span><input id="pmi" type="number" min="0" step="0.05" value="0.5" inputmode="decimal"></label>
+</div>
+<div class="res" aria-live="polite">
+<div class="big"><span data-t="r1">Monthly payment</span> <b id="pay">–</b></div>
+<div class="split" id="split" aria-hidden="true"></div>
+<div class="key" id="key"></div>
+<table>
+<tr><td data-t="t1">Loan amount</td><td id="loan">–</td></tr>
+<tr><td data-t="t2">Cash for the down payment</td><td id="dp">–</td></tr>
+<tr><td data-t="t3">Total interest over the loan</td><td id="int">–</td></tr>
+<tr><td id="altl">–</td><td id="alt">–</td></tr>
+<tr><td id="altil">–</td><td id="alti">–</td></tr>
+<tr><td data-t="t5">Yearly pay for this to be 28% of income</td><td id="inc">–</td></tr>
+</table>
+</div>
+</div>
+<h2 data-t="h2">What to watch</h2>
+<p data-t="w1">Put down less than 20% and most lenders add PMI. It comes off once you owe 80% of the home's original value, if you ask, and by law it ends on its own at 78%. Property tax changes a lot from town to town, and New Jersey's are among the highest in the country, so check the real bill for the house you want.</p>
+<p data-t="w2">A shorter loan costs more each month but far less in total. Lenders like the full payment to stay near 28% of your income before taxes. Rates move with the bond market: see the 10-year Treasury on the <a href="/markets">Markets page</a>.</p>
+<p class="note" data-t="disc">Estimates for a fixed-rate loan. Your lender's numbers depend on your credit, fees and the home.</p>
+<div class="box">
+  <p data-t="cta1"><b>Want every money tool in one place?</b></p>
+  <p data-t="cta2">Get our Excel money templates in English and Spanish. Fill in the yellow cells and the math is done for you.</p>
+  <a class="btn" href="/templates" data-t="cta3">See the Templates</a> <a href="#ask" data-t="cta4" style="margin-left:10px">or ask our assistant</a>
+</div>
+<script>
+const $=id=>document.getElementById(id),usd=v=>'$'+(isFinite(v)?v:0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),usd0=v=>'$'+Math.round(isFinite(v)?v:0).toLocaleString('en-US'),num=id=>Math.max(0,+$(id).value||0),ES_=()=>document.documentElement.lang==='es';
+const C=['#14623f','#e3a83b','#6aa384','#c8102e','#9aa8a2'];
+const TX={en:{pi:'Principal & interest',tax:'Property tax',ins:'Insurance',pmi:'PMI',hoa:'HOA',on:'Payment on a ',y:'-year loan',oi:'Interest on a ',none:'none'},es:{pi:'Capital e interés',tax:'Impuesto a la propiedad',ins:'Seguro',pmi:'PMI',hoa:'HOA',on:'Pago con un préstamo a ',y:' años',oi:'Interés con un préstamo a ',none:'nada'}};
+function pmt(P,rate,n){const r=rate/1200;return n<=0?0:r===0?P/n:P*r/(1-Math.pow(1+r,-n))}
+function calc(){const t=TX[ES_()?'es':'en'],price=num('price'),down=Math.min(100,num('down')),rate=num('rate'),n=+$('term').value;
+ const loan=price*(1-down/100),pi=pmt(loan,rate,n),tax=num('tax')/12,ins=num('ins')/12,hoa=num('hoa'),pmi=down<20?loan*num('pmi')/1200:0,tot=pi+tax+ins+pmi+hoa;
+ $('pay').textContent=usd(tot);$('loan').textContent=usd0(loan);$('dp').textContent=usd0(price-loan);$('int').textContent=usd0(pi*n-loan);
+ const an=n===180?360:180,ap=pmt(loan,rate,an);$('altl').textContent=t.on+(an/12)+t.y;$('alt').textContent=usd(ap+tax+ins+pmi+hoa);$('altil').textContent=t.oi+(an/12)+t.y;$('alti').textContent=usd0(ap*an-loan);
+ $('inc').textContent=usd0(tot*12/0.28);
+ const parts=[[t.pi,pi],[t.tax,tax],[t.ins,ins],[t.pmi,pmi],[t.hoa,hoa]];
+ $('split').innerHTML=tot>0?parts.map((p,i)=>p[1]>0?'<i style="width:'+(p[1]/tot*100)+'%;background:'+C[i]+'"></i>':'').join(''):'';
+ $('key').innerHTML=parts.map((p,i)=>p[1]>0?'<span style="background:'+C[i]+'"></span>'+p[0]+' '+usd0(p[1]):'').join(' ')}
+document.querySelectorAll('.calc input,.calc select').forEach(i=>i.addEventListener('input',calc));calc();new MutationObserver(calc).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+</script>
+</main>
+<footer><p class="slogan"></p><script src="/slogans.js" defer></script>© 2026 Cuccio &amp; Company LLC, doing business as Cuccio &amp; Co. · <a href="/">cuccioandco.com</a> · <a href="/accessibility">Accessibility</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a><div class="langsel" id="langselWrap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><select id="langSel" aria-label="Language / Idioma"><option value="en">English (US)</option><option value="es">Español (EE. UU.)</option><option value="ko">한국어</option><option value="pl">Polski</option><option value="ar">العربية</option></select></div>
+<style>#lang{display:none!important}nav ul li:has(#lang){display:none!important}.langsel{display:inline-flex;align-items:center;gap:8px;margin:14px 8px 4px;padding:6px 10px;border:1px solid currentColor;border-radius:8px;opacity:.9}.langsel select{background:transparent!important;color:inherit!important;border:0!important;padding:0 2px!important;min-height:0!important;width:auto!important;font:inherit;font-size:14px!important;cursor:pointer;outline:none;box-shadow:none!important}.langsel select option{color:#111}</style>
+<script>(function(){const s=document.getElementById('langSel'),b=document.getElementById('lang');if(!s)return;
+const L=()=>{const l=(document.documentElement.lang||'en').slice(0,2);return ['es','ko','pl','ar'].includes(l)?l:'en'};const sync=()=>{s.value=L()};sync();
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return;
+ if(want==='ko'){location.href='/korean-bookkeeping';return}if(want==='pl'){location.href='/ksiegowosc-po-polsku';return}if(want==='ar'){location.href='/arabic-bookkeeping';return}
+ if(cur==='ko'||cur==='pl'||cur==='ar'){try{localStorage.setItem('lang',want)}catch(e){}location.href=want==='es'?'/?lang=es':'/';return}
+ if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
+</footer>
+<script>
+const ES={"nav": "Plantillas", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere todas las herramientas de dinero en un solo lugar?</b>", "cta2": "Consiga nuestras plantillas de Excel en inglés y español. Llene las celdas amarillas y la cuenta se hace sola.", "cta3": "Ver las Plantillas", "cta4": "o pregunte a nuestro asistente", "h": "Calculadora de Hipoteca", "l": "El pago mensual completo: préstamo, impuesto a la propiedad, seguro, PMI y HOA.", "q1": "Precio de la casa ($)", "q2": "Pago inicial (%)", "q3": "Tasa de interés (%)", "q4": "Plazo del préstamo", "o30": "30 años", "o20": "20 años", "o15": "15 años", "o10": "10 años", "q5": "Impuesto a la propiedad al año ($)", "q6": "Seguro de la casa al año ($)", "q7": "Cuota de HOA o condominio al mes ($)", "q8": "PMI al año (% del préstamo)", "r1": "Pago mensual", "t1": "Monto del préstamo", "t2": "Efectivo para el pago inicial", "t3": "Interés total del préstamo", "t5": "Ingreso anual para que sea el 28%", "h2": "Qué revisar", "w1": "Si da menos del 20% de pago inicial, casi todos los prestamistas cobran PMI. Se quita cuando debe el 80% del valor original de la casa, si lo pide, y por ley termina solo al 78%. El impuesto a la propiedad cambia mucho de un pueblo a otro, y el de Nueva Jersey está entre los más altos del país, así que revise la factura real de la casa que quiere.", "w2": "Un préstamo más corto cuesta más cada mes pero mucho menos en total. A los prestamistas les gusta que el pago completo quede cerca del 28% de su ingreso antes de impuestos. Las tasas se mueven con el mercado de bonos: vea el bono del Tesoro a 10 años en la <a href=\"/markets\">página de Mercados</a>.", "disc": "Estimados para un préstamo a tasa fija. Los números de su prestamista dependen de su crédito, las comisiones y la casa."};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
+let l='en';try{l=((x=>/^(en|es)$/.test(x||'')?x:'')(new URLSearchParams(location.search).get('lang')))||localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+set(l);document.getElementById('lang').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
+</script>
+<div id="cfab"><div id="cfabm" hidden><a href="/templates"><b data-cf="1">Shop templates</b><span data-cf="2">Excel, English + Spanish</span></a><a href="#" onclick="if(window.CCAssistant){CCAssistant.open();}return false"><b>Ask our assistant</b><span>Answers right away</span></a><a href="mailto:nick@cuccioandco.com"><b data-cf="3">Email</b><span>nick@cuccioandco.com</span></a></div><button type="button" id="cfabb" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span data-cf="0">Contact</span></button></div>
+<style>#cfab{position:fixed;right:18px;bottom:18px;z-index:50;font-family:inherit}#cfabb{display:flex;align-items:center;gap:8px;background:#0d3f29;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:600 15px inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}#cfabb:hover{background:#14623f}#cfabm{position:absolute;right:0;bottom:56px;width:250px;background:#fff;color:#11181c;border:1px solid #dde7e2;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.18);overflow:hidden}#cfabm a{display:block;padding:12px 16px;text-decoration:none;color:inherit;border-top:1px solid #eef3f0}#cfabm a:first-child{border-top:0}#cfabm a:hover{background:#f4f8f6}#cfabm b{display:block;font-size:15px}#cfabm span{font-size:13px;color:#4a5a55}</style>
+<script>(function(){const b=document.getElementById('cfabb'),m=document.getElementById('cfabm');
+const T={en:['Contact','Shop templates','Excel, English + Spanish','Email'],es:['Contacto','Ver plantillas','Excel, inglés y español','Correo']};
+const L=()=>{const t=T[document.documentElement.lang==='es'?'es':'en'];document.querySelectorAll('[data-cf]').forEach(e=>e.textContent=t[+e.dataset.cf])};
+b.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)};document.addEventListener('click',e=>{if(!document.getElementById('cfab').contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}});
+L();new MutationObserver(L).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
+<script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js" defer></script>
+<script src="/nav.js?v=20261207" defer></script>
+<script src="/calc-share.js?v=1" defer></script>
+</body>
+</html>
