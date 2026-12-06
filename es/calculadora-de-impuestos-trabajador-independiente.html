@@ -99,11 +99,11 @@ set(l);document.getElementById('lang').onclick=()=>{try{localStorage.setItem('la
 function br(x,b){let t=0;for(let i=0;i<b.length;i++){const lo=b[i][0],hi=i+1<b.length?b[i+1][0]:Infinity;if(x>lo)t+=(Math.min(x,hi)-lo)*b[i][1]}return t}
 const FED=[[0,.10],[12400,.12],[50400,.22],[105700,.24],[201775,.32],[256225,.35],[640600,.37]];
 const NJ=[[0,.014],[20000,.0175],[35000,.035],[40000,.05525],[75000,.0637],[500000,.0897],[1000000,.1075]];
-const $=n=>'$'+Math.round(n).toLocaleString('en-US');
+const $=n=>isFinite(n)?'$'+Math.round(n).toLocaleString('en-US'):'–';
 function go(){const a=parseFloat(document.getElementById('amt').value)||0,p=+document.getElementById('per').value,P=Math.max(0,a*p);
 const base=P*0.9235;let se=0;if(base>=400){se=0.124*Math.min(base,184500)+0.029*base+0.009*Math.max(0,base-200000)}
 const fed=br(Math.max(0,P-se/2-16100),FED),nj=br(Math.max(0,P-1000),NJ),tot=se+fed+nj;
-document.getElementById('pct').textContent=P?Math.round(tot/P*100)+'%':'–';
+document.getElementById('pct').textContent=P&&isFinite(tot/P)?Math.round(tot/P*100)+'%':'–';
 document.getElementById('mo').textContent=$(tot/12);document.getElementById('qt').textContent=$(tot/4);document.getElementById('yr').textContent=$(tot);
 document.getElementById('se').textContent=$(se);document.getElementById('fed').textContent=$(fed);document.getElementById('nj').textContent=$(nj);}
 document.getElementById('amt').oninput=go;document.getElementById('per').onchange=go;go();
