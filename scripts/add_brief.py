@@ -8,6 +8,7 @@ brief.json = {"date":"2026-12-07","label_en":"Monday, Dec. 7, 2026","label_es":"
  "angle_en":"...","angle_es":"...",                              # The Money Angle: one practical, general line
  "teaser_en":"one line for socials","teaser_es":"...",
  "sources":[["AP via WTOP","https://..."]]}
+Also adds the Spanish edition to es/noticias.html (scripts/noticias.py).
 Puts the edition at the top, replaces an edition with the same date, keeps the newest 30,
 and updates the page's dateModified and the sitemap lastmod. Safe to re-run."""
 import json, sys, html, re, os
@@ -43,4 +44,7 @@ open(p, 'w', encoding='utf-8').write(s)
 sm = R + 'sitemap.xml'; t = open(sm, encoding='utf-8').read()
 t = re.sub(r'(<loc>https://cuccioandco.com/morning-brief</loc>)(<lastmod>[0-9-]+</lastmod>)?', rf'\1<lastmod>{d["date"]}</lastmod>', t)
 open(sm, 'w', encoding='utf-8').write(t)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import noticias  # Spanish hub cuccioandco.com/es/noticias gets the same edition in Spanish
+noticias.add_edition(d); noticias.refresh_guides()
 print('added', d['date'])
