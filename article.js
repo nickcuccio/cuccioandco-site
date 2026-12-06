@@ -36,7 +36,7 @@
   var url = location.origin + "/" + slug;
 
   var css = document.createElement("style");
-  css.textContent = ".artbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:6px 0 18px;font-size:14px}" +
+  css.textContent = ".artbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:6px 0 18px;font-size:14px}@media(max-width:600px){.artbar{padding-right:40px}}" +
     ".artbar .rt{color:var(--muted,#5d6b62);margin-right:6px}" +
     ".artbar a,.artbar button{font:inherit;font-size:13px;font-weight:700;color:var(--green,#14623f);background:transparent;border:1px solid var(--rule,#cfdccf);border-radius:999px;padding:6px 12px;cursor:pointer;text-decoration:none;line-height:1.2}" +
     ".artbar a:hover,.artbar button:hover{border-color:var(--green,#14623f)}" +
