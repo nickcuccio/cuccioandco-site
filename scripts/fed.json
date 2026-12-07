@@ -1,0 +1,163 @@
+{
+  "_doc": "Fed tracker data. After each FOMC decision: set 'decision' ('hold'/'up'/'down'), 'range' and 'vote' on that meeting in 'meetings'; if the range moved, set 'range' and add a 'changes' row [date, low, high]; rewrite 'latest' (date, en, es, src = the Fed statement URL); set 'checked'/'checked_es'. Run python3 scripts/fed_tracker.py. If the range moved, also update the homepage lmk link text (index.html data-k lm0/lm1 'Fed Rate: ...' EN + ES) and re-render img/share/fed-tracker.jpg with the new range.",
+  "checked": "2026-12-07",
+  "checked_es": "7 de diciembre de 2026",
+  "chair": "Kevin Warsh",
+  "range": [
+    3.75,
+    4.0
+  ],
+  "changes": [
+    [
+      "2025-01-01",
+      4.25,
+      4.5
+    ],
+    [
+      "2025-09-17",
+      4.0,
+      4.25
+    ],
+    [
+      "2025-10-29",
+      3.75,
+      4.0
+    ],
+    [
+      "2025-12-10",
+      3.5,
+      3.75
+    ],
+    [
+      "2026-09-16",
+      3.75,
+      4.0
+    ]
+  ],
+  "latest": {
+    "date": "2026-10-28",
+    "en": "<b>Held at 3.75%–4%.</b> The vote was 10–2. Two members, Lisa Cook and Beth Hammack, wanted to raise rates by another 0.25 point. The Fed said inflation \"remains elevated,\" the economy is growing at a strong pace and unemployment has changed little. It said more information will help it decide its next move.",
+    "es": "<b>Se mantuvo en 3.75%–4%.</b> La votación fue 10 a 2. Dos miembros, Lisa Cook y Beth Hammack, querían subir las tasas otros 0.25 puntos. La Fed dijo que la inflación \"sigue elevada\", que la economía crece a buen ritmo y que el desempleo casi no cambió. Dijo que más información le ayudará a decidir su próximo paso.",
+    "src": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+  },
+  "meetings": [
+    {
+      "d": "2026-01-28",
+      "en": "Jan. 27–28",
+      "es": "27–28 ene.",
+      "decision": "hold",
+      "range": [
+        3.5,
+        3.75
+      ]
+    },
+    {
+      "d": "2026-03-18",
+      "en": "Mar. 17–18",
+      "es": "17–18 mar.",
+      "decision": "hold",
+      "range": [
+        3.5,
+        3.75
+      ]
+    },
+    {
+      "d": "2026-04-29",
+      "en": "Apr. 28–29",
+      "es": "28–29 abr.",
+      "decision": "hold",
+      "range": [
+        3.5,
+        3.75
+      ]
+    },
+    {
+      "d": "2026-06-17",
+      "en": "June 16–17",
+      "es": "16–17 jun.",
+      "decision": "hold",
+      "range": [
+        3.5,
+        3.75
+      ]
+    },
+    {
+      "d": "2026-07-29",
+      "en": "July 28–29",
+      "es": "28–29 jul.",
+      "decision": "hold",
+      "range": [
+        3.5,
+        3.75
+      ]
+    },
+    {
+      "d": "2026-09-16",
+      "en": "Sept. 15–16",
+      "es": "15–16 sep.",
+      "decision": "up",
+      "range": [
+        3.75,
+        4.0
+      ],
+      "vote": "12–0"
+    },
+    {
+      "d": "2026-10-28",
+      "en": "Oct. 27–28",
+      "es": "27–28 oct.",
+      "decision": "hold",
+      "range": [
+        3.75,
+        4.0
+      ],
+      "vote": "10–2"
+    },
+    {
+      "d": "2026-12-09",
+      "en": "Dec. 8–9",
+      "es": "8–9 dic."
+    },
+    {
+      "d": "2027-01-27",
+      "en": "Jan. 26–27",
+      "es": "26–27 ene."
+    },
+    {
+      "d": "2027-03-17",
+      "en": "Mar. 16–17",
+      "es": "16–17 mar."
+    },
+    {
+      "d": "2027-04-28",
+      "en": "Apr. 27–28",
+      "es": "27–28 abr."
+    },
+    {
+      "d": "2027-06-09",
+      "en": "June 8–9",
+      "es": "8–9 jun."
+    },
+    {
+      "d": "2027-07-28",
+      "en": "July 27–28",
+      "es": "27–28 jul."
+    },
+    {
+      "d": "2027-09-15",
+      "en": "Sept. 14–15",
+      "es": "14–15 sep."
+    },
+    {
+      "d": "2027-10-27",
+      "en": "Oct. 26–27",
+      "es": "26–27 oct.",
+      "strategy": true
+    },
+    {
+      "d": "2027-11-17",
+      "en": "Nov. 16–17",
+      "es": "16–17 nov."
+    }
+  ]
+}
