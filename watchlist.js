@@ -5,8 +5,8 @@
   var KEY = "cc-watchlist";
   var TV = "https://s3.tradingview.com/external-embedding/";
   var T = {
-    en: { h: "My Watchlist", p: "Add the stocks you follow. Your list stays on this device, so it's here the next time you visit.", ph: "Ticker, like AAPL or NYSE:KO", add: "Add", chart: "Chart", rm: "Remove", bad: "Type a ticker like AAPL, or EXCHANGE:TICKER like NYSE:KO.", full: "Your watchlist holds up to 20 tickers.", imp: "Have a list on Yahoo Finance or another app? Export it there as a CSV file, then", up: "Choose the File", got: "Added {n} from your file.", skip: "Skipped {k}: not a stock we can show.", none: "No tickers found in that file. Try the CSV export from your portfolio.", priv: "The file is read on this device and never sent to us.", empty: "Your watchlist is empty. Add a ticker above, or start with a few:", start: "Start With These" },
-    es: { h: "Mi Lista de Seguimiento", p: "Agregue las acciones que sigue. Su lista se guarda en este dispositivo y la verá la próxima vez que entre.", ph: "Símbolo, como AAPL o NYSE:KO", add: "Agregar", chart: "Gráfica", rm: "Quitar", bad: "Escriba un símbolo como AAPL, o BOLSA:SÍMBOLO como NYSE:KO.", full: "Su lista guarda hasta 20 símbolos.", imp: "¿Tiene una lista en Yahoo Finanzas u otra app? Expórtela allí como archivo CSV y luego", up: "Elegir el Archivo", got: "Se agregaron {n} de su archivo.", skip: "Se omitieron {k}: no son acciones que podamos mostrar.", none: "No encontramos símbolos en ese archivo. Pruebe el CSV que exporta su portafolio.", priv: "El archivo se lee en este dispositivo y nunca nos llega.", empty: "Su lista está vacía. Agregue un símbolo arriba, o empiece con estos:", start: "Empezar con Estos" }
+    en: { h: "My Watchlist", p: "Add the stocks you follow. Your list stays on this device, so it's here the next time you visit.", ph: "Ticker, like AAPL or NYSE:KO", add: "Add", chart: "Chart", rm: "Remove", bad: "Type a ticker like AAPL, or EXCHANGE:TICKER like NYSE:KO.", full: "Your watchlist holds up to 20 tickers.", imp: "Have a list on Yahoo Finance, Robinhood, Fidelity, Schwab, Vanguard, E*TRADE or TradingView? Export it there as a file, then", up: "Choose the File", got: "Added {n} from your file.", skip: "Skipped {k}: not a stock we can show.", none: "No tickers found in that file. Try the file your app exports from its portfolio or watchlist.", priv: "The file is read on this device and never sent to us.", empty: "Your watchlist is empty. Add a ticker above, or start with a few:", start: "Start With These" },
+    es: { h: "Mi Lista de Seguimiento", p: "Agregue las acciones que sigue. Su lista se guarda en este dispositivo y la verá la próxima vez que entre.", ph: "Símbolo, como AAPL o NYSE:KO", add: "Agregar", chart: "Gráfica", rm: "Quitar", bad: "Escriba un símbolo como AAPL, o BOLSA:SÍMBOLO como NYSE:KO.", full: "Su lista guarda hasta 20 símbolos.", imp: "¿Tiene una lista en Yahoo Finanzas, Robinhood, Fidelity, Schwab, Vanguard, E*TRADE o TradingView? Expórtela allí como archivo y luego", up: "Elegir el Archivo", got: "Se agregaron {n} de su archivo.", skip: "Se omitieron {k}: no son acciones que podamos mostrar.", none: "No encontramos símbolos en ese archivo. Pruebe el archivo que exporta su app desde su portafolio o lista.", priv: "El archivo se lee en este dispositivo y nunca nos llega.", empty: "Su lista está vacía. Agregue un símbolo arriba, o empiece con estos:", start: "Empezar con Estos" }
   };
   var STARTER = ["NASDAQ:AAPL", "NASDAQ:MSFT", "NYSE:JPM", "NYSE:KO"];
   function es() { return (document.documentElement.lang || "").slice(0, 2) === "es"; }
@@ -24,7 +24,8 @@
   // Yahoo Finance (and most brokers) export a CSV with a "Symbol" column; a plain list of tickers works too.
   function toTV(raw) {
     var v = String(raw || "").trim().replace(/^"|"$/g, "").toUpperCase();
-    if (!v) return null;
+    if (!v || /^[\d.,\-$%]+$/.test(v)) return null;
+    if (/^[A-Z]{2,12}:/.test(v)) return ok(v) ? v : "";
     var m = v.match(/^([A-Z0-9]{1,6})-USD$/); if (m) return "COINBASE:" + m[1] + "USD";
     if (/^[A-Z]{1,5}-[A-Z]$/.test(v)) v = v.replace("-", ".");
     return /^[\^=]|\.[A-Z]{1,3}$|=/.test(v) && !/^[A-Z]{1,5}\.[A-Z]$/.test(v) ? "" : (ok(v) ? v : "");
@@ -33,9 +34,12 @@
     var rows = String(text).split(/\r?\n/).map(function (r) { return r.split(/[,;\t]/); }).filter(function (r) { return r.join("").trim(); });
     if (!rows.length) return [];
     var col = -1;
-    rows[0].forEach(function (h, i) { if (col < 0 && /^"?\s*(symbol|ticker|s[ií]mbolo)\s*"?$/i.test(h)) col = i; });
-    if (col >= 0) rows = rows.slice(1); else col = 0;
-    return rows.map(function (r) { return r[col]; });
+    rows[0].forEach(function (h, i) { if (col < 0 && /^"?\s*(symbol|ticker|instrument|s[ií]mbolo)\s*"?$/i.test(h)) col = i; });
+    if (col >= 0) return rows.slice(1).map(function (r) { return r[col]; });
+    // no header (TradingView watchlist .txt, or a plain list): every cell that looks like a ticker
+    var out = [];
+    rows.forEach(function (r) { r.forEach(function (c) { c = String(c).trim().replace(/^"|"$/g, ""); if (/^[A-Za-z0-9^=.:\-!]{1,24}$/.test(c) && !/^#/.test(c)) out.push(c); }); });
+    return out;
   }
   function importText(text) {
     var list = get(), skipped = [], added = 0;
