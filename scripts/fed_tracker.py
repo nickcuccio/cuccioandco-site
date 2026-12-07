@@ -113,7 +113,7 @@ ES.update({
  "y3": "<b>Ahorros:</b> Cuentas de ahorro de alto rendimiento y certificados de depósito pagan más cuando la Fed sube. Vea cuánto crece un depósito mensual con la <a href=\"/es/calculadora-de-interes-compuesto\">calculadora de interés compuesto</a>.",
  "h2e": "Las Reuniones de 2027", "cn": "La Fed hará menos reuniones de tasas a partir de 2027. Cada fecha también está en el <a href=\"/economic-calendar\">calendario económico</a>.",
  "h2f": "Fuentes", "disc": f"Información general, no es asesoría de inversión, impuestos ni legal. Revisado el {D['checked_es']}.",
- "rel": "Vea también: <a href=\"/2026-year-in-money\">2026: El Año en Dinero</a> y <a href=\"/what-a-fed-rate-hike-means-for-you\">¿Qué Pasa Cuando la Fed Sube las Tasas?</a>",
+ "rel": "Vea también: <a href=\"/inflation-tracker\">Rastreador de Inflación</a>, <a href=\"/2026-year-in-money\">2026: El Año en Dinero</a> y <a href=\"/what-a-fed-rate-hike-means-for-you\">¿Qué Pasa Cuando la Fed Sube las Tasas?</a>",
  "chair": f"Presidente de la Fed: {D['chair']}",
 })
 SRC = [
@@ -175,7 +175,7 @@ main = f'''<main><style>
 {chr(10).join(cal)}
 </ul>
 <p data-t="cn">The Fed is holding fewer rate meetings starting in 2027. Every date is also on the <a href="/economic-calendar">economic calendar</a>.</p>
-<p data-t="rel">See also: <a href="/2026-year-in-money">2026: The Year in Money</a> and <a href="/what-a-fed-rate-hike-means-for-you">What a Fed Rate Hike Means for You</a></p>
+<p data-t="rel">See also: <a href="/inflation-tracker">Inflation Tracker</a>, <a href="/2026-year-in-money">2026: The Year in Money</a> and <a href="/what-a-fed-rate-hike-means-for-you">What a Fed Rate Hike Means for You</a></p>
 
 <h2 data-t="h2f">Sources</h2>
 {src_html}
@@ -195,7 +195,7 @@ var dd=Math.floor(ms/864e5),hh=Math.floor(ms%%864e5/36e5),mm=Math.floor(ms%%36e5
 c.textContent=dd>0?(dd+(es?' d ':' d ')+hh+' h'):(hh+' h '+mm+' min')}
 paint();setInterval(paint,6e4);new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 var f=document.getElementById('f1'),t=document.createElement('div');t.className='tip';t.hidden=true;f.appendChild(t);
-f.querySelectorAll('.hit').forEach(function(r){function show(){var b=f.getBoundingClientRect(),c=r.getBoundingClientRect();t.textContent=r.dataset[lang()];t.style.left=(c.left+c.width/2-b.left)+'px';t.style.top=(c.top-b.top+8)+'px';t.hidden=false}
+f.querySelectorAll('.hit').forEach(function(r){function show(){var b=f.getBoundingClientRect(),c=r.getBoundingClientRect();t.textContent=r.dataset[lang()];t.style.left=Math.max(70,Math.min(b.width-70,c.left+c.width/2-b.left))+'px';t.style.top=(c.top-b.top+8)+'px';t.hidden=false}
 r.addEventListener('mouseenter',show);r.addEventListener('click',show);r.addEventListener('mouseleave',function(){t.hidden=true})})})();</script>''' % json.dumps(meet_js, ensure_ascii=False)
 
 LD = {"@context": "https://schema.org", "@type": "WebPage", "name": "Fed Rate Tracker", "alternateName": "Rastreador de la Fed", "description": DESC.replace('’', "'"),
