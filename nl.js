@@ -103,12 +103,15 @@
     debt: ["Card Rates Follow the Fed. So Does Your Payoff Date.", "Las Tasas de Tarjetas Siguen a la Fed. Su Fecha Final También."],
     grow: ["Rates Change. So Does This Number.", "Las Tasas Cambian. Este Número También."],
     budget: ["Prices Change Every Month. Stay Ahead of Them.", "Los Precios Cambian Cada Mes. Adelántese."],
-    tax: ["Tax Season Moves Fast. Keep Up Every Friday.", "Los Impuestos Cambian Rápido. Manténgase al Día Cada Viernes."]
+    tax: ["Tax Season Moves Fast. Keep Up Every Friday.", "Los Impuestos Cambian Rápido. Manténgase al Día Cada Viernes."],
+    quiz: ["Put Your Money Style to Work Every Friday.", "Ponga Su Estilo a Trabajar Cada Viernes."]
   };
   var map = { "mortgage-calculator": "mortgage", "calculadora-de-hipoteca": "mortgage", "loan-calculator": "loan", "calculadora-de-prestamos": "loan",
     "debt-payoff-calculator": "debt", "calculadora-para-pagar-deudas": "debt", "compound-interest-calculator": "grow", "calculadora-de-interes-compuesto": "grow",
     "budget-calculator": "budget", "calculadora-de-presupuesto": "budget", "tax-calculator": "tax", "calculadora-de-impuestos-trabajador-independiente": "tax" };
-  var head = (calc && H[map[slug]]) || ["What Moved Your Money This Week", "Lo Que Movió Su Dinero Esta Semana"];
+  // a page can ask for its own headline with <div data-nl="key"> (key in H), e.g. the money quiz
+  var spotKey = (main.querySelector("[data-nl]") || {}).getAttribute ? main.querySelector("[data-nl]").getAttribute("data-nl") : "";
+  var head = (calc && H[map[slug]]) || (spotKey && H[spotKey]) || ["What Moved Your Money This Week", "Lo Que Movió Su Dinero Esta Semana"];
   var s = document.createElement("section");
   s.className = "nlx";
   s.id = "newsletter";
@@ -139,7 +142,7 @@
   // GA4: count sign-ups (no email or query string is sent)
   s.querySelector("form").addEventListener("submit", function () {
     if (/^\/embed\//.test(location.pathname) || !window.gtag) return;
-    window.gtag("event", "sign_up", { method: "money_brief", box: calc ? "calculator" : "page", page_path: location.pathname, transport_type: "beacon" });
+    window.gtag("event", "sign_up", { method: "money_brief", box: calc ? "calculator" : (spotKey && H[spotKey] ? spotKey : "page"), page_path: location.pathname, transport_type: "beacon" });
   });
   // article.js may add "Read Next" after this runs: keep the box above it
   if (!spot && !calcTop && !main.querySelector(".readnext")) {
