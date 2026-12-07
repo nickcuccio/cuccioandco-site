@@ -31,8 +31,8 @@ input:focus,select:focus{outline:2px solid var(--g);outline-offset:1px}
 .grid small{display:block;color:var(--soft);font-size:12px;line-height:1.25}.grid b{font-size:17px}
 table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}td{padding:5px 0;border-top:1px solid #d3e3d8}td+td{text-align:right;font-weight:700;white-space:nowrap;padding-left:8px}
 .note{font-size:12px;color:var(--soft);margin:8px 0 0}
-.ft{font-size:12.5px;padding:8px 14px;border-top:1px solid var(--rule);text-align:center}
-.ft a{color:var(--g);font-weight:700;text-decoration:none}.ft a:hover{text-decoration:underline}
+.ft{font-size:12.5px;padding:8px 14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.ft a{color:var(--g);font-weight:700;text-decoration:none}.ft a:hover{text-decoration:underline}.ft a.nl{color:var(--red)}
 @media(max-width:400px){.grid b{font-size:15px}.grid small{font-size:11.5px}}
 </style>
 </head>
@@ -57,15 +57,17 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}td{pad
 </div>
 <p class="note" data-t="disc">Estimate for New Jersey: 2026 rates, single filer, standard deduction, this business as your only income. General information, not tax or legal advice.</p>
 </div>
-<div class="ft"><a id="home" href="https://cuccioandco.com/tax-calculator" target="_blank" rel="noopener">Calculator by Cuccio &amp; Co. · cuccioandco.com</a></div>
+<div class="ft"><a id="home" href="https://cuccioandco.com/tax-calculator" target="_blank" rel="noopener">Calculator by Cuccio &amp; Co.</a><a id="nlk" class="nl" href="https://cuccioandco.com/newsletter" target="_blank" rel="noopener">Get the Weekly Money Brief →</a></div>
 </div>
 <script>
 (function(){
-const ES={"h":"¿Cuánto debo apartar para impuestos?","q1":"La ganancia de su negocio (después de gastos)","o1":"por mes","o3":"por semana","o2":"por año","r1":"Aparte aproximadamente","r2":"de su ganancia","g1":"Cada mes","g2":"Cada trimestre","g3":"En el año","t1":"Impuesto de trabajo por cuenta propia","t2":"Impuesto federal sobre ingresos","t3":"Impuesto de Nueva Jersey","disc":"Cálculo para Nueva Jersey: tasas de 2026, persona soltera, deducción estándar, este negocio como su único ingreso. Información general, no es asesoría fiscal ni legal.","home":"Calculadora de Cuccio &amp; Co. · cuccioandco.com"};
-const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);EN.home=document.getElementById('home').innerHTML;
-const URL_EN='https://cuccioandco.com/tax-calculator';
+const ES={"h":"¿Cuánto debo apartar para impuestos?","q1":"La ganancia de su negocio (después de gastos)","o1":"por mes","o3":"por semana","o2":"por año","r1":"Aparte aproximadamente","r2":"de su ganancia","g1":"Cada mes","g2":"Cada trimestre","g3":"En el año","t1":"Impuesto de trabajo por cuenta propia","t2":"Impuesto federal sobre ingresos","t3":"Impuesto de Nueva Jersey","disc":"Cálculo para Nueva Jersey: tasas de 2026, persona soltera, deducción estándar, este negocio como su único ingreso. Información general, no es asesoría fiscal ni legal.","home":"Calculadora de Cuccio &amp; Co.","nlk":"Reciba el Resumen Semanal de Dinero →"};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);EN.home=document.getElementById('home').innerHTML;EN.nlk=document.getElementById('nlk').innerHTML;
+/* Clicks out carry utm tags so GA4 on cuccioandco.com can count embed visits. utm_content = the host site's domain, nothing personal. */
+let HOST='';try{HOST=(document.referrer?new URL(document.referrer).hostname:'').replace(/^www\./,'')}catch(e){}
+function OUT(path,l){const q=new URLSearchParams();if(l==='es')q.set('lang','es');q.set('utm_source','embed');q.set('utm_medium','calculator');q.set('utm_campaign','tax-set-aside');if(HOST)q.set('utm_content',HOST);return 'https://cuccioandco.com/'+path+'?'+q}
 function set(l){const d=l==='es'?ES:EN;document.querySelectorAll('[data-t]').forEach(e=>{if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});
- const h=document.getElementById('home');h.innerHTML=d.home;h.href=l==='es'?URL_EN+'?lang=es':URL_EN;
+ const h=document.getElementById('home');h.innerHTML=d.home;h.href=OUT('tax-calculator',l);const nk=document.getElementById('nlk');nk.innerHTML=d.nlk;nk.href=OUT('newsletter',l);
  const b=document.getElementById('lg');b.textContent=l==='es'?'EN':'ES';b.setAttribute('aria-label',l==='es'?'English':'Español');document.documentElement.lang=l}
 let l='en';try{l=new URLSearchParams(location.search).get('lang')==='es'?'es':'en'}catch(e){}
 set(l);document.getElementById('lg').onclick=()=>set(document.documentElement.lang==='es'?'en':'es');
