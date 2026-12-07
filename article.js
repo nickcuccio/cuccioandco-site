@@ -2,6 +2,7 @@
    New article? Add one line to A below: slug, topic, English title, Spanish title (use "" when the page has only one language). */
 (function () {
   var A = [
+    ["the-math-behind-your-money", "money", "The Math Behind Your Money", "Las Matemáticas Detrás de su Dinero"],
     ["2026-year-in-money", "markets", "2026: The Year in Money", "2026: El Año en Dinero"],
     ["market-week-2026-12-04", "markets", "Stocks Finish Flat After a Friday AI Sell-Off as Hiring Stalls", "Las Acciones Terminan Planas Tras la Caída de la IA del Viernes y el Empleo se Frena"],
     ["what-a-fed-rate-hike-means-for-you", "markets", "What a Fed Rate Hike Means for You", "¿Qué Pasa Cuando la Fed Sube las Tasas de Interés?"],
