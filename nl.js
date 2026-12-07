@@ -5,6 +5,78 @@
 (function () {
   // share links (ref.js) ride along with every sign-up box
   if (!window.CCRef && !document.querySelector('script[src^="/ref.js"]')) { var rs = document.createElement("script"); rs.src = "/ref.js?v=1"; rs.defer = true; document.head.appendChild(rs); }
+  // Every Kit form on the page signs up in place: no new tab, a "check your inbox" note instead.
+  // Kit answers JSON with CORS (checked Dec 7, 2026). If the call fails, the form posts the old way.
+  var KIT = 'form[action*="app.kit.com/forms/"]';
+  function done(f) {
+    try { localStorage.setItem("nlxDone", "1"); } catch (e) {}
+    var b = document.getElementById("nlxbar"); if (b && !b.contains(f)) b.remove();
+    var n = document.createElement("p");
+    n.className = "nlx-ok"; n.setAttribute("role", "status");
+    n.style.cssText = "margin:0;padding:14px 16px;border-radius:10px;background:#e8f5ec;color:#0d3f29;font-weight:700;font-size:16px;line-height:1.45";
+    n.innerHTML = '<span class="en">Almost done: check your inbox and tap Confirm. Your 2027 Money Checklist comes right after.</span><span class="es">Casi listo: revise su correo y toque Confirmar. Su Lista de Dinero 2027 llega justo después.</span>';
+    if (!document.getElementById("nlx-okcss")) { var c = document.createElement("style"); c.id = "nlx-okcss"; c.textContent = "html[lang^='es'] .nlx-ok .en,html:not([lang^='es']) .nlx-ok .es{display:none!important}"; document.head.appendChild(c); }
+    f.parentNode.replaceChild(n, f);
+  }
+  function hook(f) {
+    if (f.dataset.nlxHooked) return; f.dataset.nlxHooked = "1";
+    f.addEventListener("submit", function (ev) {
+      if (!window.fetch || !window.URLSearchParams) return;
+      ev.preventDefault();
+      var btn = f.querySelector("button"); if (btn) btn.disabled = true;
+      var body = new URLSearchParams(new FormData(f));
+      fetch(f.action, { method: "POST", headers: { Accept: "application/json" }, body: body })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.status === "failed") {
+            if (btn) btn.disabled = false;
+            var i = f.querySelector("input[type=email]"); if (i) { i.setCustomValidity(document.documentElement.lang.indexOf("es") === 0 ? "Revise su correo electrónico." : "Please check your email address."); i.reportValidity(); i.addEventListener("input", function () { i.setCustomValidity(""); }, { once: true }); }
+            return;
+          }
+          done(f);
+        })
+        .catch(function () { f.removeAttribute("target"); HTMLFormElement.prototype.submit.call(f); });
+    });
+  }
+  function hookAll() { document.querySelectorAll(KIT).forEach(hook); }
+  hookAll();
+  document.addEventListener("DOMContentLoaded", hookAll);
+
+  // Slim bottom bar for readers who scroll past the fold without reaching a sign-up box.
+  // Shows once a reader is 35% down the page, never on /newsletter, /welcome or embeds,
+  // never after a sign-up, and stays closed 14 days after the reader closes it.
+  function bar() {
+    var path = location.pathname;
+    if (/^\/(embed\/|newsletter|welcome|planner-thanks|404)/.test(path)) return;
+    try { if (localStorage.getItem("nlxDone") || Date.now() - (+localStorage.getItem("nlxBarClosed") || 0) < 14 * 864e5) return; } catch (e) { return; }
+    var shown = false;
+    function inView(el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }
+    function check() {
+      if (shown) return;
+      var box = document.getElementById("newsletter");
+      var h = document.documentElement.scrollHeight - innerHeight;
+      if (h < 400 || scrollY / h < 0.35) return;
+      if (box && inView(box)) return;
+      if (document.getElementById("ccck")) return; // wait until the cookie banner is answered
+      shown = true; removeEventListener("scroll", check);
+      var mb = document.querySelector(".mbar"), off = mb && getComputedStyle(mb).display !== "none" ? mb.offsetHeight : 0;
+      var d = document.createElement("div");
+      d.id = "nlxbar"; d.setAttribute("role", "region"); d.setAttribute("aria-label", "Weekly Money Brief");
+      d.innerHTML = '<style>html[lang^="es"] #nlxbar .en,html:not([lang^="es"]) #nlxbar .es{display:none!important}#nlxbar{position:fixed;left:0;right:0;z-index:60;background:#0d3f29;color:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.25);padding:12px 16px;transform:translateY(110%);transition:transform .35s}#nlxbar.on{transform:none}#nlxbar .w{max-width:980px;margin:0 auto;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}#nlxbar b{font-size:16px;line-height:1.3;flex:1 1 260px;padding-right:34px}#nlxbar b small{display:block;font-weight:500;color:#cfe3d7;font-size:13px;margin-top:2px}#nlxbar form{display:flex;gap:8px;flex:1 1 280px;max-width:100%;margin:0}#nlxbar input{flex:1;min-width:0;min-height:44px;padding:10px 12px;border:0;border-radius:9px;font:inherit;font-size:16px;color:#11181c}#nlxbar button[type=submit]{min-height:44px;padding:10px 16px;border:0;border-radius:9px;background:#c8102e;color:#fff;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}#nlxbar .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}#nlxbar .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}@media print{#nlxbar{display:none}}@media(prefers-reduced-motion:reduce){#nlxbar{transition:none}}</style>' +
+        '<div class="w"><b><span class="en">What moved your money this week, every Friday.</span><span class="es">Lo que movió su dinero esta semana, cada viernes.</span><small><span class="en">Five minutes, English and Spanish. Plus the 2027 Money Checklist.</span><span class="es">Cinco minutos, en español e inglés. Más la Lista de Dinero 2027.</span></small></b>' +
+        '<form action="https://app.kit.com/forms/10289646/subscriptions" method="post" target="_blank"><label class="sr" for="nlxbar-email">Email</label><input id="nlxbar-email" type="email" name="email_address" required placeholder="you@email.com" autocomplete="email"><button type="submit"><span class="en">Sign Me Up</span><span class="es">Suscribirme</span></button></form></div>' +
+        '<button type="button" class="x" aria-label="Close">×</button>';
+      d.style.bottom = off + "px";
+      document.body.appendChild(d);
+      hook(d.querySelector("form"));
+      d.querySelector("form").addEventListener("submit", function () { if (window.gtag) window.gtag("event", "sign_up", { method: "money_brief", box: "bar", page_path: location.pathname, transport_type: "beacon" }); });
+      d.querySelector(".x").onclick = function () { try { localStorage.setItem("nlxBarClosed", String(Date.now())); } catch (e) {} d.remove(); };
+      requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("on"); }); });
+    }
+    addEventListener("scroll", check, { passive: true });
+  }
+  if (document.body) bar(); else document.addEventListener("DOMContentLoaded", bar);
+
   if (document.getElementById("newsletter") || document.querySelector(".nlx")) return;
   var main = document.querySelector("main");
   if (!main) return;
@@ -62,6 +134,7 @@
     if (rn) main.insertBefore(s, rn); else main.appendChild(s);
   }
   place();
+  hook(s.querySelector("form"));
   if (window.CCRef) window.CCRef.scan();
   // GA4: count sign-ups (no email or query string is sent)
   s.querySelector("form").addEventListener("submit", function () {
