@@ -125,7 +125,9 @@
     '<label class="sr" for="nlx-email"><span class="en">Email address</span><span class="es">Correo electrónico</span></label>' +
     '<input id="nlx-email" type="email" name="email_address" required placeholder="you@email.com" autocomplete="email">' +
     '<button type="submit"><span class="en">Send Me Friday\'s Brief</span><span class="es">Quiero el Resumen</span></button></form>' +
-    '<small><span class="en">Once a week. Unsubscribe any time.</span><span class="es">Una vez por semana. Cancele cuando quiera.</span></small>';
+    '<small><span class="en">Once a week. Unsubscribe any time.</span><span class="es">Una vez por semana. Cancele cuando quiera.</span></small>' +
+    '<p class="nlx-follow" style="margin:12px 0 0;font-size:14px;line-height:1.6"><span class="en">Or follow for one money number a day:</span><span class="es">O síganos para un número de dinero al día:</span> ' +
+    [["YouTube","https://www.youtube.com/@cuccioandco"],["TikTok","https://www.tiktok.com/@cuccioandco"],["Instagram","https://www.instagram.com/cuccio.and.co"],["LinkedIn","https://www.linkedin.com/company/cuccioandco/"],["Pinterest","https://www.pinterest.com/cuccioandco/"]].map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener" style="font-weight:700;margin-right:12px;white-space:nowrap;color:#fff;text-decoration:underline" onclick="window.gtag&&gtag(\'event\',\'follow_click\',{platform:\'' + x[0] + '\'})">' + x[0] + '</a>'; }).join(" ") + '</p>';
   var spot = main.querySelector("[data-nl]");
   // the calculator's own block (a direct child of <main>), so the box sits right under the results
   var calcTop = calc;
