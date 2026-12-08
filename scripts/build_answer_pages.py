@@ -92,7 +92,7 @@ def page(**kw):
 
 
 # House affordability
-for inc in (70000, 100000):
+for inc in (70000, 100000, 50000, 120000):
     k = inc // 1000
     price, h = afford(inc)
     rows_en, rows_es = [], []
@@ -133,7 +133,7 @@ for inc in (70000, 100000):
              src=[("%s: tasa promedio a 30 años de %.2f%%" % (RATE_SRC_ES, RATE), RATE_SRC[1]), (DTI_SRC_ES, DTI_SRC[1])]))
 
 # Credit card payoff
-for bal, pays, main_pay in ((10000, (250, 300, 400, 500), 300), (5000, (125, 150, 200, 300), 200)):
+for bal, pays, main_pay in ((10000, (250, 300, 400, 500), 300), (5000, (125, 150, 200, 300), 200), (20000, (450, 500, 600, 800), 500), (3000, (75, 100, 150, 200), 100)):
     k = bal // 1000
 
     n0, i0 = payoff(bal, CARD_APR, main_pay)
@@ -169,7 +169,7 @@ for bal, pays, main_pay in ((10000, (250, 300, 400, 500), 300), (5000, (125, 150
              src=[("%s: %.2f%%" % (CARD_SRC_ES, CARD_APR), CARD_SRC[1])]))
 
 # Mortgage payment
-for loan in (300000, 400000):
+for loan in (300000, 400000, 200000, 500000):
     k = loan // 1000
     pi = loan * pf(RATE, 360)
     rows_en, rows_es = [], []
@@ -207,69 +207,78 @@ for loan in (300000, 400000):
                   ("¿15 o 30 años?", "Un préstamo a 15 años cuesta más al mes, pero suele tener una tasa más baja y menos de la mitad del interés total. Uno a 30 años deja el pago más bajo, y aun así puede pagar de más cuando quiera.")],
              src=[("%s: tasa promedio a 30 años de %.2f%%" % (RATE_SRC_ES, RATE), RATE_SRC[1])]))
 
-# $10,000 for 10 years
-rows_en, rows_es = [], []
-for r in (2, 4, 7, 10):
-    rows_en.append(["%d%% a year" % r, u(fv(10000, 0, r, 10)), u(fv(10000, 100, r, 10))])
-    rows_es.append(["%d%% al año" % r, u(fv(10000, 0, r, 10)), u(fv(10000, 100, r, 10))])
-g7 = fv(10000, 0, 7, 10)
-grow_inputs = lambda es: "".join([
-    inp("start", "Cantidad inicial ($)" if es else "Starting amount ($)", 10000, 500),
-    inp("monthly", "Aporte al mes ($)" if es else "Added each month ($)", 0, 25),
-    inp("rate", "Crecimiento al año (%)" if es else "Yearly growth (%)", 7, 0.5),
-    inp("yrs", "Años" if es else "Years", 10, 1)])
-page(kind="grow", nl="grow", full=("compound-interest-calculator", "es/calculadora-de-interes-compuesto"), embed="compound-interest",
-     en_slug="how-much-will-10000-grow-in-10-years", es_slug="cuanto-crecen-10000-en-10-anos",
-     en=dict(
-         title="How Much Will $10,000 Grow in 10 Years? | Cuccio &amp; Co.",
-         desc="$10,000 left alone for 10 years: %s at 4%%, %s at 7%%, %s at 10%% a year. Add $100 a month and see the difference." % (u(fv(10000, 0, 4, 10)), u(g7), u(fv(10000, 0, 10, 10))),
-         h1="How Much Will $10,000 Grow in 10 Years?",
-         ans="At 7%% a year it becomes about <b>%s</b>, nearly double. At 4%%, about <b>%s</b>. Add $100 a month at 7%% and it reaches <b>%s</b>." % (u(g7), u(fv(10000, 0, 4, 10)), u(fv(10000, 100, 7, 10))),
-         th=["Growth rate", "$10,000 alone", "Plus $100 a month"], rows=rows_en, inputs=grow_inputs(False),
-         how=[("The math", "Growth is compounded monthly: each month earns on the month before it. A quick check is the Rule of 72: divide 72 by the rate to see about how many years it takes to double. At 7%, about 10 years."),
-              ("About the rates", "These rates are examples, not a promise. Savings accounts and CDs pay a set rate; stocks go up and down and can lose money in any year. Inflation also shrinks what the final amount buys.")],
-         src=[SEC_SRC]),
-     es=dict(
-         title="¿Cuánto Crecen $10,000 en 10 Años? | Cuccio &amp; Co.",
-         desc="$10,000 por 10 años sin tocarlos: %s al 4%%, %s al 7%%, %s al 10%% al año. Sume $100 al mes y vea la diferencia." % (u(fv(10000, 0, 4, 10)), u(g7), u(fv(10000, 0, 10, 10))),
-         h1="¿Cuánto Crecen $10,000 en 10 Años?",
-         ans="Al 7%% al año llegan a unos <b>%s</b>, casi el doble. Al 4%%, unos <b>%s</b>. Con $100 más al mes al 7%% llegan a <b>%s</b>." % (u(g7), u(fv(10000, 0, 4, 10)), u(fv(10000, 100, 7, 10))),
-         th=["Crecimiento", "Solo $10,000", "Más $100 al mes"], rows=rows_es, inputs=grow_inputs(True),
-         how=[("Las cuentas", "El crecimiento se compone cada mes: cada mes gana sobre el anterior. Una prueba rápida es la Regla del 72: divida 72 entre la tasa para ver en cuántos años se duplica. Al 7%, unos 10 años."),
-              ("Sobre las tasas", "Estas tasas son ejemplos, no una promesa. Las cuentas de ahorro y los CD pagan una tasa fija; las acciones suben y bajan y pueden perder dinero en cualquier año. La inflación también reduce lo que compra el monto final.")],
-         src=[(SEC_SRC_ES, SEC_SRC[1])]))
+def grow_page(amt, yrs, add):
+    A, ka = format(amt, ","), (format(amt // 1000) + "k")
+    rows_en, rows_es = [], []
+    for r in (2, 4, 7, 10):
+        rows_en.append(["%d%% a year" % r, u(fv(amt, 0, r, yrs)), u(fv(amt, add, r, yrs))])
+        rows_es.append(["%d%% al año" % r, u(fv(amt, 0, r, yrs)), u(fv(amt, add, r, yrs))])
+    g7, g4, ga = fv(amt, 0, 7, yrs), fv(amt, 0, 4, yrs), fv(amt, add, 7, yrs)
+    x = g7 / amt
+    inputs = lambda es: "".join([
+        inp("start", "Cantidad inicial ($)" if es else "Starting amount ($)", amt, 500),
+        inp("monthly", "Aporte al mes ($)" if es else "Added each month ($)", 0, 25),
+        inp("rate", "Crecimiento al año (%)" if es else "Yearly growth (%)", 7, 0.5),
+        inp("yrs", "Años" if es else "Years", yrs, 1)])
+    page(kind="grow", nl="grow", full=("compound-interest-calculator", "es/calculadora-de-interes-compuesto"), embed="compound-interest",
+         en_slug="how-much-will-%d-grow-in-%d-years" % (amt, yrs), es_slug="cuanto-crecen-%d-en-%d-anos" % (amt, yrs),
+         en=dict(
+             title="How Much Will $%s Grow in %d Years? | Cuccio &amp; Co." % (A, yrs),
+             desc="$%s left alone for %d years: %s at 4%%, %s at 7%%, %s at 10%% a year. Add $%d a month and see the difference." % (A, yrs, u(g4), u(g7), u(fv(amt, 0, 10, yrs)), add),
+             h1="How Much Will $%s Grow in %d Years?" % (A, yrs),
+             ans="At 7%% a year it becomes about <b>%s</b>, %.1f times what you started with. At 4%%, about <b>%s</b>. Add $%d a month at 7%% and it reaches <b>%s</b>." % (u(g7), x, u(g4), add, u(ga)),
+             th=["Growth rate", "$%s alone" % A, "Plus $%d a month" % add], rows=rows_en, inputs=inputs(False),
+             how=[("The math", "Growth is compounded monthly: each month earns on the month before it. A quick check is the Rule of 72: divide 72 by the rate to see about how many years it takes to double. At 7%, about 10 years."),
+                  ("About the rates", "These rates are examples, not a promise. Savings accounts and CDs pay a set rate; stocks go up and down and can lose money in any year. Inflation also shrinks what the final amount buys.")],
+             src=[SEC_SRC]),
+         es=dict(
+             title="¿Cuánto Crecen $%s en %d Años? | Cuccio &amp; Co." % (A, yrs),
+             desc="$%s por %d años sin tocarlos: %s al 4%%, %s al 7%%, %s al 10%% al año. Sume $%d al mes y vea la diferencia." % (A, yrs, u(g4), u(g7), u(fv(amt, 0, 10, yrs)), add),
+             h1="¿Cuánto Crecen $%s en %d Años?" % (A, yrs),
+             ans="Al 7%% al año llegan a unos <b>%s</b>, %.1f veces lo que puso. Al 4%%, unos <b>%s</b>. Con $%d más al mes al 7%% llegan a <b>%s</b>." % (u(g7), x, u(g4), add, u(ga)),
+             th=["Crecimiento", "Solo $%s" % A, "Más $%d al mes" % add], rows=rows_es, inputs=inputs(True),
+             how=[("Las cuentas", "El crecimiento se compone cada mes: cada mes gana sobre el anterior. Una prueba rápida es la Regla del 72: divida 72 entre la tasa para ver en cuántos años se duplica. Al 7%, unos 10 años."),
+                  ("Sobre las tasas", "Estas tasas son ejemplos, no una promesa. Las cuentas de ahorro y los CD pagan una tasa fija; las acciones suben y bajan y pueden perder dinero en cualquier año. La inflación también reduce lo que compra el monto final.")],
+             src=[(SEC_SRC_ES, SEC_SRC[1])]))
 
-# $1 million
-rows_en, rows_es = [], []
-for y in (20, 30, 40):
-    rows_en.append(["%d years" % y, u(need(1e6, y, 4)), u(need(1e6, y, 7)), u(need(1e6, y, 10))])
-    rows_es.append(["%d años" % y, u(need(1e6, y, 4)), u(need(1e6, y, 7)), u(need(1e6, y, 10))])
-m30 = need(1e6, 30, 7)
-save_inputs = lambda es: "".join([
-    inp("goal", "Meta ($)" if es else "Goal ($)", 1000000, 10000),
-    inp("yrs", "Años" if es else "Years", 30, 1),
-    inp("rate", "Crecimiento al año (%)" if es else "Yearly growth (%)", 7, 0.5),
-    inp("start", "Lo que ya tiene ($)" if es else "Saved already ($)", 0, 500)])
-page(kind="save", nl="grow", full=("compound-interest-calculator", "es/calculadora-de-interes-compuesto"), embed="compound-interest",
-     en_slug="how-much-to-save-a-month-to-reach-1-million", es_slug="cuanto-ahorrar-al-mes-para-1-millon",
-     en=dict(
-         title="How Much to Save a Month to Reach $1 Million | Cuccio &amp; Co.",
-         desc="To reach $1 million in 30 years at 7%% a year, save about %s a month. See 20, 30 and 40 years at 4%%, 7%% and 10%%." % u(m30),
-         h1="How Much Do You Need to Save a Month to Reach $1 Million?",
-         ans="About <b>%s a month</b> for 30 years at 7%% a year. Start 10 years earlier and it drops to <b>%s</b>; wait 10 years and it rises to <b>%s</b>." % (u(m30), u(need(1e6, 40, 7)), u(need(1e6, 20, 7))),
-         th=["Time", "At 4%", "At 7%", "At 10%"], rows=rows_en, inputs=save_inputs(False),
-         how=[("Time does the heavy lifting", "At 7%% for 30 years you put in about %s and growth adds the rest. That is why the monthly amount almost triples when you give it 20 years instead of 30." % u(m30 * 360)),
-              ("About the rates", "These rates are examples, not a promise. Stocks go up and down; savings accounts pay less but don't drop. A million in 30 years will also buy less than a million today because of inflation.")],
-         src=[SEC_SRC]),
-     es=dict(
-         title="Cuánto Ahorrar al Mes para Llegar a $1 Millón | Cuccio &amp; Co.",
-         desc="Para llegar a $1 millón en 30 años al 7%% al año, ahorre unos %s al mes. Vea 20, 30 y 40 años al 4%%, 7%% y 10%%." % u(m30),
-         h1="¿Cuánto Hay que Ahorrar al Mes para Llegar a $1 Millón?",
-         ans="Unos <b>%s al mes</b> por 30 años al 7%% al año. Si empieza 10 años antes baja a <b>%s</b>; si espera 10 años sube a <b>%s</b>." % (u(m30), u(need(1e6, 40, 7)), u(need(1e6, 20, 7))),
-         th=["Tiempo", "Al 4%", "Al 7%", "Al 10%"], rows=rows_es, inputs=save_inputs(True),
-         how=[("El tiempo hace el trabajo pesado", "Al 7%% por 30 años usted pone unos %s y el crecimiento pone el resto. Por eso el monto al mes casi se triplica si le da 20 años en vez de 30." % u(m30 * 360)),
-              ("Sobre las tasas", "Estas tasas son ejemplos, no una promesa. Las acciones suben y bajan; las cuentas de ahorro pagan menos pero no bajan. Un millón dentro de 30 años también comprará menos que hoy por la inflación.")],
-         src=[(SEC_SRC_ES, SEC_SRC[1])]))
+
+def save_page(goal, en_slug, es_slug, en_name, es_name):
+    rows_en, rows_es = [], []
+    for y in (20, 30, 40):
+        rows_en.append(["%d years" % y, u(need(goal, y, 4)), u(need(goal, y, 7)), u(need(goal, y, 10))])
+        rows_es.append(["%d años" % y, u(need(goal, y, 4)), u(need(goal, y, 7)), u(need(goal, y, 10))])
+    m30 = need(goal, 30, 7)
+    inputs = lambda es: "".join([
+        inp("goal", "Meta ($)" if es else "Goal ($)", goal, 10000),
+        inp("yrs", "Años" if es else "Years", 30, 1),
+        inp("rate", "Crecimiento al año (%)" if es else "Yearly growth (%)", 7, 0.5),
+        inp("start", "Lo que ya tiene ($)" if es else "Saved already ($)", 0, 500)])
+    page(kind="save", nl="grow", full=("compound-interest-calculator", "es/calculadora-de-interes-compuesto"), embed="compound-interest",
+         en_slug=en_slug, es_slug=es_slug,
+         en=dict(
+             title="How Much to Save a Month to Reach %s | Cuccio &amp; Co." % en_name,
+             desc="To reach %s in 30 years at 7%% a year, save about %s a month. See 20, 30 and 40 years at 4%%, 7%% and 10%%." % (en_name, u(m30)),
+             h1="How Much Do You Need to Save a Month to Reach %s?" % en_name,
+             ans="About <b>%s a month</b> for 30 years at 7%% a year. Start 10 years earlier and it drops to <b>%s</b>; wait 10 years and it rises to <b>%s</b>." % (u(m30), u(need(goal, 40, 7)), u(need(goal, 20, 7))),
+             th=["Time", "At 4%", "At 7%", "At 10%"], rows=rows_en, inputs=inputs(False),
+             how=[("Time does the heavy lifting", "At 7%% for 30 years you put in about %s and growth adds the rest. That is why the monthly amount almost triples when you give it 20 years instead of 30." % u(m30 * 360)),
+                  ("About the rates", "These rates are examples, not a promise. Stocks go up and down; savings accounts pay less but don't drop. Money 30 years from now will also buy less than today because of inflation.")],
+             src=[SEC_SRC]),
+         es=dict(
+             title="Cuánto Ahorrar al Mes para Llegar a %s | Cuccio &amp; Co." % es_name,
+             desc="Para llegar a %s en 30 años al 7%% al año, ahorre unos %s al mes. Vea 20, 30 y 40 años al 4%%, 7%% y 10%%." % (es_name, u(m30)),
+             h1="¿Cuánto Hay que Ahorrar al Mes para Llegar a %s?" % es_name,
+             ans="Unos <b>%s al mes</b> por 30 años al 7%% al año. Si empieza 10 años antes baja a <b>%s</b>; si espera 10 años sube a <b>%s</b>." % (u(m30), u(need(goal, 40, 7)), u(need(goal, 20, 7))),
+             th=["Tiempo", "Al 4%", "Al 7%", "Al 10%"], rows=rows_es, inputs=inputs(True),
+             how=[("El tiempo hace el trabajo pesado", "Al 7%% por 30 años usted pone unos %s y el crecimiento pone el resto. Por eso el monto al mes casi se triplica si le da 20 años en vez de 30." % u(m30 * 360)),
+                  ("Sobre las tasas", "Estas tasas son ejemplos, no una promesa. Las acciones suben y bajan; las cuentas de ahorro pagan menos pero no bajan. El dinero dentro de 30 años también comprará menos que hoy por la inflación.")],
+             src=[(SEC_SRC_ES, SEC_SRC[1])]))
+
+
+grow_page(10000, 10, 100)
+save_page(1000000, "how-much-to-save-a-month-to-reach-1-million", "cuanto-ahorrar-al-mes-para-1-millon", "$1 Million", "$1 Millón")
+grow_page(100000, 20, 500)
+save_page(500000, "how-much-to-save-a-month-to-reach-500k", "cuanto-ahorrar-al-mes-para-500-mil", "$500,000", "$500,000")
 
 
 # ---------- page shell ----------
@@ -324,7 +333,7 @@ def render(p, es):
               {"@type": "ListItem", "position": 1, "name": "Cuccio & Co.", "item": BASE},
               {"@type": "ListItem", "position": 2, "name": "Herramientas" if es else "Tools", "item": BASE + ("es/herramientas" if es else "tools")},
               {"@type": "ListItem", "position": 3, "name": html.unescape(c["h1"]), "item": url}]}]
-    rel = [q for q in P if q is not p]
+    rel = ([q for q in P if q is not p and q['kind'] == p['kind']] + [q for q in P if q['kind'] != p['kind']])[:8]
     rel_html = "".join('<a href="%s">%s</a>' % (("/es/" + q["es_slug"]) if es else ("/" + q["en_slug"]), q["es" if es else "en"]["h1"]) for q in rel)
     t = c["title"]
     og = ('<meta property="og:type" content="article"><meta property="og:site_name" content="Cuccio &amp; Co."><meta property="og:title" content="%s">'
@@ -394,7 +403,33 @@ def render(p, es):
 """
 
 
+def qa_lists(ps):
+    en = '<ul class="qa">' + "".join('<li><a href="/%s">%s</a></li>' % (q["en_slug"], q["en"]["h1"]) for q in ps) + "</ul>"
+    es = '<ul class="qa">' + "".join('<li><a href="/es/%s">%s</a></li>' % (q["es_slug"], q["es"]["h1"]) for q in ps) + "</ul>"
+    return en, es
+
+
+def link_pages():
+    """Quick Answers on /tools (keys qa0/qa1) and Common Questions on each full calculator (aq0/aq1). Re-run build_spanish_pages.py after."""
+    targets = {"tools": P}
+    for q in P:
+        targets.setdefault(q["full"][0], []).append(q) if q["full"][0] != "tools" else None
+    for slug, ps in targets.items():
+        f = R + slug + ".html"
+        s = open(f, encoding="utf-8").read()
+        k0, k1 = ("qa0", "qa1") if slug == "tools" else ("aq0", "aq1")
+        en, es = qa_lists(ps)
+        if 'data-t="%s"' % k1 not in s:  # first time: add before the templates box
+            i = s.index('<div class="box">')
+            s = s[:i] + '<h2 data-t="%s">Common Questions</h2>\n<div data-t="%s"></div>\n<style>.qa{padding-left:20px}.qa li{margin:6px 0}</style>\n' % (k0, k1) + s[i:]
+            s = s.replace("const ES={", 'const ES={"%s": "Preguntas Frecuentes", "%s": "", ' % (k0, k1), 1)
+        s = re.sub(r'(<div data-t="%s">).*?(</div>)' % k1, lambda m: m.group(1) + en + m.group(2), s, count=1, flags=re.S)
+        s = re.sub(r'"%s": "(?:[^"\\]|\\.)*"' % k1, lambda m: '"%s": %s' % (k1, json.dumps(es, ensure_ascii=False)), s, count=1)
+        open(f, "w", encoding="utf-8").write(s)
+
+
 if __name__ == "__main__":
+    link_pages()
     for p in P:
         open(R + p["en_slug"] + ".html", "w", encoding="utf-8").write(render(p, False))
         open(R + "es/" + p["es_slug"] + ".html", "w", encoding="utf-8").write(render(p, True))
