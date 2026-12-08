@@ -86,6 +86,7 @@ TODAY = "2026-12-06"
 
 # Sample text inside a page's tool that the ES dictionary does not cover, per English slug
 EXTRA = {
+    "tools": [('href="/2027-money-reset"', 'href="/es/reinicio-de-dinero-2027"')],
     "invoice-maker": [
         ('value="Your Business LLC"', 'value="Su Negocio LLC"'),
         ("123 Main St, Hackensack, NJ\nyou@email.com", "123 Main St, Hackensack, NJ\nsu@correo.com"),

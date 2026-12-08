@@ -1,0 +1,284 @@
+"""2027 Money Reset hub (EN + ES): hub, 401(k)/IRA limits, tax brackets + estimator, goal planner.
+Numbers from IRS news releases IR-2026-133 (Rev. Proc. 2026-35) and IR-2026-136. Re-run: python3 scripts/build_reset_pages.py
+Uses the page shell from build_answer_pages.py. Updates sitemap.xml and search-index.json."""
+import html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_answer_pages as A
+
+R, BASE, TODAY = A.R, A.BASE, "2026-12-08"
+IRS_TAX = ("IRS: tax inflation adjustments for tax year 2027 (IR-2026-133, Rev. Proc. 2026-35)", "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts")
+IRS_RET = ("IRS: 401(k) limit increases to $25,500 for 2027 (IR-2026-136)", "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500")
+IRS_TAX_ES = "IRS: ajustes por inflación para el año tributario 2027 (IR-2026-133, en inglés)"
+IRS_RET_ES = "IRS: el límite del 401(k) sube a $25,500 en 2027 (IR-2026-136, en inglés)"
+
+SINGLE = [(0, 10), (12800, 12), (52025, 22), (109125, 24), (208325, 32), (264550, 35), (661375, 37)]
+MFJ = [(0, 10), (25600, 12), (104050, 22), (218250, 24), (416650, 32), (529100, 35), (793650, 37)]
+STD = {"single": 16600, "mfj": 33200, "hoh": 24925}
+
+
+def tax(ti, br):
+    t = 0
+    for i, (lo, r) in enumerate(br):
+        hi = br[i + 1][0] if i + 1 < len(br) else float("inf")
+        if ti > lo: t += (min(ti, hi) - lo) * r / 100
+    return t
+
+
+u = A.u
+PAGES = []
+
+
+def tbl(head, rows):
+    return A.table(head, rows)
+
+
+def bracket_rows(es):
+    rows = []
+    for i in range(7):
+        r = SINGLE[i][1]
+        def rng(br):
+            lo, hi = br[i][0], (br[i + 1][0] if i < 6 else None)
+            if hi is None: return ("más de " if es else "over ") + u(lo)
+            return (u(lo) + " – " + u(hi)) if lo else (("hasta " if es else "up to ") + u(hi))
+        rows.append(["%d%%" % r, rng(SINGLE), rng(MFJ)])
+    return rows
+
+
+ex = 75000 - STD["single"]
+ex_tax = tax(ex, SINGLE)
+
+TAX_CALC = {False: """<div class="calc" data-nl="tax">
+<div class="two"><label><span>Filing status</span><select id="fs"><option value="single">Single</option><option value="mfj">Married filing jointly</option></select></label>
+<label><span>Yearly income before tax ($)</span><input id="inc" type="number" min="0" step="1000" value="75000" inputmode="decimal"></label>
+<label><span>Deductions ($)</span><input id="ded" type="number" min="0" step="100" value="16600" inputmode="decimal"></label></div>
+<div class="res" aria-live="polite"><b id="out">–</b><small id="sub"></small></div></div>""",
+            True: """<div class="calc" data-nl="tax">
+<div class="two"><label><span>Estado civil para declarar</span><select id="fs"><option value="single">Soltero</option><option value="mfj">Casados, declaración conjunta</option></select></label>
+<label><span>Ingreso anual antes de impuestos ($)</span><input id="inc" type="number" min="0" step="1000" value="75000" inputmode="decimal"></label>
+<label><span>Deducciones ($)</span><input id="ded" type="number" min="0" step="100" value="16600" inputmode="decimal"></label></div>
+<div class="res" aria-live="polite"><b id="out">–</b><small id="sub"></small></div></div>"""}
+
+TAX_JS = """<script>(function(){const B={single:%s,mfj:%s},S={single:16600,mfj:33200},es=document.documentElement.lang==='es',$=i=>document.getElementById(i),n=i=>Math.max(0,+$(i).value||0),u=v=>'$'+Math.round(isFinite(v)?v:0).toLocaleString('en-US');
+let auto=true;$('ded').addEventListener('input',()=>auto=false);$('fs').addEventListener('change',()=>{if(auto)$('ded').value=S[$('fs').value]});
+function run(){const br=B[$('fs').value],inc=n('inc'),ti=Math.max(0,inc-n('ded'));let t=0,m=10;br.forEach((b,i)=>{const hi=i+1<br.length?br[i+1][0]:Infinity;if(ti>b[0]){t+=(Math.min(ti,hi)-b[0])*b[1]/100;m=b[1]}});
+$('out').textContent=u(t);$('sub').textContent=es?('Impuesto federal sobre la renta. Ingreso gravable '+u(ti)+', tramo de '+m+'%%, tasa efectiva '+(inc?(t/inc*100).toFixed(1):'0.0')+'%% de su ingreso.'):('Federal income tax. Taxable income '+u(ti)+', '+m+'%% bracket, '+(inc?(t/inc*100).toFixed(1):'0.0')+'%% of your income overall.')}
+document.querySelectorAll('.calc input,.calc select').forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});run()})();</script>""" % (json.dumps(SINGLE), json.dumps(MFJ))
+
+GOAL_CALC = {False: """<div class="calc" data-nl="budget">
+<p style="margin:0 0 6px;font-weight:600">Your 2027 goals</p>
+<div id="goals"></div>
+<label><span>Take-home pay a month ($)</span><input id="pay" type="number" min="0" step="100" value="4500" inputmode="decimal"></label>
+<div class="res" aria-live="polite"><b id="out">–</b><small id="sub"></small></div></div>""",
+             True: """<div class="calc" data-nl="budget">
+<p style="margin:0 0 6px;font-weight:600">Sus metas para 2027</p>
+<div id="goals"></div>
+<label><span>Pago neto al mes ($)</span><input id="pay" type="number" min="0" step="100" value="4500" inputmode="decimal"></label>
+<div class="res" aria-live="polite"><b id="out">–</b><small id="sub"></small></div></div>"""}
+
+GOAL_JS = """<script>(function(){const es=document.documentElement.lang==='es',$=i=>document.getElementById(i),u=v=>'$'+Math.round(isFinite(v)?Math.max(0,v):0).toLocaleString('en-US');
+const G=es?[['Fondo de emergencia',3000,12],['Pagar la tarjeta',5000,12],['Viaje',1500,8]]:[['Emergency fund',3000,12],['Pay off the card',5000,12],['Trip',1500,8]];
+const L=es?['Meta','Monto ($)','Meses']:['Goal','Amount ($)','Months'];
+$('goals').innerHTML=G.map((g,i)=>'<div class="three"><label><span>'+L[0]+' '+(i+1)+'</span><input class="gn" type="text" value="'+g[0]+'"></label><label><span>'+L[1]+'</span><input class="ga" type="number" min="0" step="100" value="'+g[1]+'" inputmode="decimal"></label><label><span>'+L[2]+'</span><input class="gm" type="number" min="1" max="120" step="1" value="'+g[2]+'" inputmode="numeric"></label></div>').join('');
+function run(){const a=[...document.querySelectorAll('.ga')],m=[...document.querySelectorAll('.gm')];let t=0;a.forEach((x,i)=>{const v=Math.max(0,+x.value||0),mm=Math.max(1,+m[i].value||1);t+=v/mm});
+const pay=Math.max(0,+$('pay').value||0),p=pay?t/pay*100:0;$('out').textContent=u(t)+(es?' al mes':' a month');
+$('sub').textContent=pay?(es?('Es el '+p.toFixed(0)+'%% de su pago neto. '+(p>20?'Más del 20%%: alargue un plazo o baje un monto.':'Cabe dentro del 20%% para ahorro de la regla 50/30/20.')):('That is '+p.toFixed(0)+'%% of your take-home pay. '+(p>20?'Over 20%%: stretch a deadline or trim a goal.':'It fits inside the 20%% savings share of the 50/30/20 rule.'))):''}
+document.querySelectorAll('.calc input').forEach(e=>e.addEventListener('input',run));run()})();</script>"""
+
+GOAL_JS = GOAL_JS.replace("%%", "%")
+
+LIMIT_ROWS_EN = [["401(k), 403(b), 457, TSP", "$25,500", "$24,500"], ["Catch-up, age 50+", "$8,500", "$8,000"], ["Catch-up, ages 60–63", "$11,750", "$11,250"],
+                 ["IRA (traditional + Roth)", "$7,500", "$7,500"], ["IRA catch-up, age 50+", "$1,100", "$1,100"], ["SIMPLE IRA", "$17,500", "$17,000"]]
+LIMIT_ROWS_ES = [["401(k), 403(b), 457, TSP", "$25,500", "$24,500"], ["Aporte adicional, 50 años o más", "$8,500", "$8,000"], ["Aporte adicional, 60 a 63 años", "$11,750", "$11,250"],
+                 ["IRA (tradicional + Roth)", "$7,500", "$7,500"], ["Aporte adicional IRA, 50+", "$1,100", "$1,100"], ["SIMPLE IRA", "$17,500", "$17,000"]]
+
+PAGES = [
+ dict(en_slug="2027-401k-ira-limits", es_slug="limites-401k-ira-2027",
+  en=dict(title="2027 401(k) and IRA Contribution Limits (Official IRS Numbers) | Cuccio &amp; Co.",
+          desc="2027 limits: 401(k) $25,500, catch-up $8,500 (ages 60–63: $11,750), IRA $7,500. Plus Roth IRA income limits and what to max first.",
+          h1="2027 401(k) and IRA Limits",
+          ans="You can put <b>$25,500</b> into a 401(k) in 2027, up $1,000. Age 50 or older: <b>$34,000</b> with catch-up. The IRA limit stays at <b>$7,500</b>.",
+          body=tbl(["Account", "2027", "2026"], LIMIT_ROWS_EN) +
+               "<h2>Roth IRA income limits</h2>" + tbl(["Filing status", "Full Roth up to", "No Roth above"], [["Single, head of household", "$158,000", "$173,000"], ["Married filing jointly", "$250,000", "$260,000"]]) +
+               "<h2>What a full 401(k) takes</h2><p>$25,500 a year is <b>$2,125 a month</b>, or <b>$981 a paycheck</b> if you are paid every two weeks. If your employer matches, put in at least enough to get the full match first: that is part of your pay.</p>"
+               "<h2>A common order</h2><p>Many people go: 401(k) up to the match, then a Roth or traditional IRA, then back to the 401(k). Which is best for you depends on your taxes now and later, so check with your plan or a licensed professional.</p>",
+          calc='<p><a href="/compound-interest-calculator">See what a full 401(k) grows to</a> · <a href="/how-much-to-save-a-month-to-reach-1-million">How much to save for $1 million</a></p>',
+          src=[IRS_RET]),
+  es=dict(title="Límites de Aportes al 401(k) y la IRA para 2027 (Cifras del IRS) | Cuccio &amp; Co.",
+          desc="Límites 2027: 401(k) $25,500, aporte adicional $8,500 (60 a 63 años: $11,750), IRA $7,500. Más los límites de ingreso de la Roth IRA.",
+          h1="Límites del 401(k) y la IRA para 2027",
+          ans="En 2027 puede poner <b>$25,500</b> en un 401(k), $1,000 más que en 2026. Con 50 años o más: <b>$34,000</b> con el aporte adicional. El límite de la IRA sigue en <b>$7,500</b>.",
+          body=tbl(["Cuenta", "2027", "2026"], LIMIT_ROWS_ES) +
+               "<h2>Límites de ingreso de la Roth IRA</h2>" + tbl(["Estado civil", "Roth completa hasta", "Sin Roth desde"], [["Soltero, cabeza de familia", "$158,000", "$173,000"], ["Casados, declaración conjunta", "$250,000", "$260,000"]]) +
+               "<h2>Lo que toma llenar el 401(k)</h2><p>$25,500 al año son <b>$2,125 al mes</b>, o <b>$981 por cheque</b> si le pagan cada dos semanas. Si su empleador iguala aportes, ponga al menos lo necesario para recibir todo el aporte del empleador: es parte de su pago.</p>"
+               "<h2>Un orden común</h2><p>Mucha gente sigue este orden: 401(k) hasta el aporte del empleador, luego una IRA Roth o tradicional, y luego de vuelta al 401(k). Lo mejor para usted depende de sus impuestos hoy y después; consulte con su plan o un profesional con licencia.</p>",
+          calc='<p><a href="/es/calculadora-de-interes-compuesto">Vea cuánto crece un 401(k) lleno</a> · <a href="/es/cuanto-ahorrar-al-mes-para-1-millon">Cuánto ahorrar para $1 millón</a></p>',
+          src=[(IRS_RET_ES, IRS_RET[1])])),
+ dict(en_slug="2027-tax-brackets", es_slug="tramos-de-impuestos-2027", js=TAX_JS,
+  en=dict(title="2027 Tax Brackets and Standard Deduction (Official IRS Numbers) | Cuccio &amp; Co.",
+          desc="2027 federal tax brackets from 10%% to 37%%, the $16,600 standard deduction ($33,200 married), and a quick estimator for your own income.",
+          h1="2027 Tax Brackets and Standard Deduction",
+          ans="The 2027 standard deduction is <b>$16,600</b> single, <b>$33,200</b> married filing jointly and <b>$24,925</b> head of household. A single filer earning $75,000 owes about <b>%s</b> in federal income tax." % u(ex_tax),
+          body=tbl(["Rate", "Single", "Married filing jointly"], bracket_rows(False)) +
+               "<p class=\"note\" style=\"margin-top:6px\">Ranges are taxable income, after deductions. These apply to income earned in 2027 (taxes filed in 2028).</p>"
+               "<h2>Estimate your 2027 federal tax</h2>" + TAX_CALC[False] +
+               "<h2>How brackets work</h2><p>Each rate only applies to the income inside its band. Moving into the 22% bracket doesn't raise the tax on the dollars below it, so a raise never lowers your take-home pay from federal income tax alone.</p>"
+               "<p>Other 2027 numbers: child tax credit up to <b>$2,300</b> per child, and you can give up to <b>$20,000</b> to one person without filing a gift tax return. State tax, Social Security and Medicare come on top. Self-employed? See the <a href=\"/tax-calculator\">tax set-aside calculator</a>.</p>",
+          calc="", src=[IRS_TAX]),
+  es=dict(title="Tramos de Impuestos 2027 y Deducción Estándar (Cifras del IRS) | Cuccio &amp; Co.",
+          desc="Los tramos federales de 2027, del 10%% al 37%%, la deducción estándar de $16,600 ($33,200 casados) y una calculadora rápida para su ingreso.",
+          h1="Tramos de Impuestos 2027 y Deducción Estándar",
+          ans="La deducción estándar de 2027 es <b>$16,600</b> para solteros, <b>$33,200</b> para casados que declaran juntos y <b>$24,925</b> para cabeza de familia. Una persona soltera que gana $75,000 paga unos <b>%s</b> de impuesto federal sobre la renta." % u(ex_tax),
+          body=tbl(["Tasa", "Soltero", "Casados, declaración conjunta"], bracket_rows(True)) +
+               "<p class=\"note\" style=\"margin-top:6px\">Los rangos son ingreso gravable, después de deducciones. Aplican al ingreso de 2027 (declaración en 2028).</p>"
+               "<h2>Calcule su impuesto federal de 2027</h2>" + TAX_CALC[True] +
+               "<h2>Cómo funcionan los tramos</h2><p>Cada tasa solo aplica al ingreso dentro de su tramo. Pasar al tramo del 22% no sube el impuesto de los dólares de abajo, así que un aumento de sueldo nunca le baja el pago neto solo por el impuesto federal.</p>"
+               "<p>Otras cifras de 2027: crédito tributario por hijos de hasta <b>$2,300</b> por hijo, y puede regalar hasta <b>$20,000</b> a una persona sin declarar el regalo. Los impuestos estatales, el Seguro Social y Medicare van aparte. ¿Trabaja por su cuenta? Vea la <a href=\"/es/calculadora-de-impuestos-trabajador-independiente\">calculadora de impuestos</a>.</p>",
+          calc="", src=[(IRS_TAX_ES, IRS_TAX[1])])),
+ dict(en_slug="2027-goal-planner", es_slug="planificador-de-metas-2027", js=GOAL_JS,
+  en=dict(title="2027 Money Goal Planner: What to Save Each Month | Cuccio &amp; Co.",
+          desc="Put in up to three money goals for 2027 and a deadline for each. See what to set aside each month, and whether it fits your take-home pay.",
+          h1="Plan Your 2027 Money Goals",
+          ans="Pick up to three goals, a deadline for each, and see the <b>monthly amount</b> that gets you there, next to your take-home pay.",
+          body=GOAL_CALC[False] +
+               "<h2>Make it stick</h2><p>Set the monthly amount as an automatic transfer on payday, into a separate account for each goal. Put a high-rate credit card ahead of everything except a small emergency fund: no savings account pays 22%.</p>"
+               "<p>Plan the whole year month by month in the <a href=\"/#planner\">cash-flow planner</a>, and check the <a href=\"/budget-calculator\">50/30/20 budget</a> to see where the money can come from.</p>",
+          calc="", src=[]),
+  es=dict(title="Planificador de Metas de Dinero 2027: Cuánto Ahorrar al Mes | Cuccio &amp; Co.",
+          desc="Escriba hasta tres metas de dinero para 2027 y un plazo para cada una. Vea cuánto apartar cada mes y si le alcanza con su pago neto.",
+          h1="Planee Sus Metas de Dinero para 2027",
+          ans="Elija hasta tres metas, un plazo para cada una, y vea el <b>monto al mes</b> que lo lleva ahí, junto a su pago neto.",
+          body=GOAL_CALC[True] +
+               "<h2>Para que funcione</h2><p>Programe el monto mensual como transferencia automática el día de pago, a una cuenta aparte para cada meta. Ponga una tarjeta con interés alto antes que todo, menos un pequeño fondo de emergencia: ninguna cuenta de ahorro paga 22%.</p>"
+               "<p>Planee el año completo mes por mes en el <a href=\"/?lang=es#planner\">planificador de flujo de caja</a>, y revise el <a href=\"/es/calculadora-de-presupuesto\">presupuesto 50/30/20</a> para ver de dónde sale el dinero.</p>",
+          calc="", src=[])),
+]
+# fix %% in tax desc (not %-formatted)
+for p in PAGES:
+    for l in ("en", "es"):
+        p[l]["desc"] = p[l]["desc"].replace("%%", "%")
+
+HUB = dict(en_slug="2027-money-reset", es_slug="reinicio-de-dinero-2027",
+  en=dict(title="2027 Money Reset: New Limits, Tax Brackets and a Goal Plan | Cuccio &amp; Co.",
+          desc="Everything that changes with your money on Jan. 1, 2027: new 401(k) and IRA limits, tax brackets, and a planner for your 2027 goals.",
+          h1="Your 2027 Money Reset",
+          ans="The new numbers for 2027, and a plan for what you'll do with them.",
+          cards=[("2027-401k-ira-limits", "401(k) and IRA Limits", "$25,500 for a 401(k), $7,500 for an IRA."),
+                 ("2027-tax-brackets", "Tax Brackets", "10% to 37%, a $16,600 standard deduction and a quick estimate."),
+                 ("2027-goal-planner", "Goal Planner", "Up to three goals and what each costs per month."),
+                 ("budget-calculator", "50/30/20 Budget", "Split your take-home pay for the year ahead."),
+                 ("debt-payoff-calculator", "Debt Payoff", "Pick a date to be done with the card."),
+                 ("compound-interest-calculator", "Compound Interest", "What a year of saving turns into.")],
+          check="<b>Get the 2027 Money Checklist.</b> It comes with the Weekly Money Brief: markets and money in five minutes, every Friday.", checkbtn="Join the Money Brief"),
+  es=dict(title="Reinicio de Dinero 2027: Nuevos Límites, Tramos de Impuestos y un Plan de Metas | Cuccio &amp; Co.",
+          desc="Todo lo que cambia con su dinero el 1 de enero de 2027: nuevos límites del 401(k) y la IRA, tramos de impuestos y un planificador para sus metas.",
+          h1="Su Reinicio de Dinero 2027",
+          ans="Las cifras nuevas para 2027, y un plan para lo que hará con ellas.",
+          cards=[("es/limites-401k-ira-2027", "Límites del 401(k) y la IRA", "$25,500 para el 401(k), $7,500 para la IRA."),
+                 ("es/tramos-de-impuestos-2027", "Tramos de Impuestos", "Del 10% al 37%, deducción estándar de $16,600 y un cálculo rápido."),
+                 ("es/planificador-de-metas-2027", "Planificador de Metas", "Hasta tres metas y cuánto cuesta cada una al mes."),
+                 ("es/calculadora-de-presupuesto", "Presupuesto 50/30/20", "Reparta su pago neto para el año que viene."),
+                 ("es/calculadora-para-pagar-deudas", "Pagar Deudas", "Elija una fecha para terminar con la tarjeta."),
+                 ("es/calculadora-de-interes-compuesto", "Interés Compuesto", "En qué se convierte un año de ahorro.")],
+          check="<b>Reciba la Lista de Dinero 2027.</b> Llega con el Resumen Semanal de Dinero: mercados y dinero en cinco minutos, cada viernes.", checkbtn="Suscribirse al Resumen"))
+
+
+def shell(p, es, main_html, js="", schema=None):
+    c, l = p["es" if es else "en"], A.L[es]
+    url = BASE + ("es/" + p["es_slug"] if es else p["en_slug"])
+    en_url, es_url = BASE + p["en_slug"], BASE + "es/" + p["es_slug"]
+    swap = ("/" + p["en_slug"]) if es else ("/es/" + p["es_slug"])
+    t = c["title"]
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": html.unescape(c["h1"]), "description": html.unescape(c["desc"]), "inLanguage": "es" if es else "en",
+           "datePublished": TODAY, "dateModified": TODAY, "url": url, "image": "https://cuccioandco.com/img/share/default.jpg",
+           "publisher": {"@type": "Organization", "name": "Cuccio & Co.", "url": BASE, "logo": {"@type": "ImageObject", "url": "https://cuccioandco.com/img/logo.png"}},
+           "author": {"@type": "Organization", "name": "Cuccio & Co.", "url": BASE}}]
+    og = ('<meta property="og:type" content="article"><meta property="og:site_name" content="Cuccio &amp; Co."><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
+          '<meta property="og:url" content="%s"><meta property="og:image" content="https://cuccioandco.com/img/share/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+          '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="https://cuccioandco.com/img/share/default.jpg">'
+          % (t, html.escape(c["desc"]), url, t, html.escape(c["desc"]))) + ('<meta property="og:locale" content="es_US">' if es else "")
+    foot = A.FOOT
+    if es:
+        foot = foot.replace("doing business as Cuccio &amp; Co.", "que opera como Cuccio &amp; Co.").replace('<a href="/accessibility">Accessibility</a>', '<a href="/accessibility?lang=es">Accesibilidad</a>').replace("Support Cuccio &amp; Co. ♥", "Apoye a Cuccio &amp; Co. ♥")
+    lang_js = "<script>document.getElementById('lang').addEventListener('click',function(){try{localStorage.setItem('lang','%s')}catch(x){}});</script>" % ("en" if es else "es")
+    css = A.CSS.replace("</style>", ".calc select{width:100%;font:inherit;padding:9px 12px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}.three{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0 10px}.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.hub .card{margin:0}@media(max-width:520px){.three{grid-template-columns:1fr 1fr}.three label:first-child{grid-column:1/-1}}</style>")
+    return f"""<!DOCTYPE html>
+<html lang="{'es' if es else 'en'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t}</title>
+<meta name="description" content="{html.escape(c['desc'])}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png"><link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+{A.HEAD_CSS}
+{og}
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="es" href="{es_url}"><link rel="alternate" hreflang="x-default" href="{en_url}">
+<script src="/consent.js?v=2" defer></script>
+</head>
+<body>
+<div class="bankutil">{l['util']}</div><header><a href="/" style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.png" alt="" width="30" height="30" style="border-radius:7px">Cuccio &amp; Co.</a><nav>{l['nav']}</nav><a id="lang" href="{swap}" hreflang="{'en' if es else 'es'}" style="margin-left:auto;border:1.5px solid #14623f;border-radius:999px;padding:2px 12px;font-size:14px;text-decoration:none">{l['lang']}</a></header>
+<main>{css}
+{main_html}
+</main>
+{foot}
+{A.CFAB}{lang_js}
+{js}
+<script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=2" defer></script>
+<script src="/nav.js?v=20261207" defer></script>
+</body>
+</html>
+"""
+
+
+def topic_page(p, es):
+    c = p["es" if es else "en"]
+    hub = ("/es/" + HUB["es_slug"]) if es else ("/" + HUB["en_slug"])
+    back = '<p class="note" style="margin-top:0"><a href="%s">%s</a></p>' % (hub, "← Reinicio de Dinero 2027" if es else "← 2027 Money Reset")
+    src = ""
+    if c["src"]:
+        src = "<h2>%s</h2><ul class=\"src\">%s</ul>" % (A.L[es]["src"], "".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (s[1], s[0]) for s in c["src"]))
+    upd = "Actualizado el 8 de diciembre de 2026." if es else "Updated December 8, 2026."
+    main = f"""{back}<h1>{c['h1']}</h1>
+<p class="ans">{c['ans']}</p>
+{c['body']}
+{c['calc']}
+{src}
+<p class="note">{upd} {A.L[es]['note']}</p>
+<div class="box"><p>{A.L[es]['cta1']}</p><p>{A.L[es]['cta2']}</p>{A.L[es]['cta3']}</div>"""
+    return shell(p, es, main, p.get("js", ""))
+
+
+def hub_page(es):
+    c = HUB["es" if es else "en"]
+    cards = "".join('<a class="card" href="/%s"><b>%s</b><span>%s</span></a>' % x for x in c["cards"])
+    nl = "/newsletter?lang=es" if es else "/newsletter"
+    more = ("<h2>Preguntas de dinero para 2027</h2>" if es else "<h2>Money questions for 2027</h2>") + '<div class="rel">' + "".join(
+        '<a href="%s">%s</a>' % (("/es/" + q["es_slug"]) if es else ("/" + q["en_slug"]), q["es" if es else "en"]["h1"]) for q in A.P[:8]) + "</div>"
+    main = f"""<h1>{c['h1']}</h1>
+<p class="lede">{c['ans']}</p>
+<div class="hub">{cards}</div>
+<div class="box"><p>{c['check']}</p><a class="btn" href="{nl}">{c['checkbtn']}</a></div>
+{more}"""
+    return shell(HUB, es, main)
+
+
+if __name__ == "__main__":
+    for p in PAGES:
+        open(R + p["en_slug"] + ".html", "w", encoding="utf-8").write(topic_page(p, False))
+        open(R + "es/" + p["es_slug"] + ".html", "w", encoding="utf-8").write(topic_page(p, True))
+    open(R + HUB["en_slug"] + ".html", "w", encoding="utf-8").write(hub_page(False))
+    open(R + "es/" + HUB["es_slug"] + ".html", "w", encoding="utf-8").write(hub_page(True))
+    allp = [HUB] + PAGES
+    sm = open(R + "sitemap.xml", encoding="utf-8").read()
+    add = "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (loc, TODAY) for p in allp for loc in (BASE + p["en_slug"], BASE + "es/" + p["es_slug"]) if loc + "<" not in sm)
+    open(R + "sitemap.xml", "w", encoding="utf-8").write(sm.replace("</urlset>", add + "</urlset>"))
+    si = json.load(open(R + "search-index.json", encoding="utf-8"))
+    have = {e["u"] for e in si}
+    for p in allp:
+        if "/" + p["en_slug"] not in have:
+            si.append({"u": "/" + p["en_slug"], "t": html.unescape(p["en"]["h1"]), "d": html.unescape(p["en"]["desc"]), "te": html.unescape(p["es"]["h1"]), "de": html.unescape(p["es"]["desc"])})
+    open(R + "search-index.json", "w", encoding="utf-8").write(json.dumps(si, ensure_ascii=False, separators=(",", ":")))
+    print(len(allp) * 2, "pages")
