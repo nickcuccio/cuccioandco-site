@@ -13,6 +13,7 @@
     "compound-interest": ["compound-interest-calculator", "es/calculadora-de-interes-compuesto", 685, "Compound interest calculator", "Calculadora de interés compuesto"],
     "tax-set-aside": ["tax-calculator", "es/calculadora-de-impuestos-trabajador-independiente", 610, "Tax set-aside calculator", "Calculadora de impuestos"],
     "break-even": ["break-even-calculator", "es/calculadora-punto-de-equilibrio", 815, "Break-even calculator", "Calculadora de punto de equilibrio"],
+    "gifts": ["holiday-gift-budget-calculator", "es/calculadora-de-presupuesto-de-regalos", 775, "Holiday gift budget calculator", "Calculadora de presupuesto de regalos"],
     "retirement": ["retirement-calculator", "es/calculadora-de-jubilacion", 625, "Retirement calculator", "Calculadora de jubilación"],
     "paycheck": ["2027-paycheck-calculator", "es/calculadora-de-sueldo-neto-2027", 695, "2027 paycheck calculator", "Calculadora de sueldo neto 2027"],
     "pricing": ["pricing-calculator", "es/calculadora-de-precios", 800, "Pricing calculator", "Calculadora de precios"]
