@@ -89,7 +89,7 @@ TODAY = "2026-12-06"
 
 # Sample text inside a page's tool that the ES dictionary does not cover, per English slug
 EXTRA = {
-    "tools": [('href="/2027-money-reset"', 'href="/es/reinicio-de-dinero-2027"'), ('href="/2027-paycheck-calculator"', 'href="/es/calculadora-de-sueldo-neto-2027"'), ('href="/retirement-calculator"', 'href="/es/calculadora-de-jubilacion"'), ('href="/holiday-gift-budget-calculator"', 'href="/es/calculadora-de-presupuesto-de-regalos"')],
+    "tools": [('href="/2027-money-reset"', 'href="/es/reinicio-de-dinero-2027"'), ('href="/2027-paycheck-calculator"', 'href="/es/calculadora-de-sueldo-neto-2027"'), ('href="/retirement-calculator"', 'href="/es/calculadora-de-jubilacion"'), ('href="/holiday-gift-budget-calculator"', 'href="/es/calculadora-de-presupuesto-de-regalos"'), ('href="/net-worth-calculator"', 'href="/es/calculadora-de-patrimonio-neto"')],
     "invoice-maker": [
         ('value="Your Business LLC"', 'value="Su Negocio LLC"'),
         ("123 Main St, Hackensack, NJ\nyou@email.com", "123 Main St, Hackensack, NJ\nsu@correo.com"),

@@ -366,6 +366,61 @@ PAGES.append(dict(en_slug="holiday-gift-budget-calculator", es_slug="calculadora
                "<p>El próximo año, empiece en enero: divida el total de este año entre 12 y apártelo cada mes. Planéelo con el <a href=\"/es/planificador-de-metas-2027\">planificador de metas 2027</a>.</p>" % A.CARD_APR,
           calc='<p><a href="/es/calculadora-de-presupuesto">Presupuesto 50/30/20</a> · <a href="/es/reinicio-de-dinero-2027">Su Reinicio de Dinero 2027</a></p>',
           src=[(A.CARD_SRC_ES, A.CARD_SRC[1])])))
+
+NW_A = {False: [("cash", "Cash, checking and savings", 8000), ("ret", "401(k), IRA and pensions", 30000), ("inv", "Other investments", 5000), ("home", "Home value", 0), ("car", "Car value", 12000), ("oth", "Anything else you own", 0)],
+        True: [("cash", "Efectivo, cuenta corriente y ahorros", 8000), ("ret", "401(k), IRA y pensiones", 30000), ("inv", "Otras inversiones", 5000), ("home", "Valor de la casa", 0), ("car", "Valor del auto", 12000), ("oth", "Otras cosas que tiene", 0)]}
+NW_D = {False: [("mort", "Mortgage", 0), ("carl", "Car loan", 9000), ("stu", "Student loans", 20000), ("cc", "Credit cards", 3000), ("othd", "Other debts", 0)],
+        True: [("mort", "Hipoteca", 0), ("carl", "Préstamo del auto", 9000), ("stu", "Préstamos estudiantiles", 20000), ("cc", "Tarjetas de crédito", 3000), ("othd", "Otras deudas", 0)]}
+
+
+def nw_calc(es):
+    a = "".join('<label><span>%s ($)</span><input id="%s" class="na" type="number" min="0" step="100" value="%d" inputmode="decimal"></label>' % (r[1], r[0], r[2]) for r in NW_A[es])
+    d = "".join('<label><span>%s ($)</span><input id="%s" class="nd" type="number" min="0" step="100" value="%d" inputmode="decimal"></label>' % (r[1], r[0], r[2]) for r in NW_D[es])
+    t = ("Lo que tiene", "Lo que debe", "Guardar este mes", "Borrar historial", "Se guarda solo en este dispositivo. No lo vemos.") if es else ("What you own", "What you owe", "Save this month", "Clear history", "Saved only on this device. We never see it.")
+    return f"""<div class="calc" data-nl="grow">
+<p style="margin:0 0 6px;font-weight:600">{t[0]}</p><div class="two">{a}</div>
+<p style="margin:14px 0 6px;font-weight:600">{t[1]}</p><div class="two">{d}</div>
+<div class="res" aria-live="polite"><b id="out">–</b><small id="sub"></small></div>
+<p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" id="nws" class="btn" style="border:0;cursor:pointer">{t[2]}</button><button type="button" id="nwc" style="background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px">{t[3]}</button></p>
+<div id="hist"></div><p class="note" style="margin-top:6px">{t[4]}</p></div>"""
+
+
+NW_JS = """<script>(function(){const es=document.documentElement.lang==='es',$=i=>document.getElementById(i),u=v=>(v<0?'−':'')+'$'+Math.round(isFinite(v)?Math.abs(v):0).toLocaleString('en-US'),K='cc-networth',sum=c=>[...document.querySelectorAll(c)].reduce((t,x)=>t+Math.max(0,+x.value||0),0);
+const M=es?['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let H={};try{H=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){H={}}
+const ks=Object.keys(H).filter(k=>/^\\d{4}-\\d{2}$/.test(k)).sort();
+if(ks.length){const last=H[ks[ks.length-1]];if(last&&last.v)Object.keys(last.v).forEach(id=>{if($(id))$(id).value=last.v[id]})}
+const mo=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')},lab=k=>M[+k.slice(5)-1]+' '+k.slice(0,4);
+function draw(){const ks=Object.keys(H).filter(k=>/^\\d{4}-\\d{2}$/.test(k)).sort().slice(-12);if(!ks.length){$('hist').innerHTML='';$('nwc').style.display='none';return}
+$('nwc').style.display='';const v=ks.map(k=>H[k].n),mx=Math.max(...v.map(Math.abs),1);
+$('hist').innerHTML='<p style="margin:14px 0 6px;font-weight:600">'+(es?'Su historial':'Your history')+'</p>'+ks.map((k,i)=>{const w=Math.abs(v[i])/mx*100,ch=i?v[i]-v[i-1]:null;return '<div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px"><span style="width:70px;flex:none;color:var(--soft)">'+lab(k)+'</span><span style="flex:1;background:var(--rule);border-radius:5px;height:12px;overflow:hidden"><i style="display:block;height:100%;width:'+w+'%;background:'+(v[i]<0?'#c8102e':'#14623f')+'"></i></span><b style="width:96px;text-align:right">'+u(v[i])+'</b>'+(ch===null?'<span style="width:70px"></span>':'<span style="width:70px;text-align:right;color:'+(ch<0?'#c8102e':'#14623f')+'">'+(ch>=0?'+':'')+u(ch)+'</span>')+'</div>'}).join('')}
+function run(){const a=sum('.na'),d=sum('.nd'),n=a-d;$('out').textContent=u(n);
+const ks=Object.keys(H).filter(k=>/^\\d{4}-\\d{2}$/.test(k)&&k<mo()).sort(),prev=ks.length?H[ks[ks.length-1]]:null;
+$('sub').textContent=(es?'Tiene ':'You own ')+u(a)+(es?' y debe ':' and owe ')+u(d)+'.'+(prev?(es?' Desde '+lab(ks[ks.length-1])+': ':' Since '+lab(ks[ks.length-1])+': ')+(n-prev.n>=0?'+':'')+u(n-prev.n)+'.':'')}
+$('nws').onclick=()=>{const v={};document.querySelectorAll('.na,.nd').forEach(x=>v[x.id]=Math.max(0,+x.value||0));H[mo()]={n:sum('.na')-sum('.nd'),v:v};try{localStorage.setItem(K,JSON.stringify(H))}catch(e){}
+$('nws').textContent=es?'¡Guardado! Vuelva el próximo mes':'Saved! Come back next month';draw();run();if(window.gtag)gtag('event','networth_save',{months:Object.keys(H).length})};
+$('nwc').onclick=()=>{H={};try{localStorage.removeItem(K)}catch(e){}draw();run()};
+document.querySelectorAll('.calc input').forEach(e=>e.addEventListener('input',run));draw();run()})();</script>"""
+
+PAGES.append(dict(en_slug="net-worth-calculator", es_slug="calculadora-de-patrimonio-neto", js=NW_JS, back=("/tools", "/es/herramientas", "← Tools", "← Herramientas"),
+  en=dict(title="Net Worth Calculator and Monthly Tracker | Cuccio &amp; Co.",
+          desc="Add up what you own and what you owe to get your net worth. Save it each month on your device and watch the trend. English and Spanish.",
+          h1="Net Worth Calculator",
+          ans="Net worth is <b>what you own minus what you owe</b>. Save it once a month and you see the one number that sums up your money, going up or down.",
+          body=nw_calc(False) +
+               "<h2>Why track it every month</h2><p>Paying down a card, adding to a 401(k) or a market drop all show up in one number. A single month can swing; the line over a year is what tells you where you're headed. Same day each month works best, like the first.</p>"
+               "<h2>What to count</h2><p>Use what things would sell for today, not what you paid. Retirement accounts count at their balance, even though taxes come out later. Leave out everyday stuff like furniture and clothes. A negative number is common early on, especially with student loans: the trend matters more than the start.</p>"
+               "<p>To speed up the trend, see the <a href=\"/debt-payoff-calculator\">debt payoff calculator</a> and the <a href=\"/retirement-calculator\">retirement calculator</a>.</p>",
+          calc="", src=[]),
+  es=dict(title="Calculadora de Patrimonio Neto y Registro Mensual | Cuccio &amp; Co.",
+          desc="Sume lo que tiene y lo que debe para ver su patrimonio neto. Guárdelo cada mes en su dispositivo y vea la tendencia. En español e inglés.",
+          h1="Calculadora de Patrimonio Neto",
+          ans="El patrimonio neto es <b>lo que tiene menos lo que debe</b>. Guárdelo una vez al mes y verá el número que resume su dinero, subiendo o bajando.",
+          body=nw_calc(True) +
+               "<h2>Por qué registrarlo cada mes</h2><p>Pagar una tarjeta, aportar al 401(k) o una caída del mercado aparecen en un solo número. Un mes puede variar; la línea de un año es la que le dice hacia dónde va. Funciona mejor el mismo día cada mes, por ejemplo el primero.</p>"
+               "<h2>Qué contar</h2><p>Use lo que las cosas valdrían si las vendiera hoy, no lo que pagó. Las cuentas de retiro cuentan por su saldo, aunque los impuestos salen después. Deje fuera cosas del día a día como muebles y ropa. Un número negativo es común al principio, sobre todo con préstamos estudiantiles: importa más la tendencia que el punto de partida.</p>"
+               "<p>Para acelerar la tendencia, vea la <a href=\"/es/calculadora-para-pagar-deudas\">calculadora para pagar deudas</a> y la <a href=\"/es/calculadora-de-jubilacion\">calculadora de jubilación</a>.</p>",
+          calc="", src=[])))
 # fix %% in tax desc (not %-formatted)
 for p in PAGES:
     for l in ("en", "es"):
@@ -449,7 +504,7 @@ def shell(p, es, main_html, js="", schema=None):
 {A.CFAB}{lang_js}
 {js}
 <script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=2" defer></script>
-<script src="/nav.js?v=20261207" defer></script>{"<script src=\"/embed-box.js?v=4\" defer></script>" if p.get("en_slug") in ("2027-paycheck-calculator", "retirement-calculator", "holiday-gift-budget-calculator") else ""}
+<script src="/nav.js?v=20261207" defer></script>{"<script src=\"/embed-box.js?v=5\" defer></script>" if p.get("en_slug") in ("2027-paycheck-calculator", "retirement-calculator", "holiday-gift-budget-calculator", "net-worth-calculator") else ""}
 </body>
 </html>
 """
