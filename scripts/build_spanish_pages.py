@@ -39,6 +39,9 @@ PAGES = {
  "compound-interest-calculator": ("calculadora-de-interes-compuesto",
    "Calculadora de Interés Compuesto con Aportes Mensuales | Cuccio & Co.",
    "Calculadora de interés compuesto con depósitos mensuales: cantidad inicial, ahorro al mes, tasa y años dan el saldo final y cuánto es crecimiento."),
+ "2026-year-in-money": ("2026-el-ano-en-dinero",
+   "2026: El Año en Dinero | Tasas, Inflación, Gasolina, Hipotecas y Bolsa | Cuccio & Co.",
+   "Una guerra llevó el petróleo a $126 y la inflación a 4.2%. La Fed subió las tasas, las hipotecas pasaron el 7% y la bolsa igual subió. Las cifras de 2026 y lo que significan para 2027."),
  "money-quiz": ("test-de-dinero",
    "Test de Dinero: ¿Cuál Es Su Estilo con el Dinero? | Cuccio & Co.",
    "Seis preguntas, cuatro estilos: El Malabarista, El Que Vive el Momento, El Guardián o El Constructor. Vea su estilo, una tarjeta para compartir y la calculadora que le toca."),
@@ -86,7 +89,7 @@ TODAY = "2026-12-06"
 
 # Sample text inside a page's tool that the ES dictionary does not cover, per English slug
 EXTRA = {
-    "tools": [('href="/2027-money-reset"', 'href="/es/reinicio-de-dinero-2027"')],
+    "tools": [('href="/2027-money-reset"', 'href="/es/reinicio-de-dinero-2027"'), ('href="/2027-paycheck-calculator"', 'href="/es/calculadora-de-sueldo-neto-2027"')],
     "invoice-maker": [
         ('value="Your Business LLC"', 'value="Su Negocio LLC"'),
         ("123 Main St, Hackensack, NJ\nyou@email.com", "123 Main St, Hackensack, NJ\nsu@correo.com"),
