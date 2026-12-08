@@ -40,7 +40,7 @@
   }
   function tagSource(f) {
     if (f.querySelector('input[name="referrer"]')) return;
-    var r = document.createElement("input"); r.type = "hidden"; r.name = "referrer"; r.value = location.origin + location.pathname;
+    var r = document.createElement("input"); r.type = "hidden"; r.name = "referrer"; var us = ""; try { us = new URLSearchParams(location.search).get("utm_source") || sessionStorage.getItem("nlSrc") || ""; if (us) sessionStorage.setItem("nlSrc", us); } catch (e) {} r.value = location.origin + location.pathname + (us ? "?utm_source=" + encodeURIComponent(us) : "");
     f.appendChild(r);
   }
   function hookAll() { document.querySelectorAll(KIT).forEach(hook); }
