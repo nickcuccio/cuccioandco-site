@@ -152,6 +152,68 @@ PAGES = [
                "<p>Planee el año completo mes por mes en el <a href=\"/?lang=es#planner\">planificador de flujo de caja</a>, y revise el <a href=\"/es/calculadora-de-presupuesto\">presupuesto 50/30/20</a> para ver de dónde sale el dinero.</p>",
           calc="", src=[])),
 ]
+
+SSA = ("SSA: 2027 Social Security wage base ($192,300)", "https://www.ssa.gov/oact/cola/cbb.html")
+IRS_MED = ("IRS: Additional Medicare Tax (0.9% over $200,000)", "https://www.irs.gov/taxtopics/tc560")
+SS_BASE = 192300
+
+
+def paycheck(sal, fs="single", k=5, freq=26, st=0):
+    c = min(sal * k / 100, 25500)
+    fed = tax(max(0, sal - c - STD[fs]), SINGLE if fs == "single" else MFJ)
+    fica = min(sal, SS_BASE) * 0.062 + sal * 0.0145 + max(0, sal - 200000) * 0.009
+    stt = max(0, sal - c) * st / 100
+    net = sal - c - fed - fica - stt
+    return dict(c=c, fed=fed, fica=fica, st=stt, net=net, per=net / freq)
+
+
+PX = paycheck(60000)
+
+PAY_CALC = {False: """<div class="calc" data-nl="tax">
+<div class="two"><label><span>Yearly pay before tax ($)</span><input id="sal" type="number" min="0" step="1000" value="60000" inputmode="decimal"></label>
+<label><span>How often you're paid</span><select id="fq"><option value="52">Every week</option><option value="26" selected>Every two weeks</option><option value="24">Twice a month</option><option value="12">Once a month</option></select></label>
+<label><span>Filing status</span><select id="fs"><option value="single">Single</option><option value="mfj">Married filing jointly</option></select></label>
+<label><span>401(k) contribution (% of pay)</span><input id="k" type="number" min="0" max="100" step="1" value="5" inputmode="decimal"></label>
+<label><span>State + local income tax (%), optional</span><input id="st" type="number" min="0" max="20" step="0.1" value="0" inputmode="decimal"></label></div>
+<div class="res" aria-live="polite"><b id="out">–</b><small id="sub"></small></div><div id="brk" class="note"></div></div>""",
+            True: """<div class="calc" data-nl="tax">
+<div class="two"><label><span>Sueldo anual antes de impuestos ($)</span><input id="sal" type="number" min="0" step="1000" value="60000" inputmode="decimal"></label>
+<label><span>Cada cuánto le pagan</span><select id="fq"><option value="52">Cada semana</option><option value="26" selected>Cada dos semanas</option><option value="24">Dos veces al mes</option><option value="12">Una vez al mes</option></select></label>
+<label><span>Estado civil para declarar</span><select id="fs"><option value="single">Soltero</option><option value="mfj">Casados, declaración conjunta</option></select></label>
+<label><span>Aporte al 401(k) (% del sueldo)</span><input id="k" type="number" min="0" max="100" step="1" value="5" inputmode="decimal"></label>
+<label><span>Impuesto estatal + local (%), opcional</span><input id="st" type="number" min="0" max="20" step="0.1" value="0" inputmode="decimal"></label></div>
+<div class="res" aria-live="polite"><b id="out">–</b><small id="sub"></small></div><div id="brk" class="note"></div></div>"""}
+
+PAY_JS = """<script>(function(){const B={single:%s,mfj:%s},S={single:16600,mfj:33200},es=document.documentElement.lang==='es',$=i=>document.getElementById(i),n=i=>Math.max(0,+$(i).value||0),u=v=>'$'+Math.round(isFinite(v)?Math.max(0,v):0).toLocaleString('en-US');
+function run(){const sal=n('sal'),fq=+$('fq').value||26,fs=$('fs').value,br=B[fs],c=Math.min(sal*Math.min(n('k'),100)/100,25500),ti=Math.max(0,sal-c-S[fs]);let f=0;br.forEach((b,i)=>{const hi=i+1<br.length?br[i+1][0]:Infinity;if(ti>b[0])f+=(Math.min(ti,hi)-b[0])*b[1]/100});
+const fica=Math.min(sal,192300)*0.062+sal*0.0145+Math.max(0,sal-200000)*0.009,st=Math.max(0,sal-c)*Math.min(n('st'),20)/100,net=sal-c-f-fica-st,p=x=>u(x/fq);
+$('out').textContent=p(net)+(es?' por cheque':' a paycheck');
+$('sub').textContent=es?('Unos '+u(net)+' al año, o '+u(net/12)+' al mes.'):('About '+u(net)+' a year, or '+u(net/12)+' a month.');
+$('brk').textContent=(es?'Por cheque: sueldo bruto ':'Per paycheck: gross ')+p(sal)+(es?' · 401(k) ':' · 401(k) ')+p(c)+(es?' · impuesto federal ':' · federal income tax ')+p(f)+(es?' · Seguro Social + Medicare ':' · Social Security + Medicare ')+p(fica)+(st?(es?' · estatal ':' · state ')+p(st):'')}
+document.querySelectorAll('.calc input,.calc select').forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});run()})();</script>""" % (json.dumps(SINGLE), json.dumps(MFJ))
+
+PAGES.append(dict(en_slug="2027-paycheck-calculator", es_slug="calculadora-de-sueldo-neto-2027", js=PAY_JS,
+  en=dict(title="2027 Paycheck Calculator: Take-Home Pay After Taxes and 401(k) | Cuccio &amp; Co.",
+          desc="See your 2027 take-home pay per paycheck after federal tax, Social Security, Medicare, your 401(k) and an optional state rate. Uses official 2027 IRS and SSA numbers.",
+          h1="2027 Paycheck Calculator",
+          ans="On a <b>$60,000</b> salary, single, paid every two weeks with 5%% going to a 401(k), you take home about <b>%s a paycheck</b> in 2027 before state tax, or %s a year." % (u(PX["per"]), u(PX["net"])),
+          body=PAY_CALC[False] +
+               "<h2>What comes out of each paycheck</h2>" + tbl(["Item", "2027 rule"], [["Federal income tax", "10%% to 37%% brackets after the $16,600 standard deduction ($33,200 married)"], ["Social Security", "6.2%% of pay up to $192,300"], ["Medicare", "1.45%% of all pay, plus 0.9%% above $200,000"], ["401(k)", "Lowers federal tax, not Social Security or Medicare. Limit $25,500"], ["State and local", "Depends on where you live and work. Nine states have no wage income tax"]]) +
+               "<p>This is an estimate. Your real withholding depends on your W-4, other income, credits and pre-tax benefits like health insurance. For the full federal picture, see the <a href=\"/2027-tax-brackets\">2027 tax brackets</a>. Paid as a contractor? Use the <a href=\"/tax-calculator\">tax set-aside calculator</a> instead.</p>",
+          calc='<p><a href="/budget-calculator">Split your take-home pay 50/30/20</a> · <a href="/2027-goal-planner">Plan your 2027 goals</a></p>',
+          src=[IRS_TAX, SSA, IRS_MED, IRS_RET]),
+  es=dict(title="Calculadora de Sueldo Neto 2027: Su Pago Después de Impuestos y 401(k) | Cuccio &amp; Co.",
+          desc="Vea su pago neto de 2027 por cheque después del impuesto federal, Seguro Social, Medicare, su 401(k) y una tasa estatal opcional. Con las cifras oficiales 2027 del IRS y el Seguro Social.",
+          h1="Calculadora de Sueldo Neto 2027",
+          ans="Con un sueldo de <b>$60,000</b>, soltero, con pago cada dos semanas y 5%% al 401(k), recibe unos <b>%s por cheque</b> en 2027 antes del impuesto estatal, o %s al año." % (u(PX["per"]), u(PX["net"])),
+          body=PAY_CALC[True] +
+               "<h2>Lo que sale de cada cheque</h2>" + tbl(["Concepto", "Regla 2027"], [["Impuesto federal", "Tramos del 10%% al 37%% después de la deducción estándar de $16,600 ($33,200 casados)"], ["Seguro Social", "6.2%% del sueldo hasta $192,300"], ["Medicare", "1.45%% de todo el sueldo, más 0.9%% sobre $200,000"], ["401(k)", "Baja el impuesto federal, no el Seguro Social ni Medicare. Límite $25,500"], ["Estatal y local", "Depende de dónde vive y trabaja. Nueve estados no cobran impuesto sobre el sueldo"]]) +
+               "<p>Es un cálculo aproximado. Su retención real depende de su W-4, otros ingresos, créditos y beneficios antes de impuestos como el seguro médico. Para el cuadro federal completo, vea los <a href=\"/es/tramos-de-impuestos-2027\">tramos de impuestos 2027</a>. ¿Trabaja por contrato? Use la <a href=\"/es/calculadora-de-impuestos-trabajador-independiente\">calculadora de impuestos</a>.</p>",
+          calc='<p><a href="/es/calculadora-de-presupuesto">Reparta su pago neto 50/30/20</a> · <a href="/es/planificador-de-metas-2027">Planee sus metas 2027</a></p>',
+          src=[(IRS_TAX_ES, IRS_TAX[1]), ("Seguro Social: base salarial 2027 de $192,300 (en inglés)", SSA[1]), ("IRS: impuesto adicional de Medicare (en inglés)", IRS_MED[1]), (IRS_RET_ES, IRS_RET[1])])))
+for l in ("en", "es"):
+    pg = PAGES[-1][l]
+    pg["body"] = pg["body"].replace("%%", "%")
 # fix %% in tax desc (not %-formatted)
 for p in PAGES:
     for l in ("en", "es"):
@@ -165,6 +227,8 @@ HUB = dict(en_slug="2027-money-reset", es_slug="reinicio-de-dinero-2027",
           cards=[("2027-401k-ira-limits", "401(k) and IRA Limits", "$25,500 for a 401(k), $7,500 for an IRA."),
                  ("2027-tax-brackets", "Tax Brackets", "10% to 37%, a $16,600 standard deduction and a quick estimate."),
                  ("2027-goal-planner", "Goal Planner", "Up to three goals and what each costs per month."),
+                 ("2027-paycheck-calculator", "Paycheck Calculator", "Your 2027 take-home pay, per paycheck."),
+                 ("2026-year-in-money", "2026: The Year in Money", "Oil, inflation, rates and stocks: the year behind us."),
                  ("budget-calculator", "50/30/20 Budget", "Split your take-home pay for the year ahead."),
                  ("debt-payoff-calculator", "Debt Payoff", "Pick a date to be done with the card."),
                  ("compound-interest-calculator", "Compound Interest", "What a year of saving turns into.")],
@@ -176,6 +240,8 @@ HUB = dict(en_slug="2027-money-reset", es_slug="reinicio-de-dinero-2027",
           cards=[("es/limites-401k-ira-2027", "Límites del 401(k) y la IRA", "$25,500 para el 401(k), $7,500 para la IRA."),
                  ("es/tramos-de-impuestos-2027", "Tramos de Impuestos", "Del 10% al 37%, deducción estándar de $16,600 y un cálculo rápido."),
                  ("es/planificador-de-metas-2027", "Planificador de Metas", "Hasta tres metas y cuánto cuesta cada una al mes."),
+                 ("es/calculadora-de-sueldo-neto-2027", "Calculadora de Sueldo Neto", "Su pago neto de 2027, por cheque."),
+                 ("es/2026-el-ano-en-dinero", "2026: El Año en Dinero", "Petróleo, inflación, tasas y bolsa: el año que pasó."),
                  ("es/calculadora-de-presupuesto", "Presupuesto 50/30/20", "Reparta su pago neto para el año que viene."),
                  ("es/calculadora-para-pagar-deudas", "Pagar Deudas", "Elija una fecha para terminar con la tarjeta."),
                  ("es/calculadora-de-interes-compuesto", "Interés Compuesto", "En qué se convierte un año de ahorro.")],
