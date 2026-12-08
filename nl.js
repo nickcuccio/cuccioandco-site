@@ -19,7 +19,7 @@
     f.parentNode.replaceChild(n, f);
   }
   function hook(f) {
-    if (f.dataset.nlxHooked) return; f.dataset.nlxHooked = "1";
+    if (f.dataset.nlxHooked) return; f.dataset.nlxHooked = "1"; tagSource(f);
     f.addEventListener("submit", function (ev) {
       if (!window.fetch || !window.URLSearchParams) return;
       ev.preventDefault();
@@ -37,6 +37,11 @@
         })
         .catch(function () { f.removeAttribute("target"); HTMLFormElement.prototype.submit.call(f); });
     });
+  }
+  function tagSource(f) {
+    if (f.querySelector('input[name="referrer"]')) return;
+    var r = document.createElement("input"); r.type = "hidden"; r.name = "referrer"; r.value = location.origin + location.pathname;
+    f.appendChild(r);
   }
   function hookAll() { document.querySelectorAll(KIT).forEach(hook); }
   hookAll();
@@ -104,14 +109,24 @@
     grow: ["Rates Change. So Does This Number.", "Las Tasas Cambian. Este Número También."],
     budget: ["Prices Change Every Month. Stay Ahead of Them.", "Los Precios Cambian Cada Mes. Adelántese."],
     tax: ["Tax Season Moves Fast. Keep Up Every Friday.", "Los Impuestos Cambian Rápido. Manténgase al Día Cada Viernes."],
-    quiz: ["Put Your Money Style to Work Every Friday.", "Ponga Su Estilo a Trabajar Cada Viernes."]
+    quiz: ["Put Your Money Style to Work Every Friday.", "Ponga Su Estilo a Trabajar Cada Viernes."],
+    pay: ["Your 2027 Paycheck Moves With Taxes and Prices.", "Su Sueldo 2027 Cambia con los Impuestos y los Precios."],
+    retire: ["Markets Move Your Retirement Number. Track Them Every Friday.", "Los Mercados Mueven Su Número de Jubilación. Sígalos Cada Viernes."],
+    gift: ["Prices Move Your Gift Budget. Stay Ahead of Them.", "Los Precios Mueven Su Presupuesto de Regalos. Adelántese."],
+    worth: ["Markets Move Your Net Worth. Know Why, Every Friday.", "Los Mercados Mueven Su Patrimonio. Sepa Por Qué, Cada Viernes."],
+    y2027: ["The 2027 Numbers Keep Changing. Get Every Update Friday.", "Las Cifras de 2027 Siguen Cambiando. Reciba Cada Novedad el Viernes."]
   };
   var map = { "mortgage-calculator": "mortgage", "calculadora-de-hipoteca": "mortgage", "loan-calculator": "loan", "calculadora-de-prestamos": "loan",
     "debt-payoff-calculator": "debt", "calculadora-para-pagar-deudas": "debt", "compound-interest-calculator": "grow", "calculadora-de-interes-compuesto": "grow",
-    "budget-calculator": "budget", "calculadora-de-presupuesto": "budget", "tax-calculator": "tax", "calculadora-de-impuestos-trabajador-independiente": "tax" };
+    "budget-calculator": "budget", "calculadora-de-presupuesto": "budget", "tax-calculator": "tax", "calculadora-de-impuestos-trabajador-independiente": "tax",
+    "2027-paycheck-calculator": "pay", "calculadora-de-sueldo-neto-2027": "pay", "retirement-calculator": "retire", "calculadora-de-jubilacion": "retire",
+    "holiday-gift-budget-calculator": "gift", "calculadora-de-presupuesto-de-regalos": "gift", "net-worth-calculator": "worth", "calculadora-de-patrimonio-neto": "worth",
+    "2027-money-reset": "y2027", "reinicio-de-dinero-2027": "y2027", "2027-401k-ira-limits": "y2027", "limites-401k-ira-2027": "y2027",
+    "2027-tax-brackets": "y2027", "tramos-de-impuestos-2027": "y2027", "2027-social-security-changes": "y2027", "cambios-seguro-social-2027": "y2027",
+    "2027-goal-planner": "y2027", "planificador-de-metas-2027": "y2027", "tax-dates-2027": "y2027" };
   // a page can ask for its own headline with <div data-nl="key"> (key in H), e.g. the money quiz
   var spotKey = (main.querySelector("[data-nl]") || {}).getAttribute ? main.querySelector("[data-nl]").getAttribute("data-nl") : "";
-  var head = (calc && H[map[slug]]) || (spotKey && H[spotKey]) || ["What Moved Your Money This Week", "Lo Que Movió Su Dinero Esta Semana"];
+  var head = (calc && H[map[slug]]) || (map[slug] === "y2027" && H.y2027) || (spotKey && H[spotKey]) || ["What Moved Your Money This Week", "Lo Que Movió Su Dinero Esta Semana"];
   var s = document.createElement("section");
   s.className = "nlx";
   s.id = "newsletter";
@@ -142,7 +157,7 @@
   // GA4: count sign-ups (no email or query string is sent)
   s.querySelector("form").addEventListener("submit", function () {
     if (/^\/embed\//.test(location.pathname) || !window.gtag) return;
-    window.gtag("event", "sign_up", { method: "money_brief", box: calc ? "calculator" : (spotKey && H[spotKey] ? spotKey : "page"), page_path: location.pathname, transport_type: "beacon" });
+    window.gtag("event", "sign_up", { method: "money_brief", box: calc ? "calculator" : (spotKey && H[spotKey] ? spotKey : "page"), tool: map[slug] || "", page_path: location.pathname, transport_type: "beacon" });
   });
   // article.js may add "Read Next" after this runs: keep the box above it
   if (!spot && !calcTop && !main.querySelector(".readnext")) {
