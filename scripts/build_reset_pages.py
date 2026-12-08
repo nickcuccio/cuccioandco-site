@@ -306,6 +306,66 @@ PAGES.append(dict(en_slug="retirement-calculator", es_slug="calculadora-de-jubil
 for _p in PAGES[-2:]:
     for l in ("en", "es"):
         _p[l]["body"] = _p[l]["body"].replace("%%", "%")
+
+GIFT_CALC = {False: """<div class="calc" data-nl="budget">
+<p style="margin:0 0 6px;font-weight:600">Who you're buying for</p>
+<div id="ppl"></div>
+<div class="two"><label><span>Wrapping, cards, shipping ($)</span><input id="wr" type="number" min="0" step="5" value="40" inputmode="decimal"></label>
+<label><span>Hosting, food, travel ($)</span><input id="ho" type="number" min="0" step="10" value="150" inputmode="decimal"></label>
+<label><span>Take-home pay a month ($), optional</span><input id="pay" type="number" min="0" step="100" value="" placeholder="4500" inputmode="decimal"></label>
+<label><span>If it goes on a card: you pay a month ($)</span><input id="cp" type="number" min="0" step="10" value="100" inputmode="decimal"></label></div>
+<div class="res" aria-live="polite"><b id="out">–</b><small id="sub"></small></div><div id="brk" class="note"></div></div>""",
+             True: """<div class="calc" data-nl="budget">
+<p style="margin:0 0 6px;font-weight:600">Para quién compra</p>
+<div id="ppl"></div>
+<div class="two"><label><span>Envoltura, tarjetas, envío ($)</span><input id="wr" type="number" min="0" step="5" value="40" inputmode="decimal"></label>
+<label><span>Comida, reuniones, viajes ($)</span><input id="ho" type="number" min="0" step="10" value="150" inputmode="decimal"></label>
+<label><span>Pago neto al mes ($), opcional</span><input id="pay" type="number" min="0" step="100" value="" placeholder="4500" inputmode="decimal"></label>
+<label><span>Si va a la tarjeta: paga al mes ($)</span><input id="cp" type="number" min="0" step="10" value="100" inputmode="decimal"></label></div>
+<div class="res" aria-live="polite"><b id="out">–</b><small id="sub"></small></div><div id="brk" class="note"></div></div>"""}
+
+GIFT_JS = """<script>(function(){const es=document.documentElement.lang==='es',$=i=>document.getElementById(i),n=i=>Math.max(0,+$(i).value||0),u=v=>'$'+Math.round(isFinite(v)?Math.max(0,v):0).toLocaleString('en-US'),APR=__APR__;
+const P=es?[['Mamá',75],['Papá',75],['Pareja',150],['Niños',200],['Amigos y compañeros',100]]:[['Mom',75],['Dad',75],['Partner',150],['Kids',200],['Friends and coworkers',100]],L=es?['Persona o grupo','Monto ($)']:['Person or group','Amount ($)'];
+$('ppl').innerHTML=P.map(g=>'<div class="two"><label><span>'+L[0]+'</span><input class="pn" type="text" value="'+g[0]+'"></label><label><span>'+L[1]+'</span><input class="pa" type="number" min="0" step="5" value="'+g[1]+'" inputmode="decimal"></label></div>').join('');
+function card(b,pay){if(!b)return[0,0];const r=APR/1200;if(pay<=b*r)return[-1,0];let m=0,i=0;while(b>0.005&&m<600){const x=b*r;i+=x;b=b+x-pay;m++}return[m,i]}
+function run(){let g=0;document.querySelectorAll('.pa').forEach(x=>g+=Math.max(0,+x.value||0));const t=g+n('wr')+n('ho'),pay=n('pay'),c=card(t,n('cp'));
+$('out').textContent=u(t)+(es?' en total':' in all');
+$('sub').textContent=(pay?(es?'Es el '+(t/pay*100).toFixed(0)+'% de un mes de pago neto. ':'That is '+(t/pay*100).toFixed(0)+'% of a month of take-home pay. '):'')+(es?'Para pagarlo en efectivo el próximo diciembre, aparte '+u(t/12)+' al mes desde enero.':'To pay cash next December, set aside '+u(t/12)+' a month starting in January.');
+$('brk').textContent=c[0]<0?(es?'En una tarjeta al '+APR+'%, ese pago no cubre ni el interés.':'On a card at '+APR+'%, that payment does not even cover the interest.'):(t?(es?'En una tarjeta al '+APR+'% pagando '+u(n('cp'))+' al mes: '+c[0]+(c[0]===1?' mes':' meses')+' y '+u(c[1])+' de interés.':'On a card at '+APR+'% paying '+u(n('cp'))+' a month: '+c[0]+(c[0]===1?' month':' months')+' and '+u(c[1])+' in interest.'):'')}
+document.querySelectorAll('.calc input').forEach(e=>e.addEventListener('input',run));run()})();</script>""".replace("__APR__", str(A.CARD_APR))
+
+
+def gift_card(b, pay, apr):
+    r = apr / 1200; m = 0; i = 0
+    while b > 0.005 and m < 600:
+        x = b * r; i += x; b = b + x - pay; m += 1
+    return m, i
+
+
+GX = 75 + 75 + 150 + 200 + 100 + 40 + 150
+GM, GI = gift_card(GX, 100, A.CARD_APR)
+
+PAGES.append(dict(en_slug="holiday-gift-budget-calculator", es_slug="calculadora-de-presupuesto-de-regalos", js=GIFT_JS, back=("/tools", "/es/herramientas", "← Tools", "← Herramientas"),
+  en=dict(title="Holiday Gift Budget Calculator: Plan What You'll Spend | Cuccio &amp; Co.",
+          desc="Add up gifts, wrapping, food and travel for the holidays. See the total, what it is as a share of your pay, and what it costs if it goes on a credit card.",
+          h1="Holiday Gift Budget Calculator",
+          ans="A list of <b>%s</b> in gifts, wrapping and hosting, put on a card at %s%% and paid off at $100 a month, takes <b>%d months</b> and adds about <b>%s</b> in interest." % (u(GX), A.CARD_APR, GM, u(GI)),
+          body=GIFT_CALC[False] +
+               "<h2>Set the number before you shop</h2><p>Write the total first and give each person an amount, then shop to the list. It is easier to say no in a store when the number is already written down. Count the extras too: wrapping, shipping, the dinner you host and the drive to see family add up fast.</p>"
+               "<h2>If it goes on a card</h2><p>The average card that charges interest is at %s%% (Federal Reserve). Pay it off before the statement is due and there is no interest at all. If you can't, the calculator shows how long it takes and what it costs, so you can decide before you buy. Already carrying a balance? See the <a href=\"/debt-payoff-calculator\">debt payoff calculator</a>.</p>"
+               "<p>Next year, start in January: divide this year's total by 12 and set it aside each month. Plan it with the <a href=\"/2027-goal-planner\">2027 goal planner</a>.</p>" % A.CARD_APR,
+          calc='<p><a href="/budget-calculator">50/30/20 budget</a> · <a href="/2027-money-reset">Your 2027 Money Reset</a></p>',
+          src=[A.CARD_SRC]),
+  es=dict(title="Calculadora de Presupuesto de Regalos Navideños | Cuccio &amp; Co.",
+          desc="Sume regalos, envoltura, comida y viajes de las fiestas. Vea el total, qué parte de su pago es y cuánto cuesta si va a la tarjeta de crédito.",
+          h1="Calculadora de Presupuesto de Regalos",
+          ans="Una lista de <b>%s</b> en regalos, envoltura y reuniones, puesta en una tarjeta al %s%% y pagada a $100 al mes, toma <b>%d meses</b> y suma unos <b>%s</b> de interés." % (u(GX), A.CARD_APR, GM, u(GI)),
+          body=GIFT_CALC[True] +
+               "<h2>Fije el número antes de comprar</h2><p>Escriba primero el total y dele un monto a cada persona; luego compre según la lista. Es más fácil decir que no en la tienda cuando el número ya está escrito. Cuente también lo extra: envoltura, envíos, la cena que organiza y el viaje para ver a la familia suman rápido.</p>"
+               "<h2>Si va a la tarjeta</h2><p>La tarjeta promedio que cobra interés está al %s%% (Reserva Federal). Si la paga completa antes de la fecha de vencimiento, no paga interés. Si no puede, la calculadora muestra cuánto tarda y cuánto cuesta, para que decida antes de comprar. ¿Ya tiene saldo? Vea la <a href=\"/es/calculadora-para-pagar-deudas\">calculadora para pagar deudas</a>.</p>"
+               "<p>El próximo año, empiece en enero: divida el total de este año entre 12 y apártelo cada mes. Planéelo con el <a href=\"/es/planificador-de-metas-2027\">planificador de metas 2027</a>.</p>" % A.CARD_APR,
+          calc='<p><a href="/es/calculadora-de-presupuesto">Presupuesto 50/30/20</a> · <a href="/es/reinicio-de-dinero-2027">Su Reinicio de Dinero 2027</a></p>',
+          src=[(A.CARD_SRC_ES, A.CARD_SRC[1])])))
 # fix %% in tax desc (not %-formatted)
 for p in PAGES:
     for l in ("en", "es"):
@@ -389,7 +449,7 @@ def shell(p, es, main_html, js="", schema=None):
 {A.CFAB}{lang_js}
 {js}
 <script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=2" defer></script>
-<script src="/nav.js?v=20261207" defer></script>{"<script src=\"/embed-box.js?v=3\" defer></script>" if p.get("en_slug") in ("2027-paycheck-calculator", "retirement-calculator") else ""}
+<script src="/nav.js?v=20261207" defer></script>{"<script src=\"/embed-box.js?v=4\" defer></script>" if p.get("en_slug") in ("2027-paycheck-calculator", "retirement-calculator", "holiday-gift-budget-calculator") else ""}
 </body>
 </html>
 """
@@ -399,6 +459,9 @@ def topic_page(p, es):
     c = p["es" if es else "en"]
     hub = ("/es/" + HUB["es_slug"]) if es else ("/" + HUB["en_slug"])
     back = '<p class="note" style="margin-top:0"><a href="%s">%s</a></p>' % (hub, "← Reinicio de Dinero 2027" if es else "← 2027 Money Reset")
+    if p.get("back"):
+        b = p["back"]
+        back = '<p class="note" style="margin-top:0"><a href="%s">%s</a></p>' % (b[1] if es else b[0], b[3] if es else b[2])
     src = ""
     if c["src"]:
         src = "<h2>%s</h2><ul class=\"src\">%s</ul>" % (A.L[es]["src"], "".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (s[1], s[0]) for s in c["src"]))
