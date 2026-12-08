@@ -2,6 +2,9 @@
    New article? Add one line to A below: slug, topic, English title, Spanish title (use "" when the page has only one language). */
 (function () {
   var A = [
+    ["how-much-to-save-from-each-paycheck", "money", "How Much Should I Save From Each Paycheck? Simple Math for 2027", "¿Cuánto Debo Ahorrar de Cada Cheque? Cuentas Simples para 2027"],
+    ["new-year-money-reset-5-steps", "money", "New Year Money Reset: 5 Steps to Start 2027 Strong", "Reinicio de Dinero de Año Nuevo: 5 Pasos para Empezar 2027"],
+    ["when-will-i-get-my-tax-refund-2027", "tax", "When Will I Get My Tax Refund in 2027? Dates and Timeline", "¿Cuándo Llega Mi Reembolso de Impuestos en 2027? Fechas y Plazos"],
     ["did-jensen-huang-resign-again", "markets", "Did Jensen Huang Resign Again? What Happened at Nvidia, Date by Date", "¿Renunció Otra Vez Jensen Huang? Lo Que Pasó en Nvidia, Fecha por Fecha"],
     ["the-math-behind-your-money", "money", "The Math Behind Your Money", "Las Matemáticas Detrás de su Dinero"],
     ["2026-year-in-money", "markets", "2026: The Year in Money", "2026: El Año en Dinero"],
