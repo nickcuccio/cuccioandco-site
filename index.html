@@ -299,6 +299,13 @@ html[lang^="es"] #markets .lvn::before{content:"EN VIVO"}
 </style><script src="/consent.js?v=2" defer></script>
 </head>
 <body>
+<!--HANUKKAH-BANNER--><div class="hkb" id="hkb" hidden role="note"><p><span aria-hidden="true">🕎</span> <span class="en">Happy Hanukkah from all of us at Cuccio &amp; Co. Wishing you eight bright nights.</span><span class="es">¡Feliz Janucá de parte de todos en Cuccio &amp; Co.! Les deseamos ocho noches llenas de luz.</span></p><button type="button" id="hkbx" aria-label="Close / Cerrar">×</button></div>
+<style>html[lang^="es"] .hkb .en,html:not([lang^="es"]) .hkb .es{display:none!important}.hkb{display:flex;align-items:center;gap:8px;background:#0d3f29;color:#fff;padding:9px 12px 9px 16px;font-size:15px;border-bottom:2px solid #c8102e}.hkb[hidden]{display:none}.hkb p{flex:1;min-width:0;margin:0;font-weight:600;text-align:center}.hkb button{background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px;opacity:.85}</style>
+<script>(function(){/* Hanukkah 2026: shows Dec 4-12, 2026 only (visitor's local date). */
+var n=new Date();if(!(n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()>=4&&n.getDate()<=12))return;
+try{if(localStorage.getItem('hkbClosed')==='2026')return}catch(e){}
+var el=document.getElementById('hkb');el.hidden=false;document.getElementById('hkbx').onclick=function(){el.hidden=true;try{localStorage.setItem('hkbClosed','2026')}catch(e){}};})();</script>
+<!--/HANUKKAH-BANNER-->
 <!--TAX-SEASON-BANNER--><div class="tsb" id="tsb" hidden><a href="/tax-season"><span class="en">Tax Season Pack: <b id="tsbn">0</b> <span id="tsbu">days</span> to Jan 31 →</span><span class="es">Paquete de Impuestos: <b id="tsbne">0</b> <span id="tsbue">días</span> para el 31 de enero →</span></a><button type="button" id="tsbx" aria-label="Close / Cerrar">×</button></div>
 <style>html[lang^="es"] .tsb .en,html:not([lang^="es"]) .tsb .es{display:none!important}.tsb{display:flex;align-items:center;gap:8px;background:#0d3f29;color:#fff;padding:9px 12px 9px 16px;font-size:15px}.tsb[hidden]{display:none}.tsb a{flex:1;min-width:0;color:#fff;text-decoration:none;font-weight:600;text-align:center}.tsb a:hover{text-decoration:underline}.tsb b{color:#fff;background:#c8102e;border-radius:6px;padding:0 6px}.tsb button{background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px;opacity:.85}</style>
 <script>(function(){/* Shows Jan 1-31, 2027 only (visitor's local date). */
