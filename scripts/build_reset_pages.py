@@ -214,6 +214,98 @@ PAGES.append(dict(en_slug="2027-paycheck-calculator", es_slug="calculadora-de-su
 for l in ("en", "es"):
     pg = PAGES[-1][l]
     pg["body"] = pg["body"].replace("%%", "%")
+
+SSA_COLA = ("SSA: 2027 Social Security changes (COLA fact sheet)", "https://www.ssa.gov/news/en/cola/factsheets/2027.html")
+SS_ROWS_EN = [["Cost-of-living raise (COLA)", "3.6%", "—"], ["Average retired worker benefit", "$2,170 a month", "$2,095"], ["Average couple, both getting benefits", "$3,355 a month", "$3,238"],
+              ["Top benefit at full retirement age", "$4,188 a month", "$4,152"], ["Pay taxed for Social Security, up to", "$192,300", "$184,500"],
+              ["Earnings limit before full retirement age", "$25,560 a year", "$24,480"], ["Earnings limit in the year you reach it", "$67,920 a year", "$65,160"],
+              ["Pay for one work credit", "$1,970", "$1,890"], ["SSI, one person", "$1,029 a month", "$994"]]
+SS_ROWS_ES = [["Aumento por costo de vida (COLA)", "3.6%", "—"], ["Beneficio promedio de un jubilado", "$2,170 al mes", "$2,095"], ["Pareja promedio, ambos con beneficios", "$3,355 al mes", "$3,238"],
+              ["Beneficio máximo a la edad plena de jubilación", "$4,188 al mes", "$4,152"], ["Sueldo sujeto al Seguro Social, hasta", "$192,300", "$184,500"],
+              ["Límite de ganancias antes de la edad plena", "$25,560 al año", "$24,480"], ["Límite de ganancias el año en que la cumple", "$67,920 al año", "$65,160"],
+              ["Sueldo por un crédito de trabajo", "$1,970", "$1,890"], ["SSI, una persona", "$1,029 al mes", "$994"]]
+
+PAGES.append(dict(en_slug="2027-social-security-changes", es_slug="cambios-seguro-social-2027",
+  en=dict(title="2027 Social Security Changes: 3.6% COLA, New Limits (Official SSA Numbers) | Cuccio &amp; Co.",
+          desc="Social Security in 2027: a 3.6% COLA, the average retirement check rises to $2,170, the taxable pay cap goes to $192,300 and the earnings limit to $25,560.",
+          h1="2027 Social Security Changes",
+          ans="Checks go up <b>3.6%</b> in January 2027. The average retired worker gets about <b>$2,170 a month</b>, up $75. If you work, Social Security tax now applies to pay up to <b>$192,300</b>.",
+          body=tbl(["Item", "2027", "2026"], SS_ROWS_EN) +
+               "<h2>If you're still working</h2><p>The 6.2% Social Security tax stops once your pay for the year passes $192,300, so very high earners see bigger paychecks late in the year. Medicare tax has no cap. See what comes out of each check with the <a href=\"/2027-paycheck-calculator\">2027 paycheck calculator</a>.</p>"
+               "<h2>If you claim before full retirement age</h2><p>Earn more than $25,560 in 2027 and Social Security holds back $1 for every $2 above it. In the year you reach full retirement age, the limit is $67,920 and it's $1 for every $3. The money isn't lost: your check is raised later to make up for it.</p>",
+          calc='<p><a href="/retirement-calculator">How much do I need to retire?</a> · <a href="/2027-401k-ira-limits">2027 401(k) and IRA limits</a></p>',
+          src=[SSA_COLA, SSA]),
+  es=dict(title="Cambios del Seguro Social en 2027: COLA de 3.6% y Nuevos Límites (Cifras del SSA) | Cuccio &amp; Co.",
+          desc="Seguro Social en 2027: COLA de 3.6%, el cheque promedio de jubilación sube a $2,170, el tope de sueldo sujeto al impuesto pasa a $192,300 y el límite de ganancias a $25,560.",
+          h1="Cambios del Seguro Social en 2027",
+          ans="Los cheques suben <b>3.6%</b> en enero de 2027. El jubilado promedio recibe unos <b>$2,170 al mes</b>, $75 más. Si trabaja, el impuesto del Seguro Social ahora aplica al sueldo hasta <b>$192,300</b>.",
+          body=tbl(["Concepto", "2027", "2026"], SS_ROWS_ES) +
+               "<h2>Si todavía trabaja</h2><p>El impuesto del Seguro Social de 6.2% se detiene cuando su sueldo del año pasa de $192,300, así que quienes ganan mucho ven cheques más grandes al final del año. El impuesto de Medicare no tiene tope. Vea lo que sale de cada cheque con la <a href=\"/es/calculadora-de-sueldo-neto-2027\">calculadora de sueldo neto 2027</a>.</p>"
+               "<h2>Si cobra antes de la edad plena de jubilación</h2><p>Si gana más de $25,560 en 2027, el Seguro Social retiene $1 por cada $2 por encima. El año en que cumple la edad plena, el límite es $67,920 y retiene $1 por cada $3. Ese dinero no se pierde: su cheque sube después para compensarlo.</p>",
+          calc='<p><a href="/es/calculadora-de-jubilacion">¿Cuánto necesito para jubilarme?</a> · <a href="/es/limites-401k-ira-2027">Límites del 401(k) y la IRA 2027</a></p>',
+          src=[("Seguro Social: cambios para 2027 (en inglés)", SSA_COLA[1]), ("Seguro Social: base salarial 2027 de $192,300 (en inglés)", SSA[1])])))
+
+
+def retire(age=35, ret=67, spend=60000, ss=2170, have=50000, save=500, r=5):
+    y = max(0, ret - age); g = (1 + r / 100) ** y
+    ann = ((g - 1) / (r / 100)) if r else y
+    fv = have * g + save * 12 * ann
+    need = max(0, spend - ss * 12) * 25
+    extra = max(0, need - fv) / ann / 12 if ann else max(0, need - fv)
+    return dict(fv=fv, need=need, extra=extra, y=y)
+
+
+RX = retire()
+
+RET_CALC = {False: """<div class="calc" data-nl="grow">
+<div class="two"><label><span>Your age now</span><input id="age" type="number" min="16" max="90" step="1" value="35" inputmode="numeric"></label>
+<label><span>Age you want to retire</span><input id="ra" type="number" min="40" max="90" step="1" value="67" inputmode="numeric"></label>
+<label><span>Yearly spending in retirement, in today's dollars ($)</span><input id="sp" type="number" min="0" step="1000" value="60000" inputmode="decimal"></label>
+<label><span>Expected Social Security a month ($)</span><input id="ss" type="number" min="0" step="50" value="2170" inputmode="decimal"></label>
+<label><span>Retirement savings now ($)</span><input id="hv" type="number" min="0" step="1000" value="50000" inputmode="decimal"></label>
+<label><span>You save each month ($)</span><input id="sv" type="number" min="0" step="50" value="500" inputmode="decimal"></label>
+<label><span>Yearly return after inflation (%)</span><input id="rr" type="number" min="0" max="15" step="0.5" value="5" inputmode="decimal"></label></div>
+<div class="res" aria-live="polite"><b id="out">–</b><small id="sub"></small></div></div>""",
+            True: """<div class="calc" data-nl="grow">
+<div class="two"><label><span>Su edad hoy</span><input id="age" type="number" min="16" max="90" step="1" value="35" inputmode="numeric"></label>
+<label><span>Edad a la que quiere jubilarse</span><input id="ra" type="number" min="40" max="90" step="1" value="67" inputmode="numeric"></label>
+<label><span>Gasto anual en la jubilación, en dólares de hoy ($)</span><input id="sp" type="number" min="0" step="1000" value="60000" inputmode="decimal"></label>
+<label><span>Seguro Social esperado al mes ($)</span><input id="ss" type="number" min="0" step="50" value="2170" inputmode="decimal"></label>
+<label><span>Ahorro para la jubilación hoy ($)</span><input id="hv" type="number" min="0" step="1000" value="50000" inputmode="decimal"></label>
+<label><span>Ahorra cada mes ($)</span><input id="sv" type="number" min="0" step="50" value="500" inputmode="decimal"></label>
+<label><span>Rendimiento anual después de inflación (%)</span><input id="rr" type="number" min="0" max="15" step="0.5" value="5" inputmode="decimal"></label></div>
+<div class="res" aria-live="polite"><b id="out">–</b><small id="sub"></small></div></div>"""}
+
+RET_JS = """<script>(function(){const es=document.documentElement.lang==='es',$=i=>document.getElementById(i),n=i=>Math.max(0,+$(i).value||0),u=v=>'$'+Math.round(isFinite(v)?Math.max(0,v):0).toLocaleString('en-US');
+function run(){const y=Math.max(0,Math.min(n('ra'),100)-n('age')),r=Math.min(n('rr'),15)/100,g=Math.pow(1+r,y),ann=r?(g-1)/r:y,fv=n('hv')*g+n('sv')*12*ann,need=Math.max(0,n('sp')-n('ss')*12)*25,gap=need-fv,ex=ann?Math.max(0,gap)/ann/12:Math.max(0,gap);
+$('out').textContent=u(need);
+$('sub').textContent=es?('Es lo que necesitaría ahorrado (25 veces el gasto que no cubre el Seguro Social). Al ritmo actual tendría unos '+u(fv)+' en '+y+' años. '+(gap>0?(y?'Para llegar, ahorre unos '+u(ex)+' más al mes.':'Le faltan '+u(gap)+'.'):'Va bien encaminado.')):('What you would need saved (25 times the spending Social Security does not cover). At your pace you would have about '+u(fv)+' in '+y+' years. '+(gap>0?(y?'To get there, save about '+u(ex)+' more a month.':'You are '+u(gap)+' short.'):'You are on track.'))}
+document.querySelectorAll('.calc input').forEach(e=>e.addEventListener('input',run));run()})();</script>"""
+
+PAGES.append(dict(en_slug="retirement-calculator", es_slug="calculadora-de-jubilacion", js=RET_JS,
+  en=dict(title="Retirement Calculator: How Much Do I Need to Retire? | Cuccio &amp; Co.",
+          desc="How much do you need to retire? Put in your age, spending, Social Security and savings to see your number, where you are headed and what to save each month.",
+          h1="How Much Do I Need to Retire?",
+          ans="A 35-year-old who wants to spend <b>$60,000 a year</b> and expects the average Social Security check needs about <b>%s</b> saved by 67. With $50,000 now and $500 a month at 5%% after inflation, that's about <b>%s more a month</b>." % (u(RX["need"]), u(RX["extra"])),
+          body=RET_CALC[False] +
+               "<h2>Where the number comes from</h2><p>The calculator uses the <b>4%% rule</b>: if you take out about 4%% of your savings in the first year and raise it with inflation, history says the money has a strong chance of lasting about 30 years. So you need about <b>25 times</b> the yearly spending your Social Security check doesn't cover. Everything is in today's dollars, which is why the return is the one after inflation.</p>"
+               "<h2>Ways to close a gap</h2><p>Saving more early does the most, because it has longer to grow. Working a few more years helps twice: more years of saving and a bigger Social Security check. A 401(k) match is part of your pay, so take all of it. See the <a href=\"/2027-401k-ira-limits\">2027 401(k) and IRA limits</a> and the <a href=\"/2027-social-security-changes\">2027 Social Security changes</a>.</p>"
+               "<p class=\"note\">Returns aren't guaranteed and markets go down as well as up. Your own Social Security estimate is at ssa.gov/myaccount. General information, not investment advice.</p>",
+          calc='<p><a href="/compound-interest-calculator">See what steady saving grows to</a> · <a href="/how-much-to-save-a-month-to-reach-1-million">How much to save for $1 million</a></p>',
+          src=[SSA_COLA, ("Bengen (1994), Determining Withdrawal Rates Using Historical Data, Journal of Financial Planning", "https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf")]),
+  es=dict(title="Calculadora de Jubilación: ¿Cuánto Necesito para Jubilarme? | Cuccio &amp; Co.",
+          desc="¿Cuánto necesita para jubilarse? Escriba su edad, gastos, Seguro Social y ahorros para ver su número, hacia dónde va y cuánto ahorrar al mes.",
+          h1="¿Cuánto Necesito para Jubilarme?",
+          ans="Una persona de 35 años que quiere gastar <b>$60,000 al año</b> y espera el cheque promedio del Seguro Social necesita unos <b>%s</b> ahorrados a los 67. Con $50,000 hoy y $500 al mes al 5%% después de inflación, son unos <b>%s más al mes</b>." % (u(RX["need"]), u(RX["extra"])),
+          body=RET_CALC[True] +
+               "<h2>De dónde sale el número</h2><p>La calculadora usa la <b>regla del 4%%</b>: si retira cerca del 4%% de sus ahorros el primer año y lo sube con la inflación, la historia dice que el dinero tiene buenas probabilidades de durar unos 30 años. Así que necesita unas <b>25 veces</b> el gasto anual que no cubre su cheque del Seguro Social. Todo está en dólares de hoy; por eso el rendimiento es el que queda después de la inflación.</p>"
+               "<h2>Cómo cerrar la diferencia</h2><p>Ahorrar más temprano es lo que más ayuda, porque tiene más tiempo para crecer. Trabajar unos años más ayuda doble: más años de ahorro y un cheque del Seguro Social más grande. El aporte del empleador al 401(k) es parte de su pago: tómelo completo. Vea los <a href=\"/es/limites-401k-ira-2027\">límites del 401(k) y la IRA 2027</a> y los <a href=\"/es/cambios-seguro-social-2027\">cambios del Seguro Social 2027</a>.</p>"
+               "<p class=\"note\">Los rendimientos no están garantizados y los mercados también bajan. Su estimado personal del Seguro Social está en ssa.gov/myaccount. Información general, no es asesoría de inversión.</p>",
+          calc='<p><a href="/es/calculadora-de-interes-compuesto">Vea cuánto crece el ahorro constante</a> · <a href="/es/cuanto-ahorrar-al-mes-para-1-millon">Cuánto ahorrar para $1 millón</a></p>',
+          src=[("Seguro Social: cambios para 2027 (en inglés)", SSA_COLA[1]), ("Bengen (1994), Determining Withdrawal Rates Using Historical Data (en inglés)", "https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf")])))
+for _p in PAGES[-2:]:
+    for l in ("en", "es"):
+        _p[l]["body"] = _p[l]["body"].replace("%%", "%")
 # fix %% in tax desc (not %-formatted)
 for p in PAGES:
     for l in ("en", "es"):
@@ -228,6 +320,8 @@ HUB = dict(en_slug="2027-money-reset", es_slug="reinicio-de-dinero-2027",
                  ("2027-tax-brackets", "Tax Brackets", "10% to 37%, a $16,600 standard deduction and a quick estimate."),
                  ("2027-goal-planner", "Goal Planner", "Up to three goals and what each costs per month."),
                  ("2027-paycheck-calculator", "Paycheck Calculator", "Your 2027 take-home pay, per paycheck."),
+                 ("2027-social-security-changes", "Social Security Changes", "A 3.6% raise and a $2,170 average check."),
+                 ("retirement-calculator", "Retirement Calculator", "How much you need, and what to save each month."),
                  ("2026-year-in-money", "2026: The Year in Money", "Oil, inflation, rates and stocks: the year behind us."),
                  ("budget-calculator", "50/30/20 Budget", "Split your take-home pay for the year ahead."),
                  ("debt-payoff-calculator", "Debt Payoff", "Pick a date to be done with the card."),
@@ -241,6 +335,8 @@ HUB = dict(en_slug="2027-money-reset", es_slug="reinicio-de-dinero-2027",
                  ("es/tramos-de-impuestos-2027", "Tramos de Impuestos", "Del 10% al 37%, deducción estándar de $16,600 y un cálculo rápido."),
                  ("es/planificador-de-metas-2027", "Planificador de Metas", "Hasta tres metas y cuánto cuesta cada una al mes."),
                  ("es/calculadora-de-sueldo-neto-2027", "Calculadora de Sueldo Neto", "Su pago neto de 2027, por cheque."),
+                 ("es/cambios-seguro-social-2027", "Cambios del Seguro Social", "Un aumento de 3.6% y un cheque promedio de $2,170."),
+                 ("es/calculadora-de-jubilacion", "Calculadora de Jubilación", "Cuánto necesita y cuánto ahorrar al mes."),
                  ("es/2026-el-ano-en-dinero", "2026: El Año en Dinero", "Petróleo, inflación, tasas y bolsa: el año que pasó."),
                  ("es/calculadora-de-presupuesto", "Presupuesto 50/30/20", "Reparta su pago neto para el año que viene."),
                  ("es/calculadora-para-pagar-deudas", "Pagar Deudas", "Elija una fecha para terminar con la tarjeta."),
@@ -293,7 +389,7 @@ def shell(p, es, main_html, js="", schema=None):
 {A.CFAB}{lang_js}
 {js}
 <script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=2" defer></script>
-<script src="/nav.js?v=20261207" defer></script>{"<script src=\"/embed-box.js?v=2\" defer></script>" if p.get("en_slug") == "2027-paycheck-calculator" else ""}
+<script src="/nav.js?v=20261207" defer></script>{"<script src=\"/embed-box.js?v=3\" defer></script>" if p.get("en_slug") in ("2027-paycheck-calculator", "retirement-calculator") else ""}
 </body>
 </html>
 """
@@ -323,8 +419,16 @@ def hub_page(es):
     nl = "/newsletter?lang=es" if es else "/newsletter"
     more = ("<h2>Preguntas de dinero para 2027</h2>" if es else "<h2>Money questions for 2027</h2>") + '<div class="rel">' + "".join(
         '<a href="%s">%s</a>' % (("/es/" + q["es_slug"]) if es else ("/" + q["en_slug"]), q["es" if es else "en"]["h1"]) for q in A.P[:8]) + "</div>"
+    G = [["401(k) limit", "Límite del 401(k)", "$25,500", "$24,500"], ["IRA limit", "Límite de la IRA", "$7,500", "$7,500"],
+         ["Standard deduction, single", "Deducción estándar, soltero", "$16,600", "$16,100"], ["Standard deduction, married jointly", "Deducción estándar, casados en conjunto", "$33,200", "$32,200"],
+         ["Top of the 12% bracket, single", "Fin del tramo de 12%, soltero", "$52,025", "$50,400"], ["Social Security raise (COLA)", "Aumento del Seguro Social (COLA)", "3.6%", "2.8%"],
+         ["Average retirement check", "Cheque promedio de jubilación", "$2,170", "$2,095"], ["Pay taxed for Social Security, up to", "Sueldo sujeto al Seguro Social, hasta", "$192,300", "$184,500"]]
+    glance = ("<h2>Las cifras de 2027 de un vistazo</h2>" if es else "<h2>2027 money numbers at a glance</h2>") + A.table(["", "2027", "2026"], [[r[1] if es else r[0], r[2], r[3]] for r in G]) + (
+        '<p class="note" style="margin-top:6px">Fuentes: IRS (IR-2026-133, IR-2026-136) y Seguro Social. Detalles y enlaces en cada página.</p>' if es else
+        '<p class="note" style="margin-top:6px">Sources: IRS (IR-2026-133, IR-2026-136) and the Social Security Administration. Details and links on each page.</p>')
     main = f"""<h1>{c['h1']}</h1>
 <p class="lede">{c['ans']}</p>
+{glance}
 <div class="hub">{cards}</div>
 <div class="box"><p>{c['check']}</p><a class="btn" href="{nl}">{c['checkbtn']}</a></div>
 {more}"""
