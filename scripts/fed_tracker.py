@@ -208,3 +208,7 @@ if 'odds.js' not in out: out = out.replace('<script src="/article.js', '<script 
 if 'vids.js' not in out: out = out.replace('</body>', '<script src="/vids.js?v=1" defer></script>\n</body>', 1)
 open(os.path.join(R, SLUG + '.html'), 'w').write(out)
 print('built', SLUG + '.html', RANGE, len(out))
+
+# Keep the Spanish copy (/es/...) in step with this page
+import subprocess, sys as _sys
+subprocess.run([_sys.executable, os.path.join(R, 'scripts', 'build_spanish_pages.py'), SLUG], check=True)
