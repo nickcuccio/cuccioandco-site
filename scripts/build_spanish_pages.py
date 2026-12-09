@@ -13,8 +13,8 @@ PAGES = {
    "Calculadora de Impuestos para Trabajador Independiente en Nueva Jersey | Cuccio & Co.",
    "¿Cuánto apartar para impuestos si trabaja por su cuenta? Escriba su ganancia y vea el impuesto de trabajo por cuenta propia, el federal y el de Nueva Jersey, por mes y por trimestre."),
  "pricing-calculator": ("calculadora-de-precios",
-   "Calculadora de Precios: ¿Cuánto Cobrar por su Trabajo? | Cuccio & Co.",
-   "Calculadora de precio de venta: sus costos, horas, gastos fijos y margen dan el precio que debe cobrar por cada trabajo o producto."),
+   "¿Cuánto Cobrar por Hora o por Trabajo? Calculadora de Precios | Cuccio & Co.",
+   "Cómo saber cuánto cobrar por un trabajo: escriba sus materiales, horas, pago por hora, gastos fijos y ganancia, y vea el precio que lo cubre todo. En español."),
  "break-even-calculator": ("calculadora-punto-de-equilibrio",
    "Calculadora de Punto de Equilibrio para Negocios | Cuccio & Co.",
    "Calculadora de punto de equilibrio: sus gastos del mes, su precio y su costo por venta dan las ventas que necesita para cubrir todo y para ganar lo que quiere."),
@@ -89,7 +89,7 @@ TODAY = "2026-12-06"
 
 # Sample text inside a page's tool that the ES dictionary does not cover, per English slug
 EXTRA = {
-    "tools": [('href="/2027-money-reset"', 'href="/es/reinicio-de-dinero-2027"'), ('href="/2027-paycheck-calculator"', 'href="/es/calculadora-de-sueldo-neto-2027"'), ('href="/retirement-calculator"', 'href="/es/calculadora-de-jubilacion"'), ('href="/holiday-gift-budget-calculator"', 'href="/es/calculadora-de-presupuesto-de-regalos"'), ('href="/net-worth-calculator"', 'href="/es/calculadora-de-patrimonio-neto"')],
+    "tools": [('href="/2027-money-reset"', 'href="/es/reinicio-de-dinero-2027"'), ('href="/2027-paycheck-calculator"', 'href="/es/calculadora-de-sueldo-neto-2027"'), ('href="/retirement-calculator"', 'href="/es/calculadora-de-jubilacion"'), ('href="/holiday-gift-budget-calculator"', 'href="/es/calculadora-de-presupuesto-de-regalos"'), ('href="/net-worth-calculator"', 'href="/es/calculadora-de-patrimonio-neto"'), ('href="/cost-of-doing-business-calculator"', 'href="/es/calculadora-costo-de-hacer-negocio"')],
     "invoice-maker": [
         ('value="Your Business LLC"', 'value="Su Negocio LLC"'),
         ("123 Main St, Hackensack, NJ\nyou@email.com", "123 Main St, Hackensack, NJ\nsu@correo.com"),
