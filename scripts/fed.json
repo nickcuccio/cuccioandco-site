@@ -1,11 +1,11 @@
 {
   "_doc": "Fed tracker data. After each FOMC decision: set 'decision' ('hold'/'up'/'down'), 'range' and 'vote' on that meeting in 'meetings'; if the range moved, set 'range' and add a 'changes' row [date, low, high]; rewrite 'latest' (date, en, es, src = the Fed statement URL); set 'checked'/'checked_es'. Run python3 scripts/fed_tracker.py. If the range moved, also update the homepage lmk link text (index.html data-k lm0/lm1 'Fed Rate: ...' EN + ES) and re-render img/share/fed-tracker.jpg with the new range.",
-  "checked": "2026-12-07",
-  "checked_es": "7 de diciembre de 2026",
+  "checked": "2026-12-09",
+  "checked_es": "9 de diciembre de 2026",
   "chair": "Kevin Warsh",
   "range": [
-    3.75,
-    4.0
+    4.0,
+    4.25
   ],
   "changes": [
     [
@@ -32,13 +32,18 @@
       "2026-09-16",
       3.75,
       4.0
+    ],
+    [
+      "2026-12-09",
+      4.0,
+      4.25
     ]
   ],
   "latest": {
-    "date": "2026-10-28",
-    "en": "<b>Held at 3.75%–4%.</b> The vote was 10–2. Two members, Lisa Cook and Beth Hammack, wanted to raise rates by another 0.25 point. The Fed said inflation \"remains elevated,\" the economy is growing at a strong pace and unemployment has changed little. It said more information will help it decide its next move.",
-    "es": "<b>Se mantuvo en 3.75%–4%.</b> La votación fue 10 a 2. Dos miembros, Lisa Cook y Beth Hammack, querían subir las tasas otros 0.25 puntos. La Fed dijo que la inflación \"sigue elevada\", que la economía crece a buen ritmo y que el desempleo casi no cambió. Dijo que más información le ayudará a decidir su próximo paso.",
-    "src": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    "date": "2026-12-09",
+    "en": "<b>Raised to 4%–4.25%.</b> The vote was 12–0. The Fed said the economy is growing at a strong pace, unemployment has changed little and inflation \"remains elevated.\" In new projections, the median official sees the rate near 4.6% at the end of 2027, about two more quarter-point hikes. <a href=\"/fed-decision-december-2026\">What it means for your money</a>.",
+    "es": "<b>Subió a 4%–4.25%.</b> La votación fue 12 a 0. La Fed dijo que la economía crece a buen ritmo, que el desempleo casi no cambió y que la inflación \"sigue elevada\". En sus nuevas proyecciones, el funcionario medio ve la tasa cerca de 4.6% al cierre de 2027, unos dos aumentos más de un cuarto de punto. <a href=\"/es/decision-de-la-fed-diciembre-2026\">Qué significa para su dinero</a>.",
+    "src": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
   },
   "meetings": [
     {
@@ -116,7 +121,13 @@
     {
       "d": "2026-12-09",
       "en": "Dec. 8–9",
-      "es": "8–9 dic."
+      "es": "8–9 dic.",
+      "decision": "up",
+      "range": [
+        4.0,
+        4.25
+      ],
+      "vote": "12–0"
     },
     {
       "d": "2027-01-27",
