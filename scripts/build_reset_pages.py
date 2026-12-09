@@ -534,7 +534,7 @@ def topic_page(p, es):
 def hub_page(es):
     c = HUB["es" if es else "en"]
     cards = "".join('<a class="card" href="/%s"><b>%s</b><span>%s</span></a>' % x for x in c["cards"])
-    nl = "/newsletter?lang=es" if es else "/newsletter"
+    nl = "/es/boletin-semanal-de-dinero" if es else "/newsletter"
     more = ("<h2>Preguntas de dinero para 2027</h2>" if es else "<h2>Money questions for 2027</h2>") + '<div class="rel">' + "".join(
         '<a href="%s">%s</a>' % (("/es/" + q["es_slug"]) if es else ("/" + q["en_slug"]), q["es" if es else "en"]["h1"]) for q in A.P[:8]) + "</div>"
     G = [["401(k) limit", "Límite del 401(k)", "$25,500", "$24,500"], ["IRA limit", "Límite de la IRA", "$7,500", "$7,500"],

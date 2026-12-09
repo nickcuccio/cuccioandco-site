@@ -1,5 +1,5 @@
 """Static Spanish pages for the top Cuccio & Co. tools and templates at /es/<spanish-slug>, so Google can index Spanish.
-# Re-run after editing any English page listed in PAGES: python3 scripts/build_spanish_pages.py
+# Re-run after editing any English page listed in PAGES: python3 scripts/build_spanish_pages.py [english-slug ...]
 Each copy has the ES strings baked in, lang="es", a Spanish URL, title, description and canonical,
 hreflang pairs with the English page, the Weekly Money Brief box, and opens in Spanish; its EN button goes to the English URL.
 The old /es/<english-slug> addresses become noindex redirects to the Spanish URL."""
@@ -78,6 +78,64 @@ PAGES = {
  "the-math-behind-your-money": ("matematicas-del-dinero",
    "Las Matemáticas de su Dinero: Interés Compuesto, la Regla del 72 e Inflación | Cuccio & Co.",
    "Solo 29% de los adultos contesta bien la pregunta de interés compuesto. Hicimos las cuentas con datos de la Fed, la BLS y FINRA sobre tarjetas, ahorro e inflación."),
+ # Dec 9, 2026: Spanish-first push (articles, trackers, newsletter, NJ guides)
+ "newsletter": ("boletin-semanal-de-dinero",
+   "El Resumen Semanal de Dinero: Mercados y Dinero Cada Viernes | Cuccio & Co.",
+   "Un correo cada viernes con lo que movió los mercados, las tasas y los precios, y qué significa para su dinero. En español e inglés."),
+ "how-much-should-my-emergency-fund-be": ("cuanto-debe-tener-en-fondo-de-emergencia",
+   "¿De Cuánto Debe Ser su Fondo de Emergencia? Saque su Número | Cuccio & Co.",
+   "¿Cuánto dinero guardar para emergencias? Sume sus gastos básicos del mes y vea su meta de 3 a 6 meses de gastos y cuánto ahorrar por cheque para llegar."),
+ "how-much-to-save-from-each-paycheck": ("cuanto-ahorrar-de-cada-cheque",
+   "¿Cuánto Debo Ahorrar de Cada Cheque? Cuentas Simples para 2027 | Cuccio & Co.",
+   "Cuánto ahorrar de cada cheque según lo que gana y cada cuánto le pagan, con la regla 50/30/20 y metas de ahorro para 2027."),
+ "when-will-i-get-my-tax-refund-2027": ("cuando-llega-mi-reembolso-de-impuestos-2027",
+   "¿Cuándo Llega Mi Reembolso de Impuestos en 2027? Fechas y Plazos | Cuccio & Co.",
+   "Cuándo llega el reembolso de impuestos en 2027: fechas según cómo presenta y cómo cobra, el retraso por el crédito EITC y cómo ver dónde está su reembolso."),
+ "new-year-money-reset-5-steps": ("reinicio-de-dinero-ano-nuevo-5-pasos",
+   "Reinicio de Dinero de Año Nuevo: 5 Pasos para Empezar 2027 | Cuccio & Co.",
+   "Cinco pasos para ordenar su dinero en enero de 2027: sus números, un presupuesto, el fondo de emergencia, las deudas y el ahorro automático."),
+ "fed-tracker": ("tasas-de-interes-de-la-fed",
+   "Tasas de Interés de la Fed Hoy: Dónde Están y Qué Sigue | Cuccio & Co.",
+   "La tasa de la Reserva Federal hoy, cada decisión de 2026, las próximas reuniones y qué esperan los mercados, con lo que significa para su tarjeta, préstamo e hipoteca."),
+ "inflation-tracker": ("inflacion-en-estados-unidos",
+   "Inflación en Estados Unidos Hoy: Cuánto Suben los Precios | Cuccio & Co.",
+   "La inflación de Estados Unidos mes a mes: el IPC, los precios de comida, gasolina y vivienda, y qué significa para su presupuesto."),
+ "what-a-fed-rate-hike-means-for-you": ("que-pasa-cuando-la-fed-sube-las-tasas",
+   "¿Qué Pasa Cuando la Fed Sube las Tasas de Interés? Tarjetas, Préstamos e Hipotecas | Cuccio & Co.",
+   "Qué cambia para usted cuando la Reserva Federal sube las tasas: tarjetas de crédito, préstamos de auto, ahorros e hipotecas, con ejemplos en dólares."),
+ "tax-dates-2027": ("fechas-de-impuestos-2027",
+   "Fechas de Impuestos 2027: Calendario del IRS y de Nueva Jersey | Cuccio & Co.",
+   "Todas las fechas límite de impuestos de 2027: W-2 y 1099, pagos trimestrales, la declaración de abril y las fechas de Nueva Jersey. Añádalas a su calendario."),
+ "stock-market-tracker": ("bolsa-de-valores-hoy",
+   "Bolsa de Valores Hoy en Vivo: S&P 500, Dow y Nasdaq | Cuccio & Co.",
+   "Cómo va la bolsa hoy, en vivo: S&P 500, Dow Jones, Nasdaq y las acciones que más se mueven, más su propia watchlist."),
+ "economic-calendar": ("calendario-economico-2027",
+   "Calendario Económico 2027: Reuniones de la Fed, Empleo, IPC y Feriados | Cuccio & Co.",
+   "Las fechas que mueven los mercados en 2027: reuniones de la Fed, el informe de empleo, la inflación (IPC) y los días que cierra la bolsa."),
+ "1099-nec-guide-2026": ("formulario-1099-nec-2026",
+   "Formulario 1099-NEC 2026: Quién lo Recibe, la Regla de $2,000 y la Fecha Límite | Cuccio & Co.",
+   "Guía del 1099-NEC para 2026 en español: a quién se le envía, el nuevo mínimo de $2,000, la fecha límite del 1 de febrero de 2027 y cómo prepararlo."),
+ "employee-or-contractor-new-jersey": ("empleado-o-contratista-nueva-jersey",
+   "¿Empleado o Contratista Independiente en Nueva Jersey? La Prueba ABC | Cuccio & Co.",
+   "Cómo saber si un trabajador es empleado o contratista independiente en Nueva Jersey: la prueba ABC explicada en palabras sencillas, con ejemplos."),
+ "how-to-pay-yourself-single-member-llc": ("como-pagarse-a-si-mismo-en-una-llc",
+   "¿Cómo Pagarse a Sí Mismo en una LLC de un Solo Dueño? | Cuccio & Co.",
+   "Cómo pagarse desde una LLC de un solo dueño: retiros del dueño, cuánto apartar para impuestos y cuándo conviene una S corp, en palabras sencillas."),
+ "what-is-a-profit-and-loss-statement": ("que-es-un-estado-de-ganancias-y-perdidas",
+   "¿Qué Es un Estado de Ganancias y Pérdidas (P&L)? Con Ejemplo | Cuccio & Co.",
+   "Qué es un estado de ganancias y pérdidas, cómo leerlo y un ejemplo mensual para un negocio pequeño, en palabras sencillas."),
+ "nj-minimum-wage-calculator": ("salario-minimo-nueva-jersey-2027",
+   "Salario Mínimo de Nueva Jersey 2027 ($16.48 por Hora): Calculadora | Cuccio & Co.",
+   "El salario mínimo de Nueva Jersey en 2027 es $16.48 la hora. Vea el pago por semana, por mes y por año, y las tarifas para cada tipo de trabajo."),
+ "nj-employee-cost-calculator": ("costo-de-un-empleado-nueva-jersey",
+   "Costo Real de un Empleado en Nueva Jersey (Calculadora 2027) | Cuccio & Co.",
+   "Cuánto cuesta de verdad un empleado en Nueva Jersey en 2027: sueldo, Seguro Social, Medicare, desempleo y otros costos del empleador, por hora y por año."),
+ "new-jersey-sales-tax-basics": ("impuesto-de-ventas-nueva-jersey",
+   "Impuesto de Ventas de Nueva Jersey (6.625%): Comida, Restaurantes y Servicios | Cuccio & Co.",
+   "Lo básico del impuesto de ventas de Nueva Jersey: qué lleva 6.625%, qué comida no paga, restaurantes, servicios y cómo cobrarlo bien."),
+ "tax-season": ("temporada-de-impuestos",
+   "Temporada de Impuestos: Prepárese para el 31 de Enero (W-2 y 1099-NEC) | Cuccio & Co.",
+   "Todo para la temporada de impuestos: W-2 y 1099-NEC antes del 31 de enero, fechas, listas y plantillas, en español e inglés."),
  "watch": ("en-vivo",
    "En Vivo: Noticias de Dinero y Mercados | Cuccio & Co.",
    "Cuccio & Co. en vivo: las noticias de negocios, mercados y dinero de la semana, y respuestas a sus preguntas. En YouTube y Twitch."),
@@ -85,11 +143,13 @@ PAGES = {
 
 
 BASE = "https://cuccioandco.com/"
-TODAY = "2026-12-06"
+TODAY = "2026-12-09"
 
 # Sample text inside a page's tool that the ES dictionary does not cover, per English slug
 EXTRA = {
     "tools": [('href="/2027-money-reset"', 'href="/es/reinicio-de-dinero-2027"'), ('href="/2027-paycheck-calculator"', 'href="/es/calculadora-de-sueldo-neto-2027"'), ('href="/retirement-calculator"', 'href="/es/calculadora-de-jubilacion"'), ('href="/holiday-gift-budget-calculator"', 'href="/es/calculadora-de-presupuesto-de-regalos"'), ('href="/net-worth-calculator"', 'href="/es/calculadora-de-patrimonio-neto"'), ('href="/cost-of-doing-business-calculator"', 'href="/es/calculadora-costo-de-hacer-negocio"')],
+    "templates": [('<img src="/img/start-2027.jpg"', '<img src="/img/start-2027-es.jpg"')],
+    "newsletter": [('placeholder="you@email.com"', 'placeholder="su@correo.com"')],
     "invoice-maker": [
         ('value="Your Business LLC"', 'value="Su Negocio LLC"'),
         ("123 Main St, Hackensack, NJ\nyou@email.com", "123 Main St, Hackensack, NJ\nsu@correo.com"),
@@ -211,7 +271,9 @@ def redirect_stub(url):
 
 
 if __name__ == "__main__":
-    done = [build(k) for k in PAGES]
+    # Optional English slugs: rebuild only those (scripts that rewrite an English page call this with their slug)
+    import sys
+    done = [build(k) for k in (sys.argv[1:] or PAGES) if k in PAGES]
     sm = open(R + "sitemap.xml", encoding="utf-8").read()
     for k in done:  # drop the old English-slug Spanish URLs
         if PAGES[k][0] != k:

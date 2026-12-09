@@ -7,9 +7,15 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 P = R + 'es/noticias.html'
 TOPIC = {'markets': 'Mercados', 'tax': 'Impuestos', 'money': 'Finanzas', 'people': 'Contratar'}
 
+# English slug -> Spanish URL slug, read from build_spanish_pages.py (pages with their own Spanish address)
+ES_SLUG = dict(re.findall(r'^ "([a-z0-9-]+)": \("([a-z0-9-]+)"', open(R + 'scripts/build_spanish_pages.py', encoding='utf-8').read(), re.M))
+def _es_url(path):  # /fed-tracker -> /es/tasas-de-interes-de-la-fed, else /page?lang=es
+    s = path.strip('/').removesuffix('.html')
+    return f'/es/{ES_SLUG[s]}' if s in ES_SLUG else f'{path}?lang=es'
+
 def _li(xs): return ''.join(f'<li>{x}</li>' for x in xs)
 def _es_links(t):  # keep readers in Spanish on bilingual pages
-    return re.sub(r'href="(/[^"#?]*)(#[^"]*)?"', lambda m: f'href="{m.group(1)}?lang=es{m.group(2) or ""}"' if not m.group(1).startswith('/es/') else m.group(0), t)
+    return re.sub(r'href="(/[^"#?]*)(#[^"]*)?"', lambda m: f'href="{_es_url(m.group(1))}{m.group(2) or ""}"' if not m.group(1).startswith('/es/') else m.group(0), t)
 
 def block(d):
     src = ' · '.join(f'<a href="{u}" rel="noopener" target="_blank">{html.escape(n)}</a>' for n, u in d['sources'])
@@ -35,7 +41,7 @@ def add_edition(d):
 def refresh_guides():
     a = open(R + 'article.js', encoding='utf-8').read()
     rows = re.findall(r'\["([^"]+)", "(\w+)", "[^"]*", "([^"]+)"\]', a)
-    items = ''.join(f'<li><a href="/{slug}?lang=es"><small>{TOPIC.get(tp, "Guía")}</small>{html.escape(es)}</a></li>'
+    items = ''.join(f'<li><a href="{_es_url("/" + slug)}"><small>{TOPIC.get(tp, "Guía")}</small>{html.escape(es)}</a></li>'
                     for slug, tp, es in rows[:12])
     s = open(P, encoding='utf-8').read()
     s = re.sub(r'<!--GUIAS-->.*?<!--/GUIAS-->', f'<!--GUIAS--><ul class="gl">{items}</ul><!--/GUIAS-->', s, flags=re.S)

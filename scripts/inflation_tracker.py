@@ -197,5 +197,11 @@ LD = {"@context": "https://schema.org", "@type": "WebPage", "name": "Inflation T
       "publisher": {"@type": "Organization", "name": "Cuccio & Co.", "logo": {"@type": "ImageObject", "url": "https://cuccioandco.com/img/logo.png"}}}
 tail = re.sub(r'const ES=\{.*?\};', lambda _: 'const ES=' + json.dumps(ES, ensure_ascii=False) + ';', tail, count=1, flags=re.S)
 out = head + '\n</head>\n<body>\n' + lines[i_body] + '\n' + main + '\n' + JS + '\n<script type="application/ld+json">' + json.dumps(LD, ensure_ascii=False) + '</script>\n' + tail
+if 'data-odds=' not in out: out = out.replace('<h2 data-t="h2a">', '<div data-odds="cpi,fed"></div>\n<h2 data-t="h2a">', 1)
+if 'odds.js' not in out: out = out.replace('<script src="/article.js', '<script src="/odds.js?v=1" defer></script>\n<script src="/article.js', 1)
 open(os.path.join(R, SLUG + '.html'), 'w').write(out)
 print('built', SLUG + '.html', YOY, len(out))
+
+# Keep the Spanish copy (/es/...) in step with this page
+import subprocess, sys as _sys
+subprocess.run([_sys.executable, os.path.join(R, 'scripts', 'build_spanish_pages.py'), SLUG], check=True)
