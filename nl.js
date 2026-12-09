@@ -114,6 +114,8 @@
     retire: ["Markets Move Your Retirement Number. Track Them Every Friday.", "Los Mercados Mueven Su Número de Jubilación. Sígalos Cada Viernes."],
     gift: ["Prices Move Your Gift Budget. Stay Ahead of Them.", "Los Precios Mueven Su Presupuesto de Regalos. Adelántese."],
     worth: ["Markets Move Your Net Worth. Know Why, Every Friday.", "Los Mercados Mueven Su Patrimonio. Sepa Por Qué, Cada Viernes."],
+    prices: ["Prices Move Every Month. See What Moved, Every Friday.", "Los Precios Cambian Cada Mes. Vea Qué Cambió, Cada Viernes."],
+    ask: ["Answers Run in the Friday Brief. Don't Miss Yours.", "Las Respuestas Salen en el Resumen del Viernes. No Se Pierda la Suya."],
     y2027: ["The 2027 Numbers Keep Changing. Get Every Update Friday.", "Las Cifras de 2027 Siguen Cambiando. Reciba Cada Novedad el Viernes."]
   };
   var map = { "mortgage-calculator": "mortgage", "calculadora-de-hipoteca": "mortgage", "loan-calculator": "loan", "calculadora-de-prestamos": "loan",
@@ -123,10 +125,11 @@
     "holiday-gift-budget-calculator": "gift", "calculadora-de-presupuesto-de-regalos": "gift", "net-worth-calculator": "worth", "calculadora-de-patrimonio-neto": "worth",
     "2027-money-reset": "y2027", "reinicio-de-dinero-2027": "y2027", "2027-401k-ira-limits": "y2027", "limites-401k-ira-2027": "y2027",
     "2027-tax-brackets": "y2027", "tramos-de-impuestos-2027": "y2027", "2027-social-security-changes": "y2027", "cambios-seguro-social-2027": "y2027",
-    "2027-goal-planner": "y2027", "planificador-de-metas-2027": "y2027", "tax-dates-2027": "y2027" };
+    "2027-goal-planner": "y2027", "planificador-de-metas-2027": "y2027", "tax-dates-2027": "y2027",
+    "grocery-prices": "prices", "precios-de-comida-y-gasolina": "prices", "ask-nick": "ask", "preguntele-a-nick": "ask" };
   // a page can ask for its own headline with <div data-nl="key"> (key in H), e.g. the money quiz
   var spotKey = (main.querySelector("[data-nl]") || {}).getAttribute ? main.querySelector("[data-nl]").getAttribute("data-nl") : "";
-  var head = (calc && H[map[slug]]) || (map[slug] === "y2027" && H.y2027) || (spotKey && H[spotKey]) || ["What Moved Your Money This Week", "Lo Que Movió Su Dinero Esta Semana"];
+  var head = H[map[slug]] || (spotKey && H[spotKey]) || ["What Moved Your Money This Week", "Lo Que Movió Su Dinero Esta Semana"];
   var s = document.createElement("section");
   s.className = "nlx";
   s.id = "newsletter";
