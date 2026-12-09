@@ -1,0 +1,98 @@
+/* Cuccio & Co. short videos on the site.
+   Add a new video: put one line at the TOP of V. Fields:
+     en / es  = YouTube IDs (either can be empty), t = [English title, Spanish title],
+     at = publish time in UTC (ISO) of the English one (or the only one); ae = the Spanish one's, if later.
+          A video stays hidden on the site until it is public,
+     p  = page paths that show it (no .html). Every video also shows on /videos.
+   Players are click-to-load: only a thumbnail loads until someone taps play
+   (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
+(function () {
+  var V = [
+    {en:'YUMWLDISpn0', es:'LFulFDhbnfk', t:['Stocks closed higher today (Dec. 8)','La bolsa cerró al alza hoy (8 dic.)'], at:'2026-12-09T01:00:00Z', p:['/stock-market-tracker','/market-recap','/morning-brief']},
+    {en:'', es:'HzCfwwRyNhs', t:['When will your 2027 tax refund arrive?','¿Cuándo llega su reembolso de impuestos en 2027?'], at:'2026-12-10T15:00:00Z', p:['/when-will-i-get-my-tax-refund-2027']},
+    {en:'hLMTHsSIdF8', es:'p-KMttFXuXk', t:['$5,000 credit card: $200 vs $300 a month','Tarjeta de $5,000: ¿$200 o $300 al mes?'], at:'2026-12-17T00:00:00Z', ae:'2026-12-19T00:00:00Z', p:['/how-long-to-pay-off-5000-credit-card','/es/cuanto-tiempo-para-pagar-5000-de-tarjeta','/debt-payoff-calculator']},
+    {en:'RbmTMoZ-CdQ', es:'', t:['Self-employed in NJ: $4,000 profit, set aside about $922 a month',''], at:'2026-12-18T00:00:00Z', p:['/tax-calculator']},
+    {en:'MeJDjjgwi6E', es:'', t:['Why I started Cuccio & Co.',''], at:'2026-12-16T00:00:00Z', p:['/founder']},
+    {en:'Cm2YTuYJ4UY', es:'', t:['Compound interest in one sentence',''], at:'2026-12-15T00:00:00Z', p:['/compound-interest-calculator']},
+    {en:'K9n_OxbBFZg', es:'', t:['Look at the total loan cost',''], at:'2026-12-14T00:00:00Z', p:['/loan-calculator']},
+    {en:'n-KlULnKJYE', es:'', t:['Sunday Funday: $1 million or a doubling penny?',''], at:'2026-12-13T22:00:00Z', p:[]},
+    {en:'MzI12q-n1hw', es:'', t:['A 5-minute subscription check',''], at:'2026-12-13T00:00:00Z', p:['/budget-calculator']},
+    {en:'Wi9Xz_RP1qc', es:'', t:['Know your real mortgage payment',''], at:'2026-12-12T00:00:00Z', p:['/mortgage-calculator']},
+    {en:'LNljujHvU6M', es:'', t:['Why paying the minimum costs you',''], at:'2026-12-11T00:00:00Z', p:['/debt-payoff-calculator']},
+    {en:'UAvrgH6oU38', es:'', t:['Pay yourself first, explained',''], at:'2026-12-10T00:00:00Z', p:['/how-much-to-save-from-each-paycheck','/budget-calculator']},
+    {en:'SwoSCEatir0', es:'bamvGdlf3DQ', t:['What does an employee really cost in NJ? (2027)','¿Cuánto cuesta de verdad un empleado en NJ? (2027)'], at:'2026-12-11T05:00:00Z', ae:'2026-12-15T05:00:00Z', p:['/nj-employee-cost-calculator']},
+    {en:'FWrFEPrNSEM', es:'X0BfrA2W8GI', t:['Close out 2026: year-end checklist','Lista de fin de año 2026 para negocios'], at:'2026-12-07T00:00:00Z', ae:'2026-12-12T05:00:00Z', p:['/year-end-checklist']},
+    {en:'JJgHzk8oSAI', es:'', t:['$2 a day = $730 a year','' ], at:'2026-12-08T22:00:00Z', p:['/how-much-to-save-from-each-paycheck']},
+    {en:'9VMW7A7p9Tk', es:'rlyWHbkUkNA', t:['Buy the Dip, Ep. 1: the S&P 500 fell 1%. Now what?','Compre en la Caída, Ep. 1: el S&P 500 bajó 1%. ¿Y ahora?'], at:'2026-12-08T01:00:00Z', p:['/buy-the-dip']},
+    {en:'LhiNBk-K0zE', es:'', t:['Money Monday: your week ahead (Fed week)',''], at:'2026-12-07T22:00:00Z', p:[]},
+    {en:'qcnUW_2NNoY', es:'', t:['The week ahead: a Fed decision, then November inflation',''], at:'2026-12-07T12:00:00Z', p:['/fed-tracker']},
+    {en:'3z1ByGgzNbs', es:'36hRYnKmocY', t:['What will this loan cost each month?','¿Cuánto le costará este préstamo al mes?'], at:'2026-12-07T00:00:00Z', ae:'2026-12-08T00:00:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos']},
+    {en:'Ujvu1w7z4DM', es:'BxaLeGKAhrM', t:['How much can saving every month grow?','¿Cuánto puede crecer ahorrar cada mes?'], at:'2026-12-07T00:00:00Z', ae:'2026-12-09T00:00:00Z', p:['/compound-interest-calculator','/es/calculadora-de-interes-compuesto']},
+    {en:'6c18TrXpJjc', es:'wQm4DVf6Hi4', t:['NJ minimum wage 2027: what the raise costs you','Salario mínimo de NJ 2027: $16.48'], at:'2026-12-08T12:00:00Z', p:['/nj-minimum-wage-calculator']},
+    {en:'_ux-re2-0pE', es:'Lp3opn35bSk', t:['2027 tax dates for NJ business owners','Fechas de impuestos 2027 para su negocio'], at:'2026-12-05T12:00:00Z', p:['/tax-dates-2027']},
+    {en:'Pl5ZXF1PEC8', es:'', t:['4 Excel templates for business math',''], at:'2026-12-02T12:00:00Z', p:['/templates']}
+  ];
+  var now = Date.now();
+  V.forEach(function (v) {
+    var esAt = v.ae || v.at;
+    if (v.en && Date.parse(v.at) > now) v.en = '';
+    if (v.es && Date.parse(esAt) > now) v.es = '';
+  });
+  var live = V.filter(function (v) { return v.en || v.es; });
+  var path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  var forceEs = path.indexOf('/es/') === 0;
+  function lang() { return forceEs || (document.documentElement.lang || 'en').slice(0, 2) === 'es' ? 'es' : 'en'; }
+  function pick(v) {
+    var es = lang() === 'es';
+    if (es && v.es) return {id: v.es, t: v.t[1] || v.t[0]};
+    if (!es && v.en) return {id: v.en, t: v.t[0]};
+    var id = v.en || v.es; return {id: id, t: id === v.es ? (v.t[1] || v.t[0]) : v.t[0]};
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  var css = '.ccv{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,220px));gap:16px;margin:12px 0 6px}' +
+    '.ccv figure{margin:0}.ccv .pl{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:14px;overflow:hidden;background:#0d3f29;cursor:pointer}' +
+    '.ccv .pl img{width:100%;height:100%;object-fit:cover;display:block}.ccv .pl span{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:#c8102e;box-shadow:0 4px 14px rgba(0,0,0,.35)}' +
+    '.ccv .pl span:after{content:"";position:absolute;left:25px;top:19px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}' +
+    '.ccv iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:14px;display:block}.ccv figcaption{font-size:15px;line-height:1.35;margin-top:8px}' +
+    '.ccvsec{margin:28px 0}.ccvsec h2{margin-bottom:4px}.ccvsec .ccvn{font-size:14px;opacity:.75}';
+  function card(v) {
+    var c = pick(v), f = document.createElement('figure');
+    f.innerHTML = '<button type="button" class="pl" aria-label="' + esc((lang() === 'es' ? 'Ver: ' : 'Play: ') + c.t) + '"><img loading="lazy" alt="" onerror="this.remove()" src="https://i.ytimg.com/vi/' + c.id + '/hqdefault.jpg"><span></span></button><figcaption>' + esc(c.t) + '</figcaption>';
+    f.querySelector('button').onclick = function () {
+      var i = document.createElement('iframe');
+      i.src = 'https://www.youtube-nocookie.com/embed/' + c.id + '?autoplay=1&rel=0&playsinline=1';
+      i.title = c.t; i.allow = 'autoplay; encrypted-media; picture-in-picture'; i.allowFullscreen = true;
+      this.replaceWith(i);
+      try { if (window.gtag) gtag('event', 'video_play', {video_id: c.id, page_path: path}); } catch (e) {}
+    };
+    return f;
+  }
+  function render(box, list) { box.innerHTML = ''; list.forEach(function (v) { box.appendChild(card(v)); }); }
+  function setup() {
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var hub = document.getElementById('vidhub'), box, list, sec;
+    if (hub) {
+      list = live; box = hub; box.className = 'ccv';
+      var empty = document.getElementById('empty'); if (empty && list.length) empty.style.display = 'none';
+    } else {
+      list = live.filter(function (v) { return v.p.indexOf(path) > -1; });
+      if (!list.length) return;
+      sec = document.createElement('section'); sec.className = 'ccvsec';
+      sec.innerHTML = '<h2></h2><p class="ccvn"></p><div class="ccv"></div>';
+      box = sec.querySelector('.ccv');
+      var slot = document.getElementById('vidslot'), main = document.querySelector('main');
+      if (slot) slot.appendChild(sec); else if (main) main.appendChild(sec); else return;
+    }
+    function paint() {
+      if (sec) {
+        var es = lang() === 'es';
+        sec.querySelector('h2').textContent = es ? (list.length > 1 ? 'Videos de 1 minuto' : 'Video de 1 minuto') : (list.length > 1 ? 'Watch: 1-minute videos' : 'Watch the 1-minute video');
+        sec.querySelector('.ccvn').innerHTML = es ? 'Más en <a href="/videos">Videos</a>. Información general, no es asesoría.' : 'More on our <a href="/videos">Videos</a> page. General information, not advice.';
+      }
+      render(box, list);
+    }
+    paint();
+    new MutationObserver(function () { if (!box.querySelector('iframe')) paint(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
+})();
