@@ -8,6 +8,7 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'F3R67_Er3zg', es:'', t:['Washy Wednesday: 3-step midweek money reset','Washy Wednesday: reinicio de dinero a mitad de semana'], at:'2026-12-09T22:00:00Z', p:['/budget-calculator']},
     {en:'YUMWLDISpn0', es:'LFulFDhbnfk', t:['Stocks closed higher today (Dec. 8)','La bolsa cerró al alza hoy (8 dic.)'], at:'2026-12-09T01:00:00Z', p:['/stock-market-tracker','/market-recap','/morning-brief']},
     {en:'', es:'HzCfwwRyNhs', t:['When will your 2027 tax refund arrive?','¿Cuándo llega su reembolso de impuestos en 2027?'], at:'2026-12-10T15:00:00Z', p:['/when-will-i-get-my-tax-refund-2027']},
     {en:'', es:'p5bmIZE0cp4', t:['Reset your money for 2027: 5 steps','Reinicie su dinero en 2027: 5 pasos'], at:'2026-12-11T15:00:00Z', p:['/new-year-money-reset-5-steps']},
