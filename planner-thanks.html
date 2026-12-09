@@ -33,6 +33,7 @@ p{color:var(--soft)}
   <h1 data-t="h">Thanks! Your planner is ready.</h1>
   <p data-t="p">Your download should start on its own. If it doesn't, click the button below.</p>
   <a class="btn" href="/Cuccio-Cash-Flow-Planner.xlsx" download data-t="dl">Download the planner (Excel)</a>
+<p data-t="xb" style="font-size:16px">New to Excel? Type in the yellow cells, then save. <a href="/excel-for-beginners">Five-minute guide</a>.</p>
   <div class="box">
     <p data-t="t1"><b>Want the full set?</b></p>
     <p data-t="t2">The Business Money Kit: 6 Excel tools for any business (income and expenses, invoices, pricing, budget, cash flow and taxes). $29.</p>
@@ -56,7 +57,7 @@ s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return
  if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
 </footer>
 <script>
-const ES={t1:"<b>¿Quiere el juego completo?</b>",t2:"El kit de dinero para negocios: 6 herramientas de Excel para cualquier negocio (ingresos y gastos, facturas, precios, presupuesto, flujo de caja e impuestos). En su idioma, $29.",tb:"Ver las plantillas",h:"¡Gracias! Su planificador está listo.",p:"La descarga debería empezar sola. Si no, haga clic en el botón de abajo.",dl:"Descargar el planificador (Excel)",b1:"<b>¿Cómo están sus cuentas?</b>",b2:"Haga el chequeo de 2 minutos o vea nuestras herramientas.",cal:"Ver las Plantillas",chk:"Haga el chequeo de sus cuentas"};
+const ES={xb:"¿Nuevo en Excel? Escriba en las celdas amarillas y guarde. <a href=\"/es/excel-para-principiantes\">Guía de cinco minutos</a>.",t1:"<b>¿Quiere el juego completo?</b>",t2:"El kit de dinero para negocios: 6 herramientas de Excel para cualquier negocio (ingresos y gastos, facturas, precios, presupuesto, flujo de caja e impuestos). En su idioma, $29.",tb:"Ver las plantillas",h:"¡Gracias! Su planificador está listo.",p:"La descarga debería empezar sola. Si no, haga clic en el botón de abajo.",dl:"Descargar el planificador (Excel)",b1:"<b>¿Cómo están sus cuentas?</b>",b2:"Haga el chequeo de 2 minutos o vea nuestras herramientas.",cal:"Ver las Plantillas",chk:"Haga el chequeo de sus cuentas"};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=(l==='es'?ES:EN)[e.dataset.t]);document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=((x=>/^(en|es)$/.test(x||'')?x:'')(new URLSearchParams(location.search).get('lang')))||localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
