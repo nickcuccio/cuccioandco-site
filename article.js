@@ -10,6 +10,7 @@
     ["the-math-behind-your-money", "money", "The Math Behind Your Money", "Las Matemáticas Detrás de su Dinero"],
     ["2026-year-in-money", "markets", "2026: The Year in Money", "2026: El Año en Dinero"],
     ["market-week-2026-12-04", "markets", "Stocks Finish Flat After a Friday AI Sell-Off as Hiring Stalls", "Las Acciones Terminan Planas Tras la Caída de la IA del Viernes y el Empleo se Frena"],
+    ["fed-decision-december-2026", "markets", "The Fed Raised Rates to 4%–4.25%. Here's What Changes for Your Money", "La Fed Subió las Tasas a 4%–4.25%. Esto Es lo que Cambia en su Dinero"],
     ["what-a-fed-rate-hike-means-for-you", "markets", "What a Fed Rate Hike Means for You", "¿Qué Pasa Cuando la Fed Sube las Tasas de Interés?"],
     ["economic-calendar", "markets", "Economic Calendar 2027: Fed Meetings, Jobs Report, Inflation and Market Holidays", "Calendario Económico 2027: Fed, Empleo, Inflación y Feriados del Mercado"],
     ["1099-nec-guide-2026", "tax", "1099-NEC for 2026: Who Gets One, the New $2,000 Rule and the Deadline", "1099-NEC para 2026: Quién lo Recibe, la Nueva Regla de $2,000 y la Fecha Límite"],
