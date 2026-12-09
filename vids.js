@@ -10,6 +10,8 @@
   var V = [
     {en:'YUMWLDISpn0', es:'LFulFDhbnfk', t:['Stocks closed higher today (Dec. 8)','La bolsa cerró al alza hoy (8 dic.)'], at:'2026-12-09T01:00:00Z', p:['/stock-market-tracker','/market-recap','/morning-brief']},
     {en:'', es:'HzCfwwRyNhs', t:['When will your 2027 tax refund arrive?','¿Cuándo llega su reembolso de impuestos en 2027?'], at:'2026-12-10T15:00:00Z', p:['/when-will-i-get-my-tax-refund-2027']},
+    {en:'', es:'p5bmIZE0cp4', t:['Reset your money for 2027: 5 steps','Reinicie su dinero en 2027: 5 pasos'], at:'2026-12-11T15:00:00Z', p:['/new-year-money-reset-5-steps']},
+    {en:'', es:'0MXccuwStNY', t:['How much to save from each paycheck','¿Cuánto ahorrar de cada cheque?'], at:'2026-12-12T15:00:00Z', p:['/how-much-to-save-from-each-paycheck']},
     {en:'hLMTHsSIdF8', es:'p-KMttFXuXk', t:['$5,000 credit card: $200 vs $300 a month','Tarjeta de $5,000: ¿$200 o $300 al mes?'], at:'2026-12-17T00:00:00Z', ae:'2026-12-19T00:00:00Z', p:['/how-long-to-pay-off-5000-credit-card','/es/cuanto-tiempo-para-pagar-5000-de-tarjeta','/debt-payoff-calculator']},
     {en:'RbmTMoZ-CdQ', es:'', t:['Self-employed in NJ: $4,000 profit, set aside about $922 a month',''], at:'2026-12-18T00:00:00Z', p:['/tax-calculator']},
     {en:'MeJDjjgwi6E', es:'', t:['Why I started Cuccio & Co.',''], at:'2026-12-16T00:00:00Z', p:['/founder']},
