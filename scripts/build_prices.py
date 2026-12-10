@@ -230,6 +230,7 @@ new MutationObserver(run).observe(document.documentElement,{attributes:true,attr
 es_js = "<script>\nconst ES=%s;\n" % json.dumps(ES, ensure_ascii=False)
 foot = re.sub(r"<script>\nconst ES=\{.*?\};\n", lambda m: es_js, foot, count=1, flags=re.S)
 out = head + main + BASKET_JS + foot
+if 'vids.js' not in out: out = out.replace('</body>', '<script src="/vids.js?v=1" defer></script>\n</body>', 1)
 open(R + SLUG + ".html", "w", encoding="utf-8").write(out)
 
 # homepage teaser line (between markers) and sitemap

@@ -8,6 +8,9 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'hPBBQ-A2yYA', es:'', t:['My $1,500 a year money habit','Mi hábito de dinero de $1,500 al año'], at:'2026-12-13T17:30:00Z', p:['/ask-nick','/es/preguntele-a-nick']},
+    {en:'TewzwL_hxnc', es:'', t:['Gas $3.95, eggs $2.30: what things cost now','Gasolina $3.95, huevos $2.30: lo que cuestan las cosas'], at:'2026-12-12T17:30:00Z', p:['/grocery-prices','/es/precios-de-comida-y-gasolina']},
+    {en:'ObQAK0fHL-Y', es:'', t:['Inflation is 3.7%: November in 30 seconds','La inflación es 3.7%: noviembre en 30 segundos'], at:'2026-12-10T14:12:00Z', p:['/inflation-tracker','/es/inflacion-en-estados-unidos']},
     {en:'tAYi-BRPd3w', es:'U2NKwXt02IM', t:['Ask Nick #1: my favorite money habit','Pregúntele a Nick #1: mi hábito de dinero favorito'], at:'2026-12-10T13:10:00Z', p:['/ask-nick','/es/preguntele-a-nick']},
     {en:'6R4eb_FQo_w', es:'h5mTVSNHH8A', t:['The Fed raised rates to 4%–4.25%: what it means for your money','La Fed subió las tasas a 4%–4.25%: qué significa para su dinero'], at:'2026-12-09T19:15:00Z', p:['/fed-decision-december-2026','/es/decision-de-la-fed-diciembre-2026','/fed-tracker']},
     {en:'F3R67_Er3zg', es:'', t:['Washy Wednesday: 3-step midweek money reset','Washy Wednesday: reinicio de dinero a mitad de semana'], at:'2026-12-09T22:00:00Z', p:['/budget-calculator']},
