@@ -9,6 +9,7 @@ MONTHLY REFRESH (after each CPI release, 8:30 a.m. ET; dates in economic-calenda
    (keep jan20 values from the old file; m = monthly values from Jan 2024 on, oldest first, null where BLS shows "-")
 2. Paste the new "m" arrays into scripts/prices/bls.json and set "next" to the next CPI date [iso, EN, ES].
 3. python3 scripts/build_prices.py   (rebuilds both pages, the homepage teaser line and the sitemap date)
+4. Same day: refresh NJ gas too (scripts/build_nj_gas.py docstring).
 Numbers only, no advice. The Sep 2025 fallback note covers BLS's missing Oct 2025 (shutdown)."""
 import json, os, re, html, subprocess, sys, datetime
 
