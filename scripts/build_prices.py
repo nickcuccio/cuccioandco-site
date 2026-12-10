@@ -168,14 +168,14 @@ ES["fbn"] = fbn_es
 w_en = [
     "<b>Gas:</b> A 40-gallon month of regular gas costs %s now, against %s a year ago. Plan it with the <a href=\"/budget-calculator\">budget calculator</a>." % (
         "$%.0f" % (gas["now"] * 40), "$%.0f" % (gas["ya"] * 40)),
-    "<b>Groceries:</b> %d of %d foods here cost more than a year ago. Since 2020 the average one is up %s. The full picture is in the <a href=\"/inflation-tracker\">inflation tracker</a>." % (
+    "<b>Groceries:</b> %d of %d foods here cost more than a year ago. Since 2020 the average one is up %s. The full picture is in the <a href=\"/inflation-tracker\">inflation tracker</a>. Hosting? See <a href=\"/how-much-does-christmas-dinner-cost-2026\">what Christmas dinner costs</a>." % (
         n_up, len(food), pct(avg20)),
     "<b>Pay:</b> If your pay rose less than your basket since 2020, you can buy less with it. See what you take home with the <a href=\"/2027-paycheck-calculator\">2027 paycheck calculator</a>.",
 ]
 w_es = [
     "<b>Gasolina:</b> Un mes de 40 galones de gasolina regular cuesta %s hoy, frente a %s hace un año. Planéelo con la <a href=\"/budget-calculator\">calculadora de presupuesto</a>." % (
         "$%.0f" % (gas["now"] * 40), "$%.0f" % (gas["ya"] * 40)),
-    "<b>Comida:</b> %d de %d alimentos aquí cuestan más que hace un año. Desde 2020 el promedio subió %s. El cuadro completo está en el <a href=\"/inflation-tracker\">rastreador de inflación</a>." % (
+    "<b>Comida:</b> %d de %d alimentos aquí cuestan más que hace un año. Desde 2020 el promedio subió %s. El cuadro completo está en el <a href=\"/inflation-tracker\">rastreador de inflación</a>. ¿Va a recibir invitados? Vea <a href=\"/es/cuanto-cuesta-la-cena-de-navidad-2026\">cuánto cuesta la cena de Navidad</a>." % (
         n_up, len(food), pct(avg20)),
     "<b>Sueldo:</b> Si su pago subió menos que su canasta desde 2020, ahora compra menos con él. Vea lo que recibe con la <a href=\"/2027-paycheck-calculator\">calculadora de sueldo neto 2027</a>.",
 ]
