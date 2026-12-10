@@ -67,7 +67,7 @@ main = "<main>" + CSS + """
 </form>
 <div class="done" id="adone" hidden><h2>%s</h2><p>%s</p><a class="btn" href="/newsletter">%s</a></div>
 <section class="ans" id="answers"><h2>%s</h2>
-<article class="qa" id="favorite-money-habit"><p class="qd">%s</p><h3>%s</h3><blockquote>%s</blockquote><p>%s</p><p class="src">%s</p></article></section>
+<article class="qa" id="favorite-money-habit"><p class="qd">%s</p><h3>%s</h3><blockquote>%s</blockquote><p>%s</p><p class="src">%s</p><div id="vidslot"></div></article></section>
 <h2>%s</h2>
 <ol class="steps"><li>%s</li><li>%s</li><li>%s</li></ol>
 <p class="src">%s</p>
@@ -122,6 +122,6 @@ try{window.gtag&&gtag('event','ask_question',{topic:g('at'),lang:lang})}catch(x)
 es_js = "<script>\nconst ES=%s;\n" % json.dumps(ES, ensure_ascii=False)
 foot = re.sub(r"<script>\nconst ES=\{.*?\};\n", lambda m: es_js, foot, count=1, flags=re.S)
 # JS needs ES, which is declared in foot: put the form script after it
-foot = foot.replace("</body>", JS + "</body>", 1)
+foot = foot.replace("</body>", JS + '<script src="/vids.js?v=1" defer></script>\n</body>', 1)
 open(R + SLUG + ".html", "w", encoding="utf-8").write(head + main + foot)
 print("ok")
