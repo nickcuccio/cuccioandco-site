@@ -41,6 +41,7 @@ CSS = """<style>
 .done{background:var(--green2);border-radius:14px;padding:22px;margin:22px 0}.done h2{margin-top:0}
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.steps li{border-top:3px solid var(--green);padding-top:8px}.steps b{display:block}@media(max-width:560px){.steps{grid-template-columns:1fr}}
 .src{font-size:14px;color:var(--soft)}
+.qa{border-left:4px solid #c8102e;padding:4px 0 4px 16px;margin:14px 0 24px}.qa h3{margin:4px 0 8px;font-size:21px}.qa .qd{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0}.qa blockquote{margin:0 0 10px;font-size:19px;line-height:1.5}.qa cite{font-style:normal;font-weight:700;white-space:nowrap}
 </style>"""
 
 topics_en = ["Budget", "Debt", "Saving", "Taxes", "Prices", "The Fed", "Markets", "Business", "Other"]
@@ -65,6 +66,8 @@ main = "<main>" + CSS + """
 <p class="err" id="aerr" role="alert"></p>
 </form>
 <div class="done" id="adone" hidden><h2>%s</h2><p>%s</p><a class="btn" href="/newsletter">%s</a></div>
+<section class="ans" id="answers"><h2>%s</h2>
+<article class="qa" id="favorite-money-habit"><p class="qd">%s</p><h3>%s</h3><blockquote>%s</blockquote><p>%s</p><p class="src">%s</p></article></section>
 <h2>%s</h2>
 <ol class="steps"><li>%s</li><li>%s</li><li>%s</li></ol>
 <p class="src">%s</p>
@@ -83,6 +86,15 @@ main = "<main>" + CSS + """
     T("dp", "Answers run in the Weekly Money Brief every Friday. Get it in your inbox so you don't miss yours.",
       "Las respuestas salen en el Resumen Semanal de Dinero cada viernes. Recíbalo en su correo para no perderse la suya."),
     T("db", "Get the Money Brief", "Reciba el Resumen"),
+    T("ah", "Answered", "Respondidas"),
+    T("a1d", "Dec. 10, 2026 · Ask Nick #1", "10 de dic. de 2026 · Pregúntele a Nick #1"),
+    T("a1q", "What's your favorite money habit?", "¿Cuál es su hábito de dinero favorito?"),
+    T("a1a", "\u201cMy favorite money habit is skipping out on a bacon, egg and cheese in the morning. With inflation rising, it's no surprise that the cost of sandwiches is rising in the country. Stick to a coffee. It will do you right.\u201d <cite>— Nick</cite>",
+      "\u201cMi hábito de dinero favorito es saltarme el sándwich de tocino, huevo y queso en la mañana. Con la inflación subiendo, no sorprende que el precio de los sándwiches esté subiendo en todo el país. Quédese con un café. Le hará bien.\u201d <cite>— Nick</cite>"),
+    T("a1n", "<b>The numbers:</b> prices at restaurants and delis were up 4.0% in October 2026 from a year earlier. If your sandwich costs $6, skipping it on workdays keeps about $1,500 a year in your pocket ($6 × 5 days × 50 weeks). See what eggs, coffee and more cost now on <a href=\"/grocery-prices\">What Things Cost</a>.",
+      "<b>Las cifras:</b> los precios en restaurantes y delis subieron 4.0% en octubre de 2026 frente a un año antes. Si su sándwich cuesta $6, saltárselo los días de trabajo le deja unos $1,500 al año en el bolsillo ($6 × 5 días × 50 semanas). Vea cuánto cuestan hoy los huevos, el café y más en <a href=\"/es/precios-de-comida-y-gasolina\">Lo Que Cuestan las Cosas</a>."),
+    T("a1s", "Source: <a href=\"https://www.ers.usda.gov/data-products/food-price-outlook/summary-findings\" target=\"_blank\" rel=\"noopener\">USDA Food Price Outlook</a> (October 2026 compared with September 2025, since October 2025 data were not collected).",
+      "Fuente: <a href=\"https://www.ers.usda.gov/data-products/food-price-outlook/summary-findings\" target=\"_blank\" rel=\"noopener\">USDA Food Price Outlook</a> (octubre de 2026 frente a septiembre de 2025, porque no se recolectaron datos de octubre de 2025)."),
     T("h2a", "How It Works", "Cómo Funciona"),
     T("s1", "<b>1. You ask</b>One question, any money topic.", "<b>1. Usted pregunta</b>Una pregunta, cualquier tema de dinero."),
     T("s2", "<b>2. Nick picks</b>The questions most people share go first.", "<b>2. Nick escoge</b>Primero van las preguntas que más gente comparte."),
