@@ -11,6 +11,7 @@
     ["the-math-behind-your-money", "money", "The Math Behind Your Money", "Las Matemáticas Detrás de su Dinero"],
     ["2026-year-in-money", "markets", "2026: The Year in Money", "2026: El Año en Dinero"],
     ["market-week-2026-12-04", "markets", "Stocks Finish Flat After a Friday AI Sell-Off as Hiring Stalls", "Las Acciones Terminan Planas Tras la Caída de la IA del Viernes y el Empleo se Frena"],
+    ["three-kings-day-2027", "money", "Three Kings Day 2027: Date and How Much to Spend", "Día de Reyes 2027: Fecha y Cuánto Gastar"],
     ["how-much-to-spend-on-christmas-per-person", "money", "How Much to Spend on Christmas, Per Person", "¿Cuánto Gastar en Navidad? Regalos por Persona"],
     ["how-much-does-christmas-dinner-cost-2026", "money", "How Much Does Christmas Dinner Cost in 2026?", "¿Cuánto Cuesta la Cena de Navidad en 2026?"],
     ["inflation-report-november-2026", "markets", "What Today's Inflation Report Means for Your Money", "Qué Significa el Informe de Inflación de Hoy para su Dinero"],
