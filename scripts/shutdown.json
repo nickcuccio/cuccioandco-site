@@ -1,0 +1,50 @@
+{
+ "_doc": "Shutdown Watch data. Edit, then: python3 scripts/build_shutdown.py (rebuilds /shutdown-watch + /es/cierre-del-gobierno, homepage line). state: pending | passed | shutdown | ended. Newest timeline item first. Keep it neutral: what happened, who voted, what it means for money. Cite a source for every item.",
+ "state": "pending",
+ "deadline": "2026-12-12T05:00:00Z",
+ "updated": [
+  "Dec. 10, 2026, 9:00 AM ET",
+  "10 de dic. de 2026, 9:00 a.m. ET"
+ ],
+ "headline": [
+  "The House passed a stopgap. The Senate has not voted on it yet.",
+  "La Cámara aprobó una medida temporal. El Senado aún no la ha votado."
+ ],
+ "home": [
+  "Shutdown Watch: Funding runs out Friday midnight · What it means for your money →",
+  "Cierre del gobierno: los fondos se acaban el viernes a medianoche · Qué significa para su dinero →"
+ ],
+ "timeline": [
+  {
+   "d": [
+    "Fri, Dec 11, 11:59 PM ET",
+    "Vie, 11 dic, 11:59 p.m. ET"
+   ],
+   "en": "Current funding runs out. If no bill is signed, agencies start shutting down on Saturday, Dec 12.",
+   "es": "Se acaban los fondos actuales. Si no se firma una ley, las agencias empiezan a cerrar el sábado 12 de diciembre.",
+   "src": "https://www.npr.org/2026/12/09/nx-s1-6070659/government-funding-congress-shutdown",
+   "sn": "NPR",
+   "next": true
+  },
+  {
+   "d": [
+    "Wed, Dec 9",
+    "Mié, 9 dic"
+   ],
+   "en": "The House passes a stopgap, 344–74 (183 Republicans, 160 Democrats and 1 independent for; 24 Republicans and 50 Democrats against). It keeps most programs at current levels through March 19, 2027, and gives full-year funding to veterans' programs, military construction, Congress and some public health programs.",
+   "es": "La Cámara aprueba una medida temporal, 344 a 74 (a favor 183 republicanos, 160 demócratas y 1 independiente; en contra 24 republicanos y 50 demócratas). Mantiene la mayoría de los programas con los fondos actuales hasta el 19 de marzo de 2027 y da fondos de todo el año a los programas de veteranos, construcción militar, el Congreso y algunos programas de salud pública.",
+   "src": "https://www.govexec.com/management/2026/12/house-passes-stopgap-spending-bill-avert-government-shutdown/417676/",
+   "sn": "Government Executive"
+  },
+  {
+   "d": [
+    "Earlier this week",
+    "A principios de semana"
+   ],
+   "en": "A larger Senate package (stopgap plus the defense bill, a five-year farm bill and a surveillance law extension) fails a procedural vote, 45–50. Reports say the likeliest path now is the Senate taking up the House bill.",
+   "es": "Un paquete más grande del Senado (medida temporal más la ley de defensa, una ley agrícola de cinco años y la extensión de una ley de vigilancia) no pasa una votación de procedimiento, 45 a 50. Según los reportes, lo más probable ahora es que el Senado vote la ley de la Cámara.",
+   "src": "https://www.cnbc.com/2026/12/09/house-senate-government-shutdown.html",
+   "sn": "CNBC"
+  }
+ ]
+}
