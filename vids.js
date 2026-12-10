@@ -8,6 +8,7 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'tAYi-BRPd3w', es:'U2NKwXt02IM', t:['Ask Nick #1: my favorite money habit','Pregúntele a Nick #1: mi hábito de dinero favorito'], at:'2026-12-10T13:10:00Z', p:['/ask-nick','/es/preguntele-a-nick']},
     {en:'6R4eb_FQo_w', es:'h5mTVSNHH8A', t:['The Fed raised rates to 4%–4.25%: what it means for your money','La Fed subió las tasas a 4%–4.25%: qué significa para su dinero'], at:'2026-12-09T19:15:00Z', p:['/fed-decision-december-2026','/es/decision-de-la-fed-diciembre-2026','/fed-tracker']},
     {en:'F3R67_Er3zg', es:'', t:['Washy Wednesday: 3-step midweek money reset','Washy Wednesday: reinicio de dinero a mitad de semana'], at:'2026-12-09T22:00:00Z', p:['/budget-calculator']},
     {en:'YUMWLDISpn0', es:'LFulFDhbnfk', t:['Stocks closed higher today (Dec. 8)','La bolsa cerró al alza hoy (8 dic.)'], at:'2026-12-09T01:00:00Z', p:['/stock-market-tracker','/market-recap','/morning-brief']},
