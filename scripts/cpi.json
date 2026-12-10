@@ -1,21 +1,22 @@
 {
   "_doc": "Inflation tracker data. After each CPI release (8:30 a.m. ET, dates in 'releases'): add the new month to 'months' as [\"YYYY-MM\", 12-month % or null], rewrite 'latest' (EN + ES, numbers from the BLS release), refresh 'cats' if BLS gives new 12-month category changes, set 'checked'/'checked_es', then run: python3 scripts/inflation_tracker.py. If the headline 12-month rate changed, also update the homepage link text in index.html (data-k lm2, EN + ES) and re-render img/share/inflation-tracker.jpg.",
-  "checked": "2026-12-07",
-  "checked_es": "7 de diciembre de 2026",
+  "checked": "2026-12-10",
+  "checked_es": "10 de diciembre de 2026",
   "goal": 2.0,
   "months": [
     ["2026-01", 2.4], ["2026-02", 2.4], ["2026-03", 3.3], ["2026-04", 3.8], ["2026-05", 4.2],
-    ["2026-06", 3.5], ["2026-07", 3.4], ["2026-08", 3.4], ["2026-09", 3.7], ["2026-10", null]
+    ["2026-06", 3.5], ["2026-07", 3.4], ["2026-08", 3.4], ["2026-09", 3.7], ["2026-10", null],
+    ["2026-11", 3.7]
   ],
-  "hero": {"yoy": 3.7, "core": 2.6, "month_en": "September", "month_es": "septiembre", "mom": 0.4, "mom_core": 0.3, "mom_month_en": "October", "mom_month_es": "octubre"},
+  "hero": {"yoy": 3.7, "core": 2.9, "month_en": "November", "month_es": "noviembre", "mom": -0.1, "mom_core": 0.2, "mom_month_en": "November", "mom_month_es": "noviembre"},
   "latest": {
-    "date": "2026-11-10",
-    "en": "<b>Prices rose 0.4% in October</b>, and 0.3% without food and energy. Gasoline rose 1.0% and food 0.5% in the month. There is no yearly rate for October: the 2025 government shutdown left no October 2025 prices to compare with. The last yearly reading, for September, was 3.7%.",
-    "es": "<b>Los precios subieron 0.4% en octubre</b>, y 0.3% sin alimentos ni energía. La gasolina subió 1.0% y los alimentos 0.5% en el mes. No hay tasa anual de octubre: el cierre del gobierno de 2025 dejó sin precios de octubre de 2025 para comparar. La última cifra anual, de septiembre, fue 3.7%.",
+    "date": "2026-12-10",
+    "en": "<b>Prices rose 3.7% over the past year</b> to November, and 2.9% without food and energy. In the month, prices dipped 0.1% as gasoline fell 8.6%, while food rose 0.5% and shelter 0.4%.",
+    "es": "<b>Los precios subieron 3.7% en el último año</b> hasta noviembre, y 2.9% sin alimentos ni energía. En el mes, los precios bajaron 0.1% porque la gasolina cayó 8.6%, mientras los alimentos subieron 0.5% y la vivienda 0.4%.",
     "src": "https://www.bls.gov/news.release/cpi.nr0.htm"
   },
-  "cats_month_en": "September 2026", "cats_month_es": "septiembre de 2026",
-  "cats": [["Gasoline", "Gasolina", 34.2], ["Airfare", "Pasajes de avión", 22.4], ["Electricity", "Electricidad", 4.4], ["Clothing", "Ropa", 3.4], ["Rent and housing", "Vivienda", 3.2], ["Medical services", "Servicios médicos", 2.5], ["Groceries", "Supermercado", 1.8], ["New cars", "Autos nuevos", 0.6], ["Used cars", "Autos usados", -1.5]],
+  "cats_month_en": "November 2026", "cats_month_es": "noviembre de 2026",
+  "cats": [["Airfare", "Pasajes de avión", 29.7], ["Gasoline", "Gasolina", 22.2], ["Clothing", "Ropa", 3.8], ["Electricity", "Electricidad", 3.7], ["Rent and housing", "Vivienda", 3.7], ["Groceries", "Supermercado", 3.1], ["Medical services", "Servicios médicos", 2.5], ["New cars", "Autos nuevos", 0.8], ["Used cars", "Autos usados", -4.9]],
   "pay": {"yoy": 3.0, "month_en": "November", "month_es": "noviembre", "src": "https://www.bls.gov/news.release/empsit.nr0.htm"},
   "releases": [
     ["2026-12-10", "November", "noviembre"], ["2027-01-13", "December", "diciembre"], ["2027-02-11", "January", "enero"],
