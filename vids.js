@@ -8,6 +8,9 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'hQaFs4AC5MQ', es:'NA-xxzYTWzs', t:['2027 standard deduction: $16,600 single, $33,200 married','Deducción estándar 2027: $16,600 solteros, $33,200 casados'], at:'2026-12-22T00:00:00Z', ae:'2026-12-23T00:00:00Z', p:['/2027-tax-brackets','/es/tramos-de-impuestos-2027']},
+    {en:'3D0JTnR8lHI', es:'Syuwqv57DQw', t:['2027 401(k) limit: $25,500','Límite del 401(k) en 2027: $25,500'], at:'2026-12-20T00:00:00Z', ae:'2026-12-21T00:00:00Z', p:['/2027-401k-ira-limits','/es/limites-401k-ira-2027']},
+    {en:'oX7PMdUS1p4', es:'MIdgMFry2Zk', t:['Never used Excel? Learn it in 30 seconds','¿Nunca ha usado Excel? Apréndalo en 30 segundos'], at:'2026-12-11T17:00:00Z', ae:'2026-12-12T17:00:00Z', p:['/excel-for-beginners','/es/excel-para-principiantes','/templates']},
     {en:'', es:'6LUAnPAn6bg', t:['NJ Numbers, Ep. 1: NJ sales tax is 6.625%','Números de Nueva Jersey, Ep. 1: el impuesto de ventas es 6.625%'], at:'2026-12-11T10:40:00Z', p:['/es/impuesto-de-ventas-nueva-jersey','/new-jersey-sales-tax-basics']},
     {en:'0E173Yg5CBE', es:'VO3vwT8P7w4', t:['Buy the Dip, Ep. 2: the S&P 500 fell 2.9%. Now what?','Compre en la Caída, Ep. 2: el S&P 500 bajó 2.9%. ¿Y ahora?'], at:'2026-12-10T21:50:00Z', ae:'2026-12-10T22:00:00Z', p:['/buy-the-dip','/stock-market-tracker']},
     {en:'tAYi-BRPd3w', es:'U2NKwXt02IM', t:['Ask Nick #1: my favorite money habit','Pregúntele a Nick #1: mi hábito de dinero favorito'], at:'2026-12-10T13:10:00Z', p:['/ask-nick','/es/preguntele-a-nick']},
