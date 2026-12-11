@@ -3,7 +3,7 @@
 // Exits 1 and prints the overlapping pairs if any. Used by the daily site check.
 const {chromium} = require('playwright');
 const base = process.argv[2] || 'http://localhost:8765';
-const PAGES = ['/index.html', '/grocery-prices.html', '/nj-gas-prices.html', '/shutdown-watch.html', '/ask-nick.html'];
+const PAGES = ['/index.html', '/grocery-prices.html', '/nj-gas-prices.html', '/shutdown-watch.html', '/ask-nick.html', '/rent-vs-buy-north-jersey.html'];
 (async () => {
   const b = await chromium.launch(); let bad = 0;
   for (const w of [1280, 390]) for (const p of PAGES) {
@@ -16,11 +16,11 @@ const PAGES = ['/index.html', '/grocery-prices.html', '/nj-gas-prices.html', '/s
         const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
         return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.position !== 'fixed' && !e.closest('details:not([open]),[hidden]');
       });
-      const R = els.map(e => e.getBoundingClientRect()), out = [];
+      const R = els.map(e => [...e.getClientRects()]), out = [];  // per line box, so a link that wraps is not one big box
       for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {
         if (els[i].contains(els[j]) || els[j].contains(els[i])) continue;
-        const a = R[i], c = R[j], ox = Math.min(a.right, c.right) - Math.max(a.left, c.left), oy = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top);
-        if (ox > 4 && oy > 4) out.push((els[i].innerText || els[i].href || '').slice(0, 40) + '  <>  ' + (els[j].innerText || els[j].href || '').slice(0, 40));
+        const hit = R[i].some(a => R[j].some(c => Math.min(a.right, c.right) - Math.max(a.left, c.left) > 4 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 4));
+        if (hit) out.push((els[i].innerText || els[i].href || '').slice(0, 40) + '  <>  ' + (els[j].innerText || els[j].href || '').slice(0, 40));
       }
       return out;
     });
