@@ -103,6 +103,15 @@ PAGES = {
  "grocery-prices": ("precios-de-comida-y-gasolina",
    "Precios de Comida y Gasolina Hoy: Lo Que Cuestan las Cosas en EE. UU. | Cuccio & Co.",
    "Cuánto cuestan hoy los huevos, la leche, la carne, el café, la gasolina y la electricidad en Estados Unidos: precios promedio, el cambio en un año y desde 2020, y una calculadora de su canasta."),
+ "rent-vs-buy-north-jersey": ("alquilar-o-comprar-en-el-norte-de-nueva-jersey",
+   "¿Alquilar o Comprar en el Norte de Nueva Jersey? Calculadora para Bergen, Essex, Hudson y Passaic | Cuccio & Co.",
+   "¿Le conviene alquilar o comprar en el norte de NJ? Calculadora con precios de casas, rentas e impuestos de Bergen, Essex, Hudson y Passaic y la tasa de hipoteca de hoy. Vea en qué año comprar le gana a alquilar."),
+ "north-jersey-number": ("numero-del-norte-de-nueva-jersey",
+   "El Número del Norte de NJ de la Semana | Cuccio & Co.",
+   "Un número de dinero verificado cada semana para Bergen, Essex, Hudson y Passaic: casas, rentas, impuestos y sueldos, con su fuente. En español e inglés."),
+ "north-jersey-money": ("dinero-en-el-norte-de-nueva-jersey",
+   "Dinero en el Norte de Nueva Jersey: Bergen, Essex, Hudson y Passaic | Cuccio & Co.",
+   "Dinero en el norte de NJ: precios de casas, rentas e impuestos de Bergen, Essex, Hudson y Passaic, más los cambios de 2027, la gasolina, el salario mínimo, impuestos y calculadoras. En español e inglés."),
  "nj-gas-prices": ("precios-de-gasolina-en-nueva-jersey",
    "Precios de la Gasolina en Nueva Jersey: Norte vs Sur vs EE. UU. | Cuccio & Co.",
    "Precio promedio de la gasolina en el norte (Newark) y el sur (Camden) de Nueva Jersey frente a EE. UU.: regular, intermedia y premium y el cambio en un año, con datos del gobierno."),
@@ -186,7 +195,7 @@ TODAY = "2026-12-09"
 
 # Sample text inside a page's tool that the ES dictionary does not cover, per English slug
 EXTRA = {
-    "tools": [('href="/2027-money-reset"', 'href="/es/reinicio-de-dinero-2027"'), ('href="/2027-paycheck-calculator"', 'href="/es/calculadora-de-sueldo-neto-2027"'), ('href="/retirement-calculator"', 'href="/es/calculadora-de-jubilacion"'), ('href="/holiday-gift-budget-calculator"', 'href="/es/calculadora-de-presupuesto-de-regalos"'), ('href="/net-worth-calculator"', 'href="/es/calculadora-de-patrimonio-neto"'), ('href="/cost-of-doing-business-calculator"', 'href="/es/calculadora-costo-de-hacer-negocio"')],
+    "tools": [('href="/2027-money-reset"', 'href="/es/reinicio-de-dinero-2027"'), ('href="/rent-vs-buy-north-jersey"', 'href="/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey"'), ('href="/2027-paycheck-calculator"', 'href="/es/calculadora-de-sueldo-neto-2027"'), ('href="/retirement-calculator"', 'href="/es/calculadora-de-jubilacion"'), ('href="/holiday-gift-budget-calculator"', 'href="/es/calculadora-de-presupuesto-de-regalos"'), ('href="/net-worth-calculator"', 'href="/es/calculadora-de-patrimonio-neto"'), ('href="/cost-of-doing-business-calculator"', 'href="/es/calculadora-costo-de-hacer-negocio"')],
     "templates": [('<img src="/img/start-2027.jpg"', '<img src="/img/start-2027-es.jpg"')],
     "newsletter": [('placeholder="you@email.com"', 'placeholder="su@correo.com"')],
     "invoice-maker": [
