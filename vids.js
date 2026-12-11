@@ -11,7 +11,7 @@
     {en:'hQaFs4AC5MQ', es:'NA-xxzYTWzs', t:['2027 standard deduction: $16,600 single, $33,200 married','Deducción estándar 2027: $16,600 solteros, $33,200 casados'], at:'2026-12-22T00:00:00Z', ae:'2026-12-23T00:00:00Z', p:['/2027-tax-brackets','/es/tramos-de-impuestos-2027']},
     {en:'3D0JTnR8lHI', es:'Syuwqv57DQw', t:['2027 401(k) limit: $25,500','Límite del 401(k) en 2027: $25,500'], at:'2026-12-20T00:00:00Z', ae:'2026-12-21T00:00:00Z', p:['/2027-401k-ira-limits','/es/limites-401k-ira-2027']},
     {en:'oX7PMdUS1p4', es:'MIdgMFry2Zk', t:['Never used Excel? Learn it in 30 seconds','¿Nunca ha usado Excel? Apréndalo en 30 segundos'], at:'2026-12-11T17:00:00Z', ae:'2026-12-12T17:00:00Z', p:['/excel-for-beginners','/es/excel-para-principiantes','/templates']},
-    {en:'', es:'6LUAnPAn6bg', t:['NJ Numbers, Ep. 1: NJ sales tax is 6.625%','Números de Nueva Jersey, Ep. 1: el impuesto de ventas es 6.625%'], at:'2026-12-11T10:40:00Z', p:['/es/impuesto-de-ventas-nueva-jersey','/new-jersey-sales-tax-basics']},
+    {en:'', es:'6LUAnPAn6bg', t:['NJ Numbers, Ep. 1: NJ sales tax is 6.625%','Números de Nueva Jersey, Ep. 1: el impuesto de ventas es 6.625%'], at:'2026-12-11T10:40:00Z', p:['/es/impuesto-de-ventas-nueva-jersey','/new-jersey-sales-tax-basics','/north-jersey-money','/es/dinero-en-el-norte-de-nueva-jersey']},
     {en:'0E173Yg5CBE', es:'VO3vwT8P7w4', t:['Buy the Dip, Ep. 2: the S&P 500 fell 2.9%. Now what?','Compre en la Caída, Ep. 2: el S&P 500 bajó 2.9%. ¿Y ahora?'], at:'2026-12-10T21:50:00Z', ae:'2026-12-10T22:00:00Z', p:['/buy-the-dip','/stock-market-tracker']},
     {en:'tAYi-BRPd3w', es:'U2NKwXt02IM', t:['Ask Nick #1: my favorite money habit','Pregúntele a Nick #1: mi hábito de dinero favorito'], at:'2026-12-10T13:10:00Z', p:['/ask-nick','/es/preguntele-a-nick']},
     {en:'6R4eb_FQo_w', es:'h5mTVSNHH8A', t:['The Fed raised rates to 4%–4.25%: what it means for your money','La Fed subió las tasas a 4%–4.25%: qué significa para su dinero'], at:'2026-12-09T19:15:00Z', p:['/fed-decision-december-2026','/es/decision-de-la-fed-diciembre-2026','/fed-tracker']},
@@ -30,7 +30,7 @@
     {en:'Wi9Xz_RP1qc', es:'', t:['Know your real mortgage payment',''], at:'2026-12-12T00:00:00Z', p:['/mortgage-calculator']},
     {en:'LNljujHvU6M', es:'', t:['Why paying the minimum costs you',''], at:'2026-12-11T00:00:00Z', p:['/debt-payoff-calculator']},
     {en:'UAvrgH6oU38', es:'', t:['Pay yourself first, explained',''], at:'2026-12-10T00:00:00Z', p:['/how-much-to-save-from-each-paycheck','/budget-calculator']},
-    {en:'SwoSCEatir0', es:'bamvGdlf3DQ', t:['What does an employee really cost in NJ? (2027)','¿Cuánto cuesta de verdad un empleado en NJ? (2027)'], at:'2026-12-11T05:00:00Z', ae:'2026-12-15T05:00:00Z', p:['/nj-employee-cost-calculator']},
+    {en:'SwoSCEatir0', es:'bamvGdlf3DQ', t:['What does an employee really cost in NJ? (2027)','¿Cuánto cuesta de verdad un empleado en NJ? (2027)'], at:'2026-12-11T05:00:00Z', ae:'2026-12-15T05:00:00Z', p:['/nj-employee-cost-calculator','/north-jersey-money','/es/dinero-en-el-norte-de-nueva-jersey']},
     {en:'FWrFEPrNSEM', es:'X0BfrA2W8GI', t:['Close out 2026: year-end checklist','Lista de fin de año 2026 para negocios'], at:'2026-12-07T00:00:00Z', ae:'2026-12-12T05:00:00Z', p:['/year-end-checklist']},
     {en:'JJgHzk8oSAI', es:'', t:['$2 a day = $730 a year','' ], at:'2026-12-08T22:00:00Z', p:['/how-much-to-save-from-each-paycheck']},
     {en:'9VMW7A7p9Tk', es:'rlyWHbkUkNA', t:['Buy the Dip, Ep. 1: the S&P 500 fell 1%. Now what?','Compre en la Caída, Ep. 1: el S&P 500 bajó 1%. ¿Y ahora?'], at:'2026-12-08T01:00:00Z', p:['/buy-the-dip']},
@@ -38,7 +38,7 @@
     {en:'qcnUW_2NNoY', es:'', t:['The week ahead: a Fed decision, then November inflation',''], at:'2026-12-07T12:00:00Z', p:['/fed-tracker']},
     {en:'3z1ByGgzNbs', es:'36hRYnKmocY', t:['What will this loan cost each month?','¿Cuánto le costará este préstamo al mes?'], at:'2026-12-07T00:00:00Z', ae:'2026-12-08T00:00:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos']},
     {en:'Ujvu1w7z4DM', es:'BxaLeGKAhrM', t:['How much can saving every month grow?','¿Cuánto puede crecer ahorrar cada mes?'], at:'2026-12-07T00:00:00Z', ae:'2026-12-09T00:00:00Z', p:['/compound-interest-calculator','/es/calculadora-de-interes-compuesto']},
-    {en:'6c18TrXpJjc', es:'wQm4DVf6Hi4', t:['NJ minimum wage 2027: what the raise costs you','Salario mínimo de NJ 2027: $16.48'], at:'2026-12-08T12:00:00Z', p:['/nj-minimum-wage-calculator']},
+    {en:'6c18TrXpJjc', es:'wQm4DVf6Hi4', t:['NJ minimum wage 2027: what the raise costs you','Salario mínimo de NJ 2027: $16.48'], at:'2026-12-08T12:00:00Z', p:['/nj-minimum-wage-calculator','/north-jersey-money','/es/dinero-en-el-norte-de-nueva-jersey']},
     {en:'_ux-re2-0pE', es:'Lp3opn35bSk', t:['2027 tax dates for NJ business owners','Fechas de impuestos 2027 para su negocio'], at:'2026-12-05T12:00:00Z', p:['/tax-dates-2027']},
     {en:'Pl5ZXF1PEC8', es:'', t:['4 Excel templates for business math',''], at:'2026-12-02T12:00:00Z', p:['/templates']}
   ];
