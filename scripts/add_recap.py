@@ -15,7 +15,7 @@ def block():
     return (f'<article class="rc" id="r{d["date"]}"><p class="rcd"><span class="en">{d["label_en"]}</span><span class="es">{d["label_es"]}</span></p>'
             f'<h2><span class="en">{d["title_en"]}</span><span class="es">{d["title_es"]}</span></h2>'
             f'<ul class="en">{li(d["bullets_en"])}</ul><ul class="es">{li(d["bullets_es"])}</ul>'
-            f'<p class="rcb"><b class="en">What it means for your business:</b><b class="es">Lo que significa para su negocio:</b> '
+            f'<p class="rcb"><b class="en">What it means for your money:</b><b class="es">Lo que significa para tu dinero:</b> '
             f'<span class="en">{d["biz_en"]}</span><span class="es">{d["biz_es"]}</span></p>'
             f'<p class="rcs"><span class="en">Sources:</span><span class="es">Fuentes:</span> {src}</p></article>\n')
 p = R + 'market-recap.html'; s = open(p, encoding='utf-8').read()
