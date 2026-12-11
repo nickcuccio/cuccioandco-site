@@ -3,7 +3,7 @@
 // Exits 1 and prints the overlapping pairs if any. Used by the daily site check.
 const {chromium} = require('playwright');
 const base = process.argv[2] || 'http://localhost:8765';
-const PAGES = ['/index.html', '/grocery-prices.html', '/nj-gas-prices.html', '/shutdown-watch.html', '/ask-nick.html'];
+const PAGES = ['/index.html', '/grocery-prices.html', '/nj-gas-prices.html', '/shutdown-watch.html', '/ask-nick.html', '/rent-vs-buy-north-jersey.html'];
 (async () => {
   const b = await chromium.launch(); let bad = 0;
   for (const w of [1280, 390]) for (const p of PAGES) {
