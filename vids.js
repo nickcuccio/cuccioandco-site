@@ -4,10 +4,18 @@
      at = publish time in UTC (ISO) of the English one (or the only one); ae = the Spanish one's, if later.
           A video stays hidden on the site until it is public,
      p  = page paths that show it (no .html). Every video also shows on /videos.
+     w  = 1 for a wide 16:9 (long) video: full-width player, shown first.
    Players are click-to-load: only a thumbnail loads until someone taps play
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'SR56KVxX-z4', es:'', w:1, t:['Is college worth the debt in 2027? A new grad\'s honest take','¿Vale la pena endeudarse por la universidad en 2027?'], at:'2026-12-11T21:40:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos']},
+    {en:'Rns11ShKdiA', es:'', w:1, t:['Rent or buy in New Jersey in 2027? Real numbers','¿Alquilar o comprar en Nueva Jersey en 2027? Números reales'], at:'2026-12-11T21:35:00Z', p:['/rent-vs-buy-north-jersey','/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey','/mortgage-calculator','/es/calculadora-de-hipoteca','/north-jersey-money','/es/dinero-en-el-norte-de-nueva-jersey']},
+    {en:'BFQMpaWVPnw', es:'', w:1, t:['How to build your 2027 money plan in one weekend','Cómo armar su plan de dinero 2027 en un fin de semana'], at:'2026-12-11T15:20:00Z', p:['/2027-money-reset','/es/reinicio-de-dinero-2027']},
+    {en:'bypgWesvCcc', es:'', w:1, t:['Every money change hitting New Jersey in 2027','Cada cambio de dinero en Nueva Jersey en 2027'], at:'2026-12-11T15:08:00Z', p:['/new-jersey-money-changes-2027','/es/cambios-de-dinero-en-nueva-jersey-2027']},
+    {en:'hPBBQ-A2yYA', es:'', t:['My $1,500 a year money habit','Mi hábito de dinero de $1,500 al año'], at:'2026-12-13T17:30:00Z', p:['/ask-nick','/es/preguntele-a-nick']},
+    {en:'TewzwL_hxnc', es:'', t:['Gas $3.95, eggs $2.30: what things cost now','Gasolina $3.95, huevos $2.30: lo que cuestan las cosas'], at:'2026-12-12T17:30:00Z', p:['/grocery-prices','/es/precios-de-comida-y-gasolina']},
+    {en:'ObQAK0fHL-Y', es:'', t:['Inflation is 3.7%: November in 30 seconds','La inflación es 3.7%: noviembre en 30 segundos'], at:'2026-12-10T14:12:00Z', p:['/inflation-tracker','/es/inflacion-en-estados-unidos']},
     {en:'hQaFs4AC5MQ', es:'NA-xxzYTWzs', t:['2027 standard deduction: $16,600 single, $33,200 married','Deducción estándar 2027: $16,600 solteros, $33,200 casados'], at:'2026-12-22T00:00:00Z', ae:'2026-12-23T00:00:00Z', p:['/2027-tax-brackets','/es/tramos-de-impuestos-2027']},
     {en:'3D0JTnR8lHI', es:'Syuwqv57DQw', t:['2027 401(k) limit: $25,500','Límite del 401(k) en 2027: $25,500'], at:'2026-12-20T00:00:00Z', ae:'2026-12-21T00:00:00Z', p:['/2027-401k-ira-limits','/es/limites-401k-ira-2027']},
     {en:'oX7PMdUS1p4', es:'MIdgMFry2Zk', t:['Never used Excel? Learn it in 30 seconds','¿Nunca ha usado Excel? Apréndalo en 30 segundos'], at:'2026-12-11T17:00:00Z', ae:'2026-12-12T17:00:00Z', p:['/excel-for-beginners','/es/excel-para-principiantes','/templates']},
@@ -64,9 +72,10 @@
     '.ccv .pl img{width:100%;height:100%;object-fit:cover;display:block}.ccv .pl span{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:#c8102e;box-shadow:0 4px 14px rgba(0,0,0,.35)}' +
     '.ccv .pl span:after{content:"";position:absolute;left:25px;top:19px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}' +
     '.ccv iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:14px;display:block}.ccv figcaption{font-size:15px;line-height:1.35;margin-top:8px}' +
+    '.ccv figure.wd{grid-column:1/-1;max-width:760px}.ccv figure.wd .pl,.ccv figure.wd iframe{aspect-ratio:16/9}' +
     '.ccvsec{margin:28px 0}.ccvsec h2{margin-bottom:4px}.ccvsec .ccvn{font-size:14px;opacity:.75}';
   function card(v) {
-    var c = pick(v), f = document.createElement('figure');
+    var c = pick(v), f = document.createElement('figure'); if (v.w) f.className = 'wd';
     f.innerHTML = '<button type="button" class="pl" aria-label="' + esc((lang() === 'es' ? 'Ver: ' : 'Play: ') + c.t) + '"><img loading="lazy" alt="" onerror="this.remove()" src="https://i.ytimg.com/vi/' + c.id + '/hqdefault.jpg"><span></span></button><figcaption>' + esc(c.t) + '</figcaption>';
     f.querySelector('button').onclick = function () {
       var i = document.createElement('iframe');
@@ -77,7 +86,7 @@
     };
     return f;
   }
-  function render(box, list) { box.innerHTML = ''; list.forEach(function (v) { box.appendChild(card(v)); }); }
+  function render(box, list) { list = list.filter(function (v) { return v.w; }).concat(list.filter(function (v) { return !v.w; })); box.innerHTML = ''; list.forEach(function (v) { box.appendChild(card(v)); }); }
   function setup() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var hub = document.getElementById('vidhub'), box, list, sec;
@@ -96,7 +105,8 @@
     function paint() {
       if (sec) {
         var es = lang() === 'es';
-        sec.querySelector('h2').textContent = es ? (list.length > 1 ? 'Videos de 1 minuto' : 'Video de 1 minuto') : (list.length > 1 ? 'Watch: 1-minute videos' : 'Watch the 1-minute video');
+        var wide = list.some(function (v) { return v.w; });
+        sec.querySelector('h2').textContent = wide ? (es ? (list.length > 1 ? 'Videos' : 'Vea el video') : (list.length > 1 ? 'Watch the videos' : 'Watch the video')) : es ? (list.length > 1 ? 'Videos de 1 minuto' : 'Video de 1 minuto') : (list.length > 1 ? 'Watch: 1-minute videos' : 'Watch the 1-minute video');
         sec.querySelector('.ccvn').innerHTML = es ? 'Más en <a href="/videos">Videos</a>. Información general, no es asesoría.' : 'More on our <a href="/videos">Videos</a> page. General information, not advice.';
       }
       render(box, list);

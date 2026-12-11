@@ -199,6 +199,7 @@ tail = re.sub(r'const ES=\{.*?\};', lambda _: 'const ES=' + json.dumps(ES, ensur
 out = head + '\n</head>\n<body>\n' + lines[i_body] + '\n' + main + '\n' + JS + '\n<script type="application/ld+json">' + json.dumps(LD, ensure_ascii=False) + '</script>\n' + tail
 if 'data-odds=' not in out: out = out.replace('<h2 data-t="h2a">', '<div data-odds="cpi,fed"></div>\n<h2 data-t="h2a">', 1)
 if 'odds.js' not in out: out = out.replace('<script src="/article.js', '<script src="/odds.js?v=1" defer></script>\n<script src="/article.js', 1)
+if 'vids.js' not in out: out = out.replace('</body>', '<script src="/vids.js?v=1" defer></script>\n</body>', 1)
 open(os.path.join(R, SLUG + '.html'), 'w').write(out)
 print('built', SLUG + '.html', YOY, len(out))
 
