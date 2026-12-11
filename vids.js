@@ -9,6 +9,8 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'SR56KVxX-z4', es:'', w:1, t:['Is college worth the debt in 2027? A new grad\'s honest take','¿Vale la pena endeudarse por la universidad en 2027?'], at:'2026-12-11T21:40:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos']},
+    {en:'Rns11ShKdiA', es:'', w:1, t:['Rent or buy in New Jersey in 2027? Real numbers','¿Alquilar o comprar en Nueva Jersey en 2027? Números reales'], at:'2026-12-11T21:35:00Z', p:['/rent-vs-buy-north-jersey','/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey','/mortgage-calculator','/es/calculadora-de-hipoteca','/north-jersey-money','/es/dinero-en-el-norte-de-nueva-jersey']},
     {en:'BFQMpaWVPnw', es:'', w:1, t:['How to build your 2027 money plan in one weekend','Cómo armar su plan de dinero 2027 en un fin de semana'], at:'2026-12-11T15:20:00Z', p:['/2027-money-reset','/es/reinicio-de-dinero-2027']},
     {en:'bypgWesvCcc', es:'', w:1, t:['Every money change hitting New Jersey in 2027','Cada cambio de dinero en Nueva Jersey en 2027'], at:'2026-12-11T15:08:00Z', p:['/new-jersey-money-changes-2027','/es/cambios-de-dinero-en-nueva-jersey-2027']},
     {en:'hPBBQ-A2yYA', es:'', t:['My $1,500 a year money habit','Mi hábito de dinero de $1,500 al año'], at:'2026-12-13T17:30:00Z', p:['/ask-nick','/es/preguntele-a-nick']},
