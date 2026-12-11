@@ -189,7 +189,7 @@ for loan in (300000, 400000, 200000, 500000):
     page(kind="mpay", nl="mortgage", full=("mortgage-calculator", "es/calculadora-de-hipoteca"), embed="mortgage",
          en_slug="%dk-mortgage-payment" % k, es_slug="pago-mensual-hipoteca-de-%d-mil" % k,
          en=dict(
-             title="Monthly Payment on a $%dK Mortgage at Today's Rate | Cuccio &amp; Co." % k,
+             title="$%dK Mortgage Payment: %s a Month at %.2f%% | Cuccio &amp; Co." % (k, u(pi), RATE),
              desc="A $%s, 30-year mortgage at %.2f%% is %s a month before tax and insurance. See 6%% to 8%%, and 15 vs. 30 years." % (format(loan, ","), RATE, u(pi)),
              h1="What Is the Monthly Payment on a $%dK Mortgage?" % k,
              ans="<b>%s a month</b> for principal and interest on a 30-year loan at %.2f%%, the latest weekly average. Over 30 years that is <b>%s in interest</b>. Property tax and insurance come on top." % (u(pi), RATE, u(tot)),
