@@ -2,6 +2,9 @@
    New article? Add one line to A below: slug, topic, English title, Spanish title (use "" when the page has only one language). */
 (function () {
   var A = [
+    ["money-brief/2026-12-11", "markets", "The Fed Decides, Then Inflation", "La Fed Decide, Luego la Inflación"],
+    ["new-jersey-money-changes-2027", "money", "What Changes for Your Money in New Jersey in 2027", "Lo que Cambia en su Dinero en Nueva Jersey en 2027"],
+    ["debt-snowball-vs-avalanche", "money", "Debt Snowball vs. Avalanche: Which Is Better?", "Método Bola de Nieve vs. Avalancha: ¿Cuál Es Mejor para Pagar Deudas?"],
     ["excel-for-beginners", "money", "Excel for Beginners: Use Any Template in 5 Minutes", "Excel para Principiantes: Use Cualquier Plantilla en 5 Minutos"],
     ["how-much-should-my-emergency-fund-be", "money", "How Much Should My Emergency Fund Be? Find Your Number", "¿De Cuánto Debe Ser su Fondo de Emergencia? Saque su Número"],
     ["how-much-to-save-from-each-paycheck", "money", "How Much Should I Save From Each Paycheck? Simple Math for 2027", "¿Cuánto Debo Ahorrar de Cada Cheque? Cuentas Simples para 2027"],
@@ -11,6 +14,11 @@
     ["the-math-behind-your-money", "money", "The Math Behind Your Money", "Las Matemáticas Detrás de su Dinero"],
     ["2026-year-in-money", "markets", "2026: The Year in Money", "2026: El Año en Dinero"],
     ["market-week-2026-12-04", "markets", "Stocks Finish Flat After a Friday AI Sell-Off as Hiring Stalls", "Las Acciones Terminan Planas Tras la Caída de la IA del Viernes y el Empleo se Frena"],
+    ["how-much-does-a-quinceanera-cost", "money", "How Much Does a Quinceañera Cost?", "¿Cuánto Cuesta una Quinceañera en EE. UU.?"],
+    ["three-kings-day-2027", "money", "Three Kings Day 2027: Date and How Much to Spend", "Día de Reyes 2027: Fecha y Cuánto Gastar"],
+    ["how-much-to-spend-on-christmas-per-person", "money", "How Much to Spend on Christmas, Per Person", "¿Cuánto Gastar en Navidad? Regalos por Persona"],
+    ["how-much-does-christmas-dinner-cost-2026", "money", "How Much Does Christmas Dinner Cost in 2026?", "¿Cuánto Cuesta la Cena de Navidad en 2026?"],
+    ["inflation-report-november-2026", "markets", "What Today's Inflation Report Means for Your Money", "Qué Significa el Informe de Inflación de Hoy para su Dinero"],
     ["fed-decision-december-2026", "markets", "The Fed Raised Rates to 4%–4.25%. Here's What Changes for Your Money", "La Fed Subió las Tasas a 4%–4.25%. Esto Es lo que Cambia en su Dinero"],
     ["what-a-fed-rate-hike-means-for-you", "markets", "What a Fed Rate Hike Means for You", "¿Qué Pasa Cuando la Fed Sube las Tasas de Interés?"],
     ["economic-calendar", "markets", "Economic Calendar 2027: Fed Meetings, Jobs Report, Inflation and Market Holidays", "Calendario Económico 2027: Fed, Empleo, Inflación y Feriados del Mercado"],
