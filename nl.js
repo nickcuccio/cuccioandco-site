@@ -82,6 +82,37 @@
   }
   if (document.body) bar(); else document.addEventListener("DOMContentLoaded", bar);
 
+  // One-number teaser + sign-up at the TOP of calculator and recap pages (under the headline).
+  // UPDATE these numbers when they change (Fed tracker, inflation tracker, Freddie Mac on Thursdays).
+  var NUM = {
+    mortgage: ["7.23%", "30-year mortgage rate this week (Freddie Mac).", "tasa hipotecaria a 30 años esta semana (Freddie Mac)."],
+    fed: ["4%–4.25%", "the Fed's rate after the Dec. 9 hike. Card and loan rates follow it.", "la tasa de la Fed tras la subida del 9 de dic. Las tarjetas y préstamos la siguen."],
+    cpi: ["3.7%", "how much prices rose in a year (November).", "cuánto subieron los precios en un año (noviembre)."],
+    wage: ["$16.48", "NJ minimum wage an hour from Jan. 1, 2027.", "salario mínimo de NJ por hora desde el 1 de enero de 2027."]
+  };
+  function topTeaser() {
+    var m = document.querySelector("main"); if (!m) return;
+    var p = location.pathname.replace(/\.html$/, "");
+    var recap = /^\/(es\/)?(market-recap|morning-brief|market-week|money-brief|noticias|stock-market-tracker)/.test(p);
+    var isCalc = !!m.querySelector(".calc");
+    if (!(recap || isCalc) || /^\/(embed\/|newsletter|welcome)/.test(p) || document.getElementById("nltop")) return;
+    try { if (localStorage.getItem("nlxDone")) return; } catch (e) {}
+    var sl = p.replace(/^\/(es\/)?/, "");
+    var k = /mortgage|hipoteca|rent-vs-buy|alquilar-o-comprar/.test(sl) ? "mortgage" : /loan|prestamo|debt|deuda|interest|interes|retire|jubilacion|worth|patrimonio/.test(sl) ? "fed" : /minimum-wage|salario-minimo|employee-cost|costo-de-un-empleado|paycheck|sueldo/.test(sl) ? "wage" : "cpi";
+    var n = NUM[k], h1 = m.querySelector("h1"); if (!h1) return;
+    var after = h1.nextElementSibling && /lede|dek|sub/.test(h1.nextElementSibling.className) ? h1.nextElementSibling : h1;
+    var d = document.createElement("aside");
+    d.id = "nltop"; d.setAttribute("aria-label", "Weekly Money Brief");
+    d.innerHTML = '<style>html[lang^="es"] #nltop .en,html:not([lang^="es"]) #nltop .es{display:none!important}#nltop{margin:14px 0 18px;padding:12px 14px;border:1px solid #cfe3d7;border-left:5px solid #c8102e;border-radius:12px;background:#f3f9f5;color:#14231c;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#nltop p{margin:0;flex:1 1 280px;font-size:15px;line-height:1.4}#nltop p b{font:800 22px "Public Sans",sans-serif;color:#0d3f29;margin-right:6px}#nltop form{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 260px;min-width:0;margin:0}#nltop input{flex:1 1 170px;min-width:0;min-height:42px;padding:8px 12px;border:1px solid #cfe3d7;border-radius:9px;font:inherit;font-size:16px;background:#fff;color:#11181c}#nltop button{min-height:42px;padding:8px 14px;border:0;border-radius:9px;background:#0d3f29;color:#fff;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}#nltop .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}@media print{#nltop{display:none}}</style>' +
+      '<p><b>' + n[0] + '</b><span class="en">' + n[1] + ' Get the numbers that move your money every Friday.</span><span class="es">' + n[2] + ' Reciba las cifras que mueven su dinero cada viernes.</span></p>' +
+      '<form action="https://app.kit.com/forms/10289646/subscriptions" method="post" target="_blank"><label class="sr" for="nltop-email">Email</label><input id="nltop-email" type="email" name="email_address" required placeholder="you@email.com" autocomplete="email"><button type="submit"><span class="en">Get the Brief</span><span class="es">Suscribirme</span></button></form>';
+    after.parentNode.insertBefore(d, after.nextSibling);
+    hook(d.querySelector("form"));
+    if (window.gtag) window.gtag("event", "nl_top_view", { tool: k, page_path: location.pathname });
+    d.querySelector("form").addEventListener("submit", function () { if (window.gtag) window.gtag("event", "sign_up", { method: "money_brief", box: "top", tool: k, page_path: location.pathname, transport_type: "beacon" }); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", topTeaser); else topTeaser();
+
   if (document.getElementById("newsletter") || document.querySelector(".nlx")) return;
   var main = document.querySelector("main");
   if (!main) return;
