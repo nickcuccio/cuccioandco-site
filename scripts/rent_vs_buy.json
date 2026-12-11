@@ -1,11 +1,76 @@
 {
- "rate": {"v": 7.23, "date_en": "Dec. 10, 2026", "date_es": "10 de dic. de 2026", "url": "https://www.freddiemac.com/pmms"},
- "src": {"acs": "2024 1-year", "acs_url": "https://censusreporter.org/tables/B25077/", "tax": "2025 General Tax Rates", "tax_url": "https://www.nj.gov/treasury/taxation/pdf/lpt/gtr/2025taxrates.pdf"},
- "assume": {"down": 20, "stay": 10, "ins": 1800, "maint": 1, "hg": 3, "rg": 3, "inv": 5, "cb": 3, "cs": 6},
+ "rate": {
+  "v": 7.23,
+  "date_en": "Dec. 10, 2026",
+  "date_es": "10 de dic. de 2026",
+  "url": "https://www.freddiemac.com/pmms"
+ },
+ "src": {
+  "acs": "2024 1-year",
+  "acs_url": "https://censusreporter.org/tables/B25077/",
+  "tax": "2025 General Tax Rates",
+  "tax_url": "https://www.nj.gov/treasury/taxation/pdf/lpt/gtr/2025taxrates.pdf",
+  "hpi_url": "https://fred.stlouisfed.org/series/ATNHPIUS34003A",
+  "rent_url": "https://fred.stlouisfed.org/series/CUURA101SEHA",
+  "list_url": "https://fred.stlouisfed.org/series/ACTLISCOU34003",
+  "plan_url": "https://jerseydigs.com/new-jersey-housing-shortage-report/"
+ },
+ "assume": {
+  "down": 20,
+  "stay": 10,
+  "ins": 1800,
+  "maint": 1,
+  "rg": 3.5,
+  "inv": 5,
+  "cb": 3,
+  "cs": 6,
+  "ct": 15
+ },
  "counties": {
-  "bergen":  {"name": "Bergen",  "home": 655400, "rent3": 2584, "rent": 1992, "tax": 1.97},
-  "essex":   {"name": "Essex",   "home": 578200, "rent3": 1985, "rent": 1616, "tax": 2.19},
-  "hudson":  {"name": "Hudson",  "home": 575800, "rent3": 2207, "rent": 1998, "tax": 1.78},
-  "passaic": {"name": "Passaic", "home": 483900, "rent3": 2010, "rent": 1679, "tax": 2.38}
- }
+  "bergen": {
+   "name": "Bergen",
+   "home": 655400,
+   "rent3": 2584,
+   "rent": 1992,
+   "tax": 1.97,
+   "hg30": 4.3,
+   "hg10": 5.7,
+   "list19": 3909,
+   "list26": 1801
+  },
+  "essex": {
+   "name": "Essex",
+   "home": 578200,
+   "rent3": 1985,
+   "rent": 1616,
+   "tax": 2.19,
+   "hg30": 4.8,
+   "hg10": 6.5,
+   "list19": 1900,
+   "list26": 971
+  },
+  "hudson": {
+   "name": "Hudson",
+   "home": 575800,
+   "rent3": 2207,
+   "rent": 1998,
+   "tax": 1.78,
+   "hg30": 5.6,
+   "hg10": 7.5,
+   "list19": 1539,
+   "list26": 1432
+  },
+  "passaic": {
+   "name": "Passaic",
+   "home": 483900,
+   "rent3": 2010,
+   "rent": 1679,
+   "tax": 2.38,
+   "hg30": 4.1,
+   "hg10": 6.5,
+   "list19": 1366,
+   "list26": 682
+  }
+ },
+ "_doc": "hg30 = FHFA all-transactions HPI 1995-2025 yearly pace, hg10 = 2015-2025 (FRED ATNHPIUS<fips>A). rg = CPI rent of primary residence, NY-Newark-Jersey City, Jan 1995-Oct 2026 (3.5%/yr). list19/list26 = Realtor.com active listings Sep 2019 / Sep 2026 (FRED ACTLISCOU<fips>)."
 }
