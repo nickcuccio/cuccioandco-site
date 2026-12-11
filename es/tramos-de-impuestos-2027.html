@@ -98,7 +98,7 @@ let auto=true;$('ded').addEventListener('input',()=>auto=false);$('fs').addEvent
 function run(){const br=B[$('fs').value],inc=n('inc'),ti=Math.max(0,inc-n('ded'));let t=0,m=10;br.forEach((b,i)=>{const hi=i+1<br.length?br[i+1][0]:Infinity;if(ti>b[0]){t+=(Math.min(ti,hi)-b[0])*b[1]/100;m=b[1]}});
 $('out').textContent=u(t);$('sub').textContent=es?('Impuesto federal sobre la renta. Ingreso gravable '+u(ti)+', tramo de '+m+'%, tasa efectiva '+(inc?(t/inc*100).toFixed(1):'0.0')+'% de su ingreso.'):('Federal income tax. Taxable income '+u(ti)+', '+m+'% bracket, '+(inc?(t/inc*100).toFixed(1):'0.0')+'% of your income overall.')}
 document.querySelectorAll('.calc input,.calc select').forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});run()})();</script>
-<script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=2" defer></script>
+<script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=4" defer></script>
 <script src="/nav.js?v=20261207" defer></script>
 <script src="/vids.js?v=1" defer></script>
 </body>

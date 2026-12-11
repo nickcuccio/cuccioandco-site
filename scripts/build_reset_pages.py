@@ -503,7 +503,7 @@ def shell(p, es, main_html, js="", schema=None):
 {foot}
 {A.CFAB}{lang_js}
 {js}
-<script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=2" defer></script>
+<script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=4" defer></script>
 <script src="/nav.js?v=20261207" defer></script>{"<script src=\"/embed-box.js?v=5\" defer></script>" if p.get("en_slug") in ("2027-paycheck-calculator", "retirement-calculator", "holiday-gift-budget-calculator", "net-worth-calculator") else ""}
 </body>
 </html>

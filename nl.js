@@ -18,6 +18,14 @@
     if (!document.getElementById("nlx-okcss")) { var c = document.createElement("style"); c.id = "nlx-okcss"; c.textContent = "html[lang^='es'] .nlx-ok .en,html:not([lang^='es']) .nlx-ok .es{display:none!important}"; document.head.appendChild(c); }
     f.parentNode.replaceChild(n, f);
   }
+  // Spanish readers join the Spanish edition: same sign-up, the Spanish Kit form (10320399, Spanish confirm email,
+  // welcome?lang=es). Picked at submit time because any page can switch to Spanish.
+  var ES_FORM = "10320399";
+  function kitUrl(f) {
+    var a = f.action;
+    if ((document.documentElement.lang || "").indexOf("es") === 0) a = a.replace(/\/forms\/\d+\//, "/forms/" + ES_FORM + "/");
+    return a;
+  }
   function hook(f) {
     if (f.dataset.nlxHooked) return; f.dataset.nlxHooked = "1"; tagSource(f);
     f.addEventListener("submit", function (ev) {
@@ -25,7 +33,7 @@
       ev.preventDefault();
       var btn = f.querySelector("button"); if (btn) btn.disabled = true;
       var body = new URLSearchParams(new FormData(f));
-      fetch(f.action, { method: "POST", headers: { Accept: "application/json" }, body: body })
+      fetch(kitUrl(f), { method: "POST", headers: { Accept: "application/json" }, body: body })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (j && j.status === "failed") {
@@ -35,7 +43,7 @@
           }
           done(f);
         })
-        .catch(function () { f.removeAttribute("target"); HTMLFormElement.prototype.submit.call(f); });
+        .catch(function () { f.removeAttribute("target"); f.action = kitUrl(f); HTMLFormElement.prototype.submit.call(f); });
     });
   }
   function tagSource(f) {
@@ -68,7 +76,7 @@
       var d = document.createElement("div");
       d.id = "nlxbar"; d.setAttribute("role", "region"); d.setAttribute("aria-label", "Weekly Money Brief");
       d.innerHTML = '<style>html[lang^="es"] #nlxbar .en,html:not([lang^="es"]) #nlxbar .es{display:none!important}#nlxbar{position:fixed;left:0;right:0;z-index:60;background:#0d3f29;color:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.25);padding:12px 16px;transform:translateY(110%);transition:transform .35s}#nlxbar.on{transform:none}#nlxbar .w{max-width:980px;margin:0 auto;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}#nlxbar b{font-size:16px;line-height:1.3;flex:1 1 260px;padding-right:34px}#nlxbar b small{display:block;font-weight:500;color:#cfe3d7;font-size:13px;margin-top:2px}#nlxbar form{display:flex;gap:8px;flex:1 1 280px;max-width:100%;margin:0}#nlxbar input{flex:1;min-width:0;min-height:44px;padding:10px 12px;border:0;border-radius:9px;font:inherit;font-size:16px;color:#11181c}#nlxbar button[type=submit]{min-height:44px;padding:10px 16px;border:0;border-radius:9px;background:#c8102e;color:#fff;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}#nlxbar .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}#nlxbar .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}@media print{#nlxbar{display:none}}@media(prefers-reduced-motion:reduce){#nlxbar{transition:none}}</style>' +
-        '<div class="w"><b><span class="en">What moved your money this week, every Friday.</span><span class="es">Lo que movió su dinero esta semana, cada viernes.</span><small><span class="en">Five minutes, English and Spanish. Plus the 2027 Money Checklist.</span><span class="es">Cinco minutos, en español e inglés. Más la Lista de Dinero 2027.</span></small></b>' +
+        '<div class="w"><b><span class="en">What moved your money this week, every Friday.</span><span class="es">Lo que movió su dinero esta semana, cada viernes.</span><small><span class="en">Five minutes, English and Spanish. Plus the 2027 Money Checklist.</span><span class="es">Cinco minutos, edición en español. Más la Lista de Dinero 2027.</span></small></b>' +
         '<form action="https://app.kit.com/forms/10289646/subscriptions" method="post" target="_blank"><label class="sr" for="nlxbar-email">Email</label><input id="nlxbar-email" type="email" name="email_address" required placeholder="you@email.com" autocomplete="email"><button type="submit"><span class="en">Sign Me Up</span><span class="es">Suscribirme</span></button></form></div>' +
         '<button type="button" class="x" aria-label="Close">×</button>';
       d.style.bottom = off + "px";
@@ -169,7 +177,7 @@
     '<p class="k"><span class="en">Every Friday</span><span class="es">Cada viernes</span></p>' +
     '<h2><span class="en">' + head[0] + '</span><span class="es">' + head[1] + '</span></h2>' +
     '<p class="d"><span class="en">' + (calc ? 'Rates, prices and markets that move numbers like these, every Friday in five minutes. English and Spanish. Join and get the 2027 Money Checklist.' : 'The week’s markets and money news in five minutes, in English and Spanish. Join and get the 2027 Money Checklist.') + '</span>' +
-    '<span class="es">' + (calc ? 'Las tasas, precios y mercados que mueven números como estos, cada viernes en cinco minutos. En español e inglés. Suscríbase y reciba la Lista de Dinero 2027.' : 'Los mercados y el dinero de la semana en cinco minutos, en español e inglés. Suscríbase y reciba la Lista de Dinero 2027.') + '</span></p>' +
+    '<span class="es">' + (calc ? 'Las tasas, precios y mercados que mueven números como estos, cada viernes en cinco minutos, en español. Suscríbase y reciba la Lista de Dinero 2027.' : 'Los mercados y el dinero de la semana en cinco minutos, en español. Suscríbase y reciba la Lista de Dinero 2027.') + '</span></p>' +
     '<form action="https://app.kit.com/forms/10289646/subscriptions" method="post" target="_blank">' +
     '<label class="sr" for="nlx-email"><span class="en">Email address</span><span class="es">Correo electrónico</span></label>' +
     '<input id="nlx-email" type="email" name="email_address" required placeholder="you@email.com" autocomplete="email">' +

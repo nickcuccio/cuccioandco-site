@@ -116,7 +116,7 @@ $('out').textContent=h>0?u2(ph)+(es?' por hora':' an hour'):(es?'Escriba sus hor
 $('sub').textContent=(es?'Su negocio cuesta ':'Your business costs ')+u(yr)+(es?' al año (':' a year (')+u(yr/12)+(es?' al mes) en ':' a month) over ')+Math.round(h).toLocaleString('en-US')+(es?' horas cobrables. Ese es su mínimo para no perder.':' billable hours. That is your break-even rate.');
 $('mg').innerHTML=[10,20,30].map(m=>'<tr><td>'+m+'%</td><td>'+(h>0?u2(ph/(1-m/100)):'–')+'</td></tr>').join('')}
 document.querySelectorAll('.calc input').forEach(e=>e.addEventListener('input',run));run()})();</script>
-<script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=2" defer></script>
+<script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=4" defer></script>
 <script src="/nav.js?v=20261207" defer></script><script src="/embed-box.js?v=5" defer></script>
 </body>
 </html>

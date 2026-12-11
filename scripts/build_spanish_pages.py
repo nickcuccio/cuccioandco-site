@@ -81,7 +81,7 @@ PAGES = {
  # Dec 9, 2026: Spanish-first push (articles, trackers, newsletter, NJ guides)
  "newsletter": ("boletin-semanal-de-dinero",
    "El Resumen Semanal de Dinero: Mercados y Dinero Cada Viernes | Cuccio & Co.",
-   "Un correo cada viernes con lo que movió los mercados, las tasas y los precios, y qué significa para su dinero. En español e inglés."),
+   "Un correo cada viernes con lo que movió los mercados, las tasas y los precios, y qué significa para su dinero. Edición en español."),
  "how-much-should-my-emergency-fund-be": ("cuanto-debe-tener-en-fondo-de-emergencia",
    "¿De Cuánto Debe Ser su Fondo de Emergencia? Saque su Número | Cuccio & Co.",
    "¿Cuánto dinero guardar para emergencias? Sume sus gastos básicos del mes y vea su meta de 3 a 6 meses de gastos y cuánto ahorrar por cheque para llegar."),
