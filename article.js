@@ -2,6 +2,7 @@
    New article? Add one line to A below: slug, topic, English title, Spanish title (use "" when the page has only one language). */
 (function () {
   var A = [
+    ["new-jersey-money-changes-2027", "money", "What Changes for Your Money in New Jersey in 2027", "Lo que Cambia en su Dinero en Nueva Jersey en 2027"],
     ["debt-snowball-vs-avalanche", "money", "Debt Snowball vs. Avalanche: Which Is Better?", "Método Bola de Nieve vs. Avalancha: ¿Cuál Es Mejor para Pagar Deudas?"],
     ["excel-for-beginners", "money", "Excel for Beginners: Use Any Template in 5 Minutes", "Excel para Principiantes: Use Cualquier Plantilla en 5 Minutos"],
     ["how-much-should-my-emergency-fund-be", "money", "How Much Should My Emergency Fund Be? Find Your Number", "¿De Cuánto Debe Ser su Fondo de Emergencia? Saque su Número"],
