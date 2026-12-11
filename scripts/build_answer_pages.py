@@ -396,7 +396,7 @@ def render(p, es):
 {foot}
 {CFAB}{lang_js}
 <script src="/answer-calc.js?v=1" defer></script>
-<script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=2" defer></script>
+<script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=4" defer></script>
 <script src="/nav.js?v=20261207" defer></script>
 </body>
 </html>

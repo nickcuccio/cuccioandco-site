@@ -101,7 +101,7 @@ function run(){const a=[...document.querySelectorAll('.ga')],m=[...document.quer
 const pay=Math.max(0,+$('pay').value||0),p=pay?t/pay*100:0;$('out').textContent=u(t)+(es?' al mes':' a month');
 $('sub').textContent=pay?(es?('Es el '+p.toFixed(0)+'% de su pago neto. '+(p>20?'Más del 20%: alargue un plazo o baje un monto.':'Cabe dentro del 20% para ahorro de la regla 50/30/20.')):('That is '+p.toFixed(0)+'% of your take-home pay. '+(p>20?'Over 20%: stretch a deadline or trim a goal.':'It fits inside the 20% savings share of the 50/30/20 rule.'))):''}
 document.querySelectorAll('.calc input').forEach(e=>e.addEventListener('input',run));run()})();</script>
-<script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=2" defer></script>
+<script src="/a11y.js" defer></script><script src="/tap.js" defer></script><script src="/nl.js?v=4" defer></script>
 <script src="/nav.js?v=20261207" defer></script>
 </body>
 </html>

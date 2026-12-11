@@ -645,6 +645,6 @@ mb.onclick=function(){if(top)top.click()};document.getElementById('mbAsk').oncli
 if(top)new MutationObserver(function(){var o=top.getAttribute('aria-expanded')==='true';mb.setAttribute('aria-expanded',o);document.body.classList.toggle('mnav-open',o)}).observe(top,{attributes:true,attributeFilter:['aria-expanded']});
 if(!t||!('IntersectionObserver'in window))return;new IntersectionObserver(function(e){document.body.classList.toggle('past-hero',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(t);})();</script>
 
-<script src="/nl.js?v=2" defer></script>
+<script src="/nl.js?v=4" defer></script>
 </body>
 </html>

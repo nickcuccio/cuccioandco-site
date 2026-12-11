@@ -101,7 +101,7 @@ const T={en:['Contact','Shop templates','Excel, English + Spanish','Email'],es:[
 const L=()=>{const t=T[document.documentElement.lang==='es'?'es':'en'];document.querySelectorAll('[data-cf]').forEach(e=>e.textContent=t[+e.dataset.cf])};
 b.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)};document.addEventListener('click',e=>{if(!document.getElementById('cfab').contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}});
 L();new MutationObserver(L).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
-<script defer="" src="/a11y.js"></script><script defer="" src="/tap.js"></script><script defer="" src="/nl.js?v=2"></script>
+<script defer="" src="/a11y.js"></script><script defer="" src="/tap.js"></script><script defer="" src="/nl.js?v=4"></script>
 <script defer="" src="/nav.js?v=20261207"></script>
 <script>(function(){var c=document.getElementById('cd'),e=Date.parse(c.dataset.end);function f(){var s=Math.max(0,e-Date.now())/1000;
 if(s<=0){c.hidden=true;return}document.getElementById('cdd').textContent=Math.floor(s/86400);document.getElementById('cdh').textContent=Math.floor(s%86400/3600);document.getElementById('cdm').textContent=Math.floor(s%3600/60)}

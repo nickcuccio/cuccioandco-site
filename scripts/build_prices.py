@@ -121,7 +121,7 @@ for k in foot_keys:
     if k in old_es:
         ES.setdefault(k, old_es[k])
 foot = re.sub(r'<script src="/(odds|article)\.js[^"]*" defer></script>\n?', "", foot)
-foot = foot.replace('<script src="/nl.js?v=2" defer></script>', '<script src="/nl.js?v=2" defer></script><script src="/calc-share.js" defer></script>')
+foot = foot.replace('<script src="/nl.js?v=4" defer></script>', '<script src="/nl.js?v=4" defer></script><script src="/calc-share.js" defer></script>')
 
 title = "Grocery and Gas Prices Today: What Things Cost (%s) | Cuccio &amp; Co." % NOW_EN
 desc = ("What eggs, milk, beef, coffee, gas and electricity cost in the US now: %s average prices, the change in a year and since 2020, "
