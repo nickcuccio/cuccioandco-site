@@ -1,0 +1,33 @@
+{
+ "_doc": "North Jersey Number of the Week. Each week: add one entry at the TOP of weeks (checked number + source links), then run python3 scripts/nj_number.py (rebuilds /north-jersey-number + /es/numero-del-norte-de-nueva-jersey, sitemap lastmod). Pick the next topic from queue and move it out. Every number needs a primary source link. Weekly task trig: see memory youtube-channel.md. Rent by county and property tax by county already have Spanish Shorts (Dec 14 uploads): skip as topics.",
+ "weeks": [
+  {
+   "date": "2026-12-11",
+   "num": "-44%",
+   "en": {
+    "k": "Homes for sale",
+    "t": "North Jersey has 44% fewer homes for sale than in 2019",
+    "body": "<p>In September 2026, Bergen, Essex, Hudson and Passaic had 4,886 homes for sale. In September 2019 they had 8,714. That is 44% fewer.</p><p>Bergen fell the most: 3,909 to 1,801 (-54%). Passaic fell 50% and Essex 49%. Hudson barely moved (-7%).</p><p>New Jersey says it needs 35,000 to 41,000 new homes a year for the next 10 years. From 2010 to 2020 it built about 21,000 a year. Few homes and many buyers is what pushed prices up 5.7% to 7.5% a year here over the last 10 years.</p>",
+    "src": "Homes for sale: <a href=\"https://fred.stlouisfed.org/series/ACTLISCOU34003\" target=\"_blank\" rel=\"noopener\">Realtor.com active listings via FRED</a> (Bergen; same series for each county), Sept. 2019 vs. Sept. 2026. Homes needed and built: New Jersey housing plan, October 2026. Price growth: FHFA House Price Index, 2015–2025.",
+    "cta": "Rent or buy? Run your county's numbers",
+    "cta_href": "/rent-vs-buy-north-jersey"
+   },
+   "es": {
+    "k": "Casas a la venta",
+    "t": "El norte de NJ tiene 44% menos casas a la venta que en 2019",
+    "body": "<p>En septiembre de 2026, Bergen, Essex, Hudson y Passaic tenían 4,886 casas a la venta. En septiembre de 2019 tenían 8,714. Son 44% menos.</p><p>Bergen bajó más: de 3,909 a 1,801 (-54%). Passaic bajó 50% y Essex 49%. Hudson casi no cambió (-7%).</p><p>Nueva Jersey dice que necesita de 35,000 a 41,000 casas nuevas al año por los próximos 10 años. De 2010 a 2020 construyó unas 21,000 al año. Pocas casas y muchos compradores subieron los precios aquí de 5.7% a 7.5% al año en los últimos 10 años.</p>",
+    "src": "Casas a la venta: <a href=\"https://fred.stlouisfed.org/series/ACTLISCOU34003\" target=\"_blank\" rel=\"noopener\">anuncios activos de Realtor.com vía FRED</a> (Bergen; la misma serie para cada condado), sept. 2019 vs. sept. 2026. Casas necesarias y construidas: plan de vivienda de Nueva Jersey, octubre de 2026. Precios: Índice de Precios de Vivienda FHFA, 2015–2025.",
+    "cta": "¿Rentar o comprar? Haga la cuenta de su condado",
+    "cta_href": "/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey"
+   }
+  }
+ ],
+ "queue": [
+  "Bergen median home value $655,400 (ACS 2024), highest of the four",
+  "Hudson home prices +7.5% a year over 10 years (FHFA), fastest of the four",
+  "NY-Newark rent up 3.5% a year since 1995 (BLS rent index)",
+  "NJ minimum wage $16.48 from Jan 1, 2027 (NJ DOL)",
+  "North Jersey gas price vs US (EIA/BLS Newark)",
+  "Commute: NJ Transit / PATH fare changes 2027 (check agency)"
+ ]
+}
