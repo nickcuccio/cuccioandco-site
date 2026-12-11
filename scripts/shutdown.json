@@ -3,18 +3,28 @@
  "state": "pending",
  "deadline": "2026-12-12T05:00:00Z",
  "updated": [
-  "Dec. 10, 2026, 8:00 AM ET",
-  "10 de dic. de 2026, 8:00 a.m. ET"
+  "Dec. 11, 2026, 4:45 PM ET",
+  "11 de dic. de 2026, 4:45 p.m. ET"
  ],
  "headline": [
-  "The Senate is now taking up the House stopgap. A first vote could come Friday, hours before the deadline.",
-  "El Senado ahora toma la medida temporal de la Cámara. Una primera votación podría llegar el viernes, horas antes del plazo."
+  "The Senate advanced the House stopgap Friday. A final vote is expected tonight, before the midnight deadline.",
+  "El Senado avanzó el viernes la medida temporal de la Cámara. Se espera la votación final esta noche, antes del plazo de medianoche."
  ],
  "home": [
   "Shutdown Watch: Funding runs out Friday midnight · What it means for your money →",
   "Cierre del gobierno: los fondos se acaban el viernes a medianoche · Qué significa para su dinero →"
  ],
  "timeline": [
+  {
+   "d": [
+    "Fri, Dec 11",
+    "Vie, 11 dic"
+   ],
+   "en": "The Senate advances the House-passed stopgap in a procedural vote. A final vote is expected later Friday; if it passes, the bill goes to President Trump to sign. It funds most programs through March 19, 2027.",
+   "es": "El Senado avanza en una votación de procedimiento la medida temporal que aprobó la Cámara. Se espera la votación final más tarde el viernes; si pasa, la ley va al presidente Trump para su firma. Da fondos a la mayoría de los programas hasta el 19 de marzo de 2027.",
+   "src": "https://www.govexec.com/management/2026/12/stopgap-funding-bill-avert-government-shutdown-clears-early-senate-vote/417736/",
+   "sn": "Government Executive"
+  },
   {
    "d": [
     "Fri, Dec 11, 11:59 PM ET",
