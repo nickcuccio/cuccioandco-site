@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday Gift Budget Calculator | Cuccio &amp; Co.</title>
+<meta name="description" content="Add up holiday gifts and extras, and see what it costs on a credit card. A calculator by Cuccio &amp; Co.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://cuccioandco.com/holiday-gift-budget-calculator">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffaf3;--ink:#11181c;--soft:#4a5a55;--g:#14623f;--gd:#0d3f29;--g2:#edf5ee;--red:#c8102e;--rule:#dfe8e2}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{font:15px/1.45 "Public Sans",system-ui,sans-serif;background:transparent;color:var(--ink)}
+html.solo{background:var(--bg)}html.solo body{max-width:600px;margin:16px auto;padding:0 12px}
+.w{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg)}
+.top{background:var(--gd);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.top h1{font-size:16px;margin:0;flex:1;line-height:1.25;font-weight:800}
+.lg{background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:1px 11px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;flex:none}
+.bd{padding:10px 14px 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:end}
+label{display:block;font-weight:600;font-size:13.5px;line-height:1.3;margin:6px 0 0}
+input,select{display:block;width:100%;margin-top:3px;font-family:inherit;font-weight:700;font-size:16px;padding:7px 9px;border:1.5px solid #cbd9d0;border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus{outline:2px solid var(--g);outline-offset:1px}
+.res{background:var(--g2);border-radius:12px;padding:8px 12px 10px;margin-top:12px}
+.big{font-weight:600;color:var(--soft);font-size:13.5px}.big b{display:block;font-size:28px;line-height:1.15;color:var(--g);font-weight:800}.big small{display:block;font-size:13px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}td{padding:5px 0;border-top:1px solid #d3e3d8}td+td{text-align:right;font-weight:700;white-space:nowrap;padding-left:8px}
+.split{display:flex;height:16px;border-radius:6px;overflow:hidden;margin-top:8px}.split i{display:block;height:100%}
+.key{font-size:12px;color:var(--soft);margin-top:5px;line-height:1.6}.key span{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 3px 0 8px;vertical-align:middle}.key span:first-child{margin-left:0}
+.hb{margin-top:8px;font-size:12.5px}.hb div{display:flex;align-items:center;gap:8px;margin:4px 0}.hb>div>span{width:64px;flex:none;color:var(--soft)}.hb i{display:block;height:13px;border-radius:5px;min-width:2px}.hb b{white-space:nowrap}
+.warn{color:var(--red);font-weight:700}
+.msg{font-weight:700;font-size:13.5px;margin:8px 0 0}
+.note{font-size:12px;color:var(--soft);margin:8px 0 0}
+.ft{font-size:12.5px;padding:8px 14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.ft a{color:var(--g);font-weight:700;text-decoration:none}.ft a:hover{text-decoration:underline}.ft a.nl{color:var(--red)}
+
+</style>
+</head>
+<body>
+<script>try{if(window.self===window.top)document.documentElement.classList.add('solo')}catch(e){}</script>
+<div class="w">
+<div class="top"><h1 data-t="h">Holiday Gift Budget</h1><button class="lg" id="lg" type="button" aria-label="Español">ES</button></div>
+<div class="bd">
+<div id="ppl"></div>
+<div class="two">
+<label><span data-t="q1">Wrapping, shipping ($)</span><input id="wr" type="number" min="0" step="5" value="40" inputmode="decimal"></label>
+<label><span data-t="q2">Food, travel ($)</span><input id="ho" type="number" min="0" step="10" value="150" inputmode="decimal"></label>
+</div>
+<label><span data-t="q3">If it goes on a card: you pay a month ($)</span><input id="cp" type="number" min="0" step="10" value="100" inputmode="decimal"></label>
+<div class="res" aria-live="polite">
+<div class="big"><span data-t="r1">Holiday total</span> <b id="out">–</b><small id="yr"></small></div>
+<p class="msg" id="msg"></p>
+</div>
+<p class="note" data-t="disc">Card cost uses the average rate on cards that charge interest, 22.36% (Federal Reserve G.19). General information, not financial advice.</p>
+</div>
+<div class="ft"><a id="home" href="https://cuccioandco.com/holiday-gift-budget-calculator" target="_blank" rel="noopener">Calculator by Cuccio &amp; Co.</a><a id="nlk" class="nl" href="https://cuccioandco.com/newsletter" target="_blank" rel="noopener">Get the Weekly Money Brief →</a></div>
+</div>
+<script>
+(function(){
+const APR=22.36;
+const ES={"h":"Presupuesto de Regalos","q1":"Envoltura, envío ($)","q2":"Comida, viajes ($)","q3":"Si va a la tarjeta: paga al mes ($)","r1":"Total de las fiestas","disc":"El costo en tarjeta usa la tasa promedio de las tarjetas que cobran interés, 22.36% (Reserva Federal G.19). Información general, no es asesoría financiera."};
+ES.home='Calculadora de Cuccio &amp; Co.';ES.nlk='Reciba el Resumen Semanal de Dinero →';
+const $=id=>document.getElementById(id),ES_=()=>document.documentElement.lang==='es';
+const PP={en:[['Mom',75],['Dad',75],['Partner',150],['Kids',200],['Friends',100]],es:[['Mamá',75],['Papá',75],['Pareja',150],['Niños',200],['Amigos',100]]};
+function rows(l){const L=l==='es'?['Persona','Monto ($)']:['Person','Amount ($)'],old=[...document.querySelectorAll('.pa')].map(x=>x.value);
+ $('ppl').innerHTML=PP[l].map((g,i)=>'<div class="two"><label><span>'+L[0]+'</span><input class="pn" type="text" value="'+g[0]+'"></label><label><span>'+L[1]+'</span><input class="pa" type="number" min="0" step="5" value="'+(old[i]!==undefined?old[i]:g[1])+'" inputmode="decimal"></label></div>').join('');
+ document.querySelectorAll('#ppl input').forEach(e=>e.addEventListener('input',calc))}
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);EN.home=$('home').innerHTML;EN.nlk=$('nlk').innerHTML;
+let host='';try{host=(document.referrer?new URL(document.referrer).hostname:'').replace(/^www\./,'')}catch(e){}
+function out(path,l){const q=new URLSearchParams();if(l==='es')q.set('lang','es');q.set('utm_source','embed');q.set('utm_medium','calculator');q.set('utm_campaign','gifts');if(host)q.set('utm_content',host);return 'https://cuccioandco.com/'+path+'?'+q}
+function set(l){const d=l==='es'?ES:EN;document.querySelectorAll('[data-t]').forEach(e=>{if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});
+ $('home').innerHTML=d.home;$('home').href=out(l==='es'?'es/calculadora-de-presupuesto-de-regalos':'holiday-gift-budget-calculator',l);$('nlk').innerHTML=d.nlk;$('nlk').href=out('newsletter',l);
+ const b=$('lg');b.textContent=l==='es'?'EN':'ES';b.setAttribute('aria-label',l==='es'?'English':'Español');document.documentElement.lang=l;rows(l);calc()}
+/* Same math as /holiday-gift-budget-calculator */
+const n=i=>Math.max(0,+$(i).value||0),u=v=>'$'+Math.round(isFinite(v)?Math.max(0,v):0).toLocaleString('en-US');
+function card(b,pay){if(!b)return[0,0];const r=APR/1200;if(pay<=b*r)return[-1,0];let m=0,i=0;while(b>0.005&&m<600){const x=b*r;i+=x;b=b+x-pay;m++}return[m,i]}
+function calc(){const es=ES_();let g=0;document.querySelectorAll('.pa').forEach(x=>g+=Math.max(0,+x.value||0));const t=g+n('wr')+n('ho'),c=card(t,n('cp'));
+ $('out').textContent=u(t);$('yr').textContent=(es?'Para pagarlo en efectivo el próximo año: ':'Cash next year: ')+u(t/12)+(es?' al mes desde enero':' a month from January');
+ $('msg').textContent=c[0]<0?(es?'Ese pago no cubre el interés.':'That payment does not cover the interest.'):(t?(es?'En tarjeta: '+c[0]+(c[0]===1?' mes':' meses')+' y '+u(c[1])+' de interés.':'On a card: '+c[0]+(c[0]===1?' month':' months')+' and '+u(c[1])+' in interest.'):'')}
+['wr','ho','cp'].forEach(i=>$(i).addEventListener('input',calc));
+let l='en';try{l=new URLSearchParams(location.search).get('lang')==='es'?'es':'en'}catch(e){}
+set(l);$('lg').onclick=()=>set(ES_()?'en':'es');
+})();
+</script>
+</body>
+</html>

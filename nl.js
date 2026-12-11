@@ -5,6 +5,83 @@
 (function () {
   // share links (ref.js) ride along with every sign-up box
   if (!window.CCRef && !document.querySelector('script[src^="/ref.js"]')) { var rs = document.createElement("script"); rs.src = "/ref.js?v=1"; rs.defer = true; document.head.appendChild(rs); }
+  // Every Kit form on the page signs up in place: no new tab, a "check your inbox" note instead.
+  // Kit answers JSON with CORS (checked Dec 7, 2026). If the call fails, the form posts the old way.
+  var KIT = 'form[action*="app.kit.com/forms/"]';
+  function done(f) {
+    try { localStorage.setItem("nlxDone", "1"); } catch (e) {}
+    var b = document.getElementById("nlxbar"); if (b && !b.contains(f)) b.remove();
+    var n = document.createElement("p");
+    n.className = "nlx-ok"; n.setAttribute("role", "status");
+    n.style.cssText = "margin:0;padding:14px 16px;border-radius:10px;background:#e8f5ec;color:#0d3f29;font-weight:700;font-size:16px;line-height:1.45";
+    n.innerHTML = '<span class="en">Almost done: check your inbox and tap Confirm. Your 2027 Money Checklist comes right after.</span><span class="es">Casi listo: revise su correo y toque Confirmar. Su Lista de Dinero 2027 llega justo después.</span>';
+    if (!document.getElementById("nlx-okcss")) { var c = document.createElement("style"); c.id = "nlx-okcss"; c.textContent = "html[lang^='es'] .nlx-ok .en,html:not([lang^='es']) .nlx-ok .es{display:none!important}"; document.head.appendChild(c); }
+    f.parentNode.replaceChild(n, f);
+  }
+  function hook(f) {
+    if (f.dataset.nlxHooked) return; f.dataset.nlxHooked = "1"; tagSource(f);
+    f.addEventListener("submit", function (ev) {
+      if (!window.fetch || !window.URLSearchParams) return;
+      ev.preventDefault();
+      var btn = f.querySelector("button"); if (btn) btn.disabled = true;
+      var body = new URLSearchParams(new FormData(f));
+      fetch(f.action, { method: "POST", headers: { Accept: "application/json" }, body: body })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.status === "failed") {
+            if (btn) btn.disabled = false;
+            var i = f.querySelector("input[type=email]"); if (i) { i.setCustomValidity(document.documentElement.lang.indexOf("es") === 0 ? "Revise su correo electrónico." : "Please check your email address."); i.reportValidity(); i.addEventListener("input", function () { i.setCustomValidity(""); }, { once: true }); }
+            return;
+          }
+          done(f);
+        })
+        .catch(function () { f.removeAttribute("target"); HTMLFormElement.prototype.submit.call(f); });
+    });
+  }
+  function tagSource(f) {
+    if (f.querySelector('input[name="referrer"]')) return;
+    var r = document.createElement("input"); r.type = "hidden"; r.name = "referrer"; var us = ""; try { us = new URLSearchParams(location.search).get("utm_source") || sessionStorage.getItem("nlSrc") || ""; if (us) sessionStorage.setItem("nlSrc", us); } catch (e) {} r.value = location.origin + location.pathname + (us ? "?utm_source=" + encodeURIComponent(us) : "");
+    f.appendChild(r);
+  }
+  function hookAll() { document.querySelectorAll(KIT).forEach(hook); }
+  hookAll();
+  document.addEventListener("DOMContentLoaded", hookAll);
+
+  // Slim bottom bar for readers who scroll past the fold without reaching a sign-up box.
+  // Shows once a reader is 35% down the page, never on /newsletter, /welcome or embeds,
+  // never after a sign-up, and stays closed 14 days after the reader closes it.
+  function bar() {
+    var path = location.pathname;
+    if (/^\/(embed\/|newsletter|welcome|planner-thanks|404)/.test(path)) return;
+    try { if (localStorage.getItem("nlxDone") || Date.now() - (+localStorage.getItem("nlxBarClosed") || 0) < 14 * 864e5) return; } catch (e) { return; }
+    var shown = false;
+    function inView(el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }
+    function check() {
+      if (shown) return;
+      var box = document.getElementById("newsletter");
+      var h = document.documentElement.scrollHeight - innerHeight;
+      if (h < 400 || scrollY / h < 0.35) return;
+      if (box && inView(box)) return;
+      if (document.getElementById("ccck")) return; // wait until the cookie banner is answered
+      shown = true; removeEventListener("scroll", check);
+      var mb = document.querySelector(".mbar"), off = mb && getComputedStyle(mb).display !== "none" ? mb.offsetHeight : 0;
+      var d = document.createElement("div");
+      d.id = "nlxbar"; d.setAttribute("role", "region"); d.setAttribute("aria-label", "Weekly Money Brief");
+      d.innerHTML = '<style>html[lang^="es"] #nlxbar .en,html:not([lang^="es"]) #nlxbar .es{display:none!important}#nlxbar{position:fixed;left:0;right:0;z-index:60;background:#0d3f29;color:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.25);padding:12px 16px;transform:translateY(110%);transition:transform .35s}#nlxbar.on{transform:none}#nlxbar .w{max-width:980px;margin:0 auto;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}#nlxbar b{font-size:16px;line-height:1.3;flex:1 1 260px;padding-right:34px}#nlxbar b small{display:block;font-weight:500;color:#cfe3d7;font-size:13px;margin-top:2px}#nlxbar form{display:flex;gap:8px;flex:1 1 280px;max-width:100%;margin:0}#nlxbar input{flex:1;min-width:0;min-height:44px;padding:10px 12px;border:0;border-radius:9px;font:inherit;font-size:16px;color:#11181c}#nlxbar button[type=submit]{min-height:44px;padding:10px 16px;border:0;border-radius:9px;background:#c8102e;color:#fff;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}#nlxbar .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}#nlxbar .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}@media print{#nlxbar{display:none}}@media(prefers-reduced-motion:reduce){#nlxbar{transition:none}}</style>' +
+        '<div class="w"><b><span class="en">What moved your money this week, every Friday.</span><span class="es">Lo que movió su dinero esta semana, cada viernes.</span><small><span class="en">Five minutes, English and Spanish. Plus the 2027 Money Checklist.</span><span class="es">Cinco minutos, en español e inglés. Más la Lista de Dinero 2027.</span></small></b>' +
+        '<form action="https://app.kit.com/forms/10289646/subscriptions" method="post" target="_blank"><label class="sr" for="nlxbar-email">Email</label><input id="nlxbar-email" type="email" name="email_address" required placeholder="you@email.com" autocomplete="email"><button type="submit"><span class="en">Sign Me Up</span><span class="es">Suscribirme</span></button></form></div>' +
+        '<button type="button" class="x" aria-label="Close">×</button>';
+      d.style.bottom = off + "px";
+      document.body.appendChild(d);
+      hook(d.querySelector("form"));
+      d.querySelector("form").addEventListener("submit", function () { if (window.gtag) window.gtag("event", "sign_up", { method: "money_brief", box: "bar", page_path: location.pathname, transport_type: "beacon" }); });
+      d.querySelector(".x").onclick = function () { try { localStorage.setItem("nlxBarClosed", String(Date.now())); } catch (e) {} d.remove(); };
+      requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("on"); }); });
+    }
+    addEventListener("scroll", check, { passive: true });
+  }
+  if (document.body) bar(); else document.addEventListener("DOMContentLoaded", bar);
+
   if (document.getElementById("newsletter") || document.querySelector(".nlx")) return;
   var main = document.querySelector("main");
   if (!main) return;
@@ -31,12 +108,28 @@
     debt: ["Card Rates Follow the Fed. So Does Your Payoff Date.", "Las Tasas de Tarjetas Siguen a la Fed. Su Fecha Final También."],
     grow: ["Rates Change. So Does This Number.", "Las Tasas Cambian. Este Número También."],
     budget: ["Prices Change Every Month. Stay Ahead of Them.", "Los Precios Cambian Cada Mes. Adelántese."],
-    tax: ["Tax Season Moves Fast. Keep Up Every Friday.", "Los Impuestos Cambian Rápido. Manténgase al Día Cada Viernes."]
+    tax: ["Tax Season Moves Fast. Keep Up Every Friday.", "Los Impuestos Cambian Rápido. Manténgase al Día Cada Viernes."],
+    quiz: ["Put Your Money Style to Work Every Friday.", "Ponga Su Estilo a Trabajar Cada Viernes."],
+    pay: ["Your 2027 Paycheck Moves With Taxes and Prices.", "Su Sueldo 2027 Cambia con los Impuestos y los Precios."],
+    retire: ["Markets Move Your Retirement Number. Track Them Every Friday.", "Los Mercados Mueven Su Número de Jubilación. Sígalos Cada Viernes."],
+    gift: ["Prices Move Your Gift Budget. Stay Ahead of Them.", "Los Precios Mueven Su Presupuesto de Regalos. Adelántese."],
+    worth: ["Markets Move Your Net Worth. Know Why, Every Friday.", "Los Mercados Mueven Su Patrimonio. Sepa Por Qué, Cada Viernes."],
+    prices: ["Prices Move Every Month. See What Moved, Every Friday.", "Los Precios Cambian Cada Mes. Vea Qué Cambió, Cada Viernes."],
+    ask: ["Answers Run in the Friday Brief. Don't Miss Yours.", "Las Respuestas Salen en el Resumen del Viernes. No Se Pierda la Suya."],
+    y2027: ["The 2027 Numbers Keep Changing. Get Every Update Friday.", "Las Cifras de 2027 Siguen Cambiando. Reciba Cada Novedad el Viernes."]
   };
   var map = { "mortgage-calculator": "mortgage", "calculadora-de-hipoteca": "mortgage", "loan-calculator": "loan", "calculadora-de-prestamos": "loan",
     "debt-payoff-calculator": "debt", "calculadora-para-pagar-deudas": "debt", "compound-interest-calculator": "grow", "calculadora-de-interes-compuesto": "grow",
-    "budget-calculator": "budget", "calculadora-de-presupuesto": "budget", "tax-calculator": "tax", "calculadora-de-impuestos-trabajador-independiente": "tax" };
-  var head = (calc && H[map[slug]]) || ["What Moved Your Money This Week", "Lo Que Movió Su Dinero Esta Semana"];
+    "budget-calculator": "budget", "calculadora-de-presupuesto": "budget", "tax-calculator": "tax", "calculadora-de-impuestos-trabajador-independiente": "tax",
+    "2027-paycheck-calculator": "pay", "calculadora-de-sueldo-neto-2027": "pay", "retirement-calculator": "retire", "calculadora-de-jubilacion": "retire",
+    "holiday-gift-budget-calculator": "gift", "calculadora-de-presupuesto-de-regalos": "gift", "net-worth-calculator": "worth", "calculadora-de-patrimonio-neto": "worth",
+    "2027-money-reset": "y2027", "reinicio-de-dinero-2027": "y2027", "2027-401k-ira-limits": "y2027", "limites-401k-ira-2027": "y2027",
+    "2027-tax-brackets": "y2027", "tramos-de-impuestos-2027": "y2027", "2027-social-security-changes": "y2027", "cambios-seguro-social-2027": "y2027",
+    "2027-goal-planner": "y2027", "planificador-de-metas-2027": "y2027", "tax-dates-2027": "y2027",
+    "grocery-prices": "prices", "precios-de-comida-y-gasolina": "prices", "ask-nick": "ask", "preguntele-a-nick": "ask" };
+  // a page can ask for its own headline with <div data-nl="key"> (key in H), e.g. the money quiz
+  var spotKey = (main.querySelector("[data-nl]") || {}).getAttribute ? main.querySelector("[data-nl]").getAttribute("data-nl") : "";
+  var head = H[map[slug]] || (spotKey && H[spotKey]) || ["What Moved Your Money This Week", "Lo Que Movió Su Dinero Esta Semana"];
   var s = document.createElement("section");
   s.className = "nlx";
   s.id = "newsletter";
@@ -62,11 +155,12 @@
     if (rn) main.insertBefore(s, rn); else main.appendChild(s);
   }
   place();
+  hook(s.querySelector("form"));
   if (window.CCRef) window.CCRef.scan();
   // GA4: count sign-ups (no email or query string is sent)
   s.querySelector("form").addEventListener("submit", function () {
     if (/^\/embed\//.test(location.pathname) || !window.gtag) return;
-    window.gtag("event", "sign_up", { method: "money_brief", box: calc ? "calculator" : "page", page_path: location.pathname, transport_type: "beacon" });
+    window.gtag("event", "sign_up", { method: "money_brief", box: calc ? "calculator" : (spotKey && H[spotKey] ? spotKey : "page"), tool: map[slug] || "", page_path: location.pathname, transport_type: "beacon" });
   });
   // article.js may add "Read Next" after this runs: keep the box above it
   if (!spot && !calcTop && !main.querySelector(".readnext")) {

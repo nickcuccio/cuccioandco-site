@@ -217,3 +217,6 @@ if __name__ == '__main__':
     if sys.argv[1] != '--rebuild':
         write_issue(json.load(open(sys.argv[1], encoding='utf-8')))
     rebuild()
+    # /newsletter's Recent Issues changed: rebuild its Spanish copy (/es/boletin-semanal-de-dinero)
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_spanish_pages.py'), 'newsletter'], check=True)

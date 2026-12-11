@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Calculator | Cuccio &amp; Co.</title>
+<meta name="description" content="What steady saving turns into, with monthly deposits and compound growth. A calculator by Cuccio &amp; Co.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://cuccioandco.com/compound-interest-calculator">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffaf3;--ink:#11181c;--soft:#4a5a55;--g:#14623f;--gd:#0d3f29;--g2:#edf5ee;--red:#c8102e;--rule:#dfe8e2}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{font:15px/1.45 "Public Sans",system-ui,sans-serif;background:transparent;color:var(--ink)}
+html.solo{background:var(--bg)}html.solo body{max-width:600px;margin:16px auto;padding:0 12px}
+.w{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg)}
+.top{background:var(--gd);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.top h1{font-size:16px;margin:0;flex:1;line-height:1.25;font-weight:800}
+.lg{background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:1px 11px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;flex:none}
+.bd{padding:10px 14px 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:end}
+label{display:block;font-weight:600;font-size:13.5px;line-height:1.3;margin:6px 0 0}
+input,select{display:block;width:100%;margin-top:3px;font-family:inherit;font-weight:700;font-size:16px;padding:7px 9px;border:1.5px solid #cbd9d0;border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus{outline:2px solid var(--g);outline-offset:1px}
+.res{background:var(--g2);border-radius:12px;padding:8px 12px 10px;margin-top:12px}
+.big{font-weight:600;color:var(--soft);font-size:13.5px}.big b{display:block;font-size:28px;line-height:1.15;color:var(--g);font-weight:800}.big small{display:block;font-size:13px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}td{padding:5px 0;border-top:1px solid #d3e3d8}td+td{text-align:right;font-weight:700;white-space:nowrap;padding-left:8px}
+.split{display:flex;height:16px;border-radius:6px;overflow:hidden;margin-top:8px}.split i{display:block;height:100%}
+.key{font-size:12px;color:var(--soft);margin-top:5px;line-height:1.6}.key span{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 3px 0 8px;vertical-align:middle}.key span:first-child{margin-left:0}
+.hb{margin-top:8px;font-size:12.5px}.hb div{display:flex;align-items:center;gap:8px;margin:4px 0}.hb>div>span{width:64px;flex:none;color:var(--soft)}.hb i{display:block;height:13px;border-radius:5px;min-width:2px}.hb b{white-space:nowrap}
+.warn{color:var(--red);font-weight:700}
+.msg{font-weight:700;font-size:13.5px;margin:8px 0 0}
+.note{font-size:12px;color:var(--soft);margin:8px 0 0}
+.ft{font-size:12.5px;padding:8px 14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.ft a{color:var(--g);font-weight:700;text-decoration:none}.ft a:hover{text-decoration:underline}.ft a.nl{color:var(--red)}
+#bars{display:flex;align-items:flex-end;gap:2px;height:84px;margin-top:8px}#bars div{flex:1;display:flex;flex-direction:column-reverse;min-width:1px}#bars i{display:block}
+</style>
+</head>
+<body>
+<script>try{if(window.self===window.top)document.documentElement.classList.add('solo')}catch(e){}</script>
+<div class="w">
+<div class="top"><h1 data-t="h">Compound Interest Calculator</h1><button class="lg" id="lg" type="button" aria-label="Español">ES</button></div>
+<div class="bd">
+<div class="two">
+<label><span data-t="q1">Starting amount ($)</span><input id="start" type="number" min="0" step="100" value="1000" inputmode="decimal"></label>
+<label><span data-t="q2">Added each month ($)</span><input id="add" type="number" min="0" step="25" value="200" inputmode="decimal"></label>
+<label><span data-t="q3">Yearly return (%)</span><input id="rate" type="number" min="0" max="50" step="0.1" value="7" inputmode="decimal"></label>
+<label><span data-t="q4">Years</span><input id="yrs" type="number" min="1" max="60" step="1" value="25" inputmode="numeric"></label>
+</div>
+<div class="res" aria-live="polite">
+<div class="big"><span id="afterl">–</span> <b id="fv">–</b></div>
+<div id="bars" aria-hidden="true"></div>
+<div class="key"><span style="background:#14623f"></span><b data-t="k1" style="font-weight:400">What you put in</b><span style="background:#e3a83b"></span><b data-t="k2" style="font-weight:400">Growth</b></div>
+<table>
+<tr><td data-t="t1">What you put in</td><td id="inn">–</td></tr>
+<tr><td data-t="t2">Growth</td><td id="gr">–</td></tr>
+<tr><td data-t="t3">With $50 more a month</td><td id="m50">–</td></tr>
+<tr><td data-t="t4">If you wait 5 years to start</td><td id="w5">–</td></tr>
+</table>
+</div>
+<p class="note" data-t="disc">Monthly compounding, deposits at the end of each month, before taxes, fees and inflation. Returns are not guaranteed.</p>
+</div>
+<div class="ft"><a id="home" href="https://cuccioandco.com/compound-interest-calculator" target="_blank" rel="noopener">Calculator by Cuccio &amp; Co.</a><a id="nlk" class="nl" href="https://cuccioandco.com/newsletter" target="_blank" rel="noopener">Get the Weekly Money Brief →</a></div>
+</div>
+<script>
+(function(){
+const ES={"h": "Calculadora de Interés Compuesto", "q1": "Cantidad inicial ($)", "q2": "Lo que agrega cada mes ($)", "q3": "Rendimiento anual (%)", "q4": "Años", "k1": "Lo que usted pone", "k2": "Crecimiento", "t1": "Lo que usted pone", "t2": "Crecimiento", "t3": "Con $50 más al mes", "t4": "Si espera 5 años para empezar", "disc": "Interés compuesto mensual, depósitos al final de cada mes, antes de impuestos, comisiones e inflación. Los rendimientos no están garantizados."};
+ES.home='Calculadora de Cuccio &amp; Co.';ES.nlk='Reciba el Resumen Semanal de Dinero →';
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);EN.home=document.getElementById('home').innerHTML;EN.nlk=document.getElementById('nlk').innerHTML;
+const $=id=>document.getElementById(id),ES_=()=>document.documentElement.lang==='es';
+/* Clicks out carry utm tags so GA4 (on cuccioandco.com, after its own consent check) can tell embed visits apart. utm_content = the host site's domain, nothing personal. */
+let host='';try{host=(document.referrer?new URL(document.referrer).hostname:'').replace(/^www\./,'')}catch(e){}
+function out(path,l){const q=new URLSearchParams();if(l==='es')q.set('lang','es');q.set('utm_source','embed');q.set('utm_medium','calculator');q.set('utm_campaign','compound-interest');if(host)q.set('utm_content',host);return 'https://cuccioandco.com/'+path+'?'+q}
+function set(l){const d=l==='es'?ES:EN;document.querySelectorAll('[data-t]').forEach(e=>{if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});
+ $('home').innerHTML=d.home;$('home').href=out('compound-interest-calculator',l);$('nlk').innerHTML=d.nlk;$('nlk').href=out('newsletter',l);
+ const b=$('lg');b.textContent=l==='es'?'EN':'ES';b.setAttribute('aria-label',l==='es'?'English':'Español');document.documentElement.lang=l;calc()}
+const usd=v=>'$'+(isFinite(v)?v:0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),usd0=v=>'$'+Math.round(isFinite(v)?v:0).toLocaleString('en-US'),num=id=>Math.max(0,+$(id).value||0);
+/* Same math as /compound-interest-calculator */
+const TX={en:{after:'After ',y:' years'},es:{after:'Después de ',y:' años'}};
+function grow(s,a,rate,yrs){const r=rate/1200,out=[];let b=s,p=s;for(let m=1;m<=yrs*12;m++){b=b*(1+r)+a;p+=a;if(m%12===0)out.push({b:b,p:p})}return out}
+function calc(){const t=TX[ES_()?'es':'en'],s=num('start'),a=num('add'),rate=Math.min(50,num('rate')),y=Math.min(60,Math.max(1,Math.round(num('yrs'))||1));
+ const g=grow(s,a,rate,y),e=g[g.length-1];$('afterl').textContent=t.after+y+t.y;$('fv').textContent=usd0(e.b);$('inn').textContent=usd0(e.p);$('gr').textContent=usd0(e.b-e.p);
+ const g2=grow(s,a+50,rate,y);$('m50').textContent=usd0(g2[g2.length-1].b);
+ const g3=y>5?grow(s,a,rate,y-5):null;$('w5').textContent=g3?usd0(g3[g3.length-1].b):'–';
+ const mx=Math.max(e.b,1);$('bars').innerHTML=g.map(x=>'<div><i style="height:'+(Math.min(x.p,x.b)/mx*80)+'px;background:#14623f"></i><i style="height:'+(Math.max(0,x.b-x.p)/mx*80)+'px;background:#e3a83b"></i></div>').join('')}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+let l='en';try{l=new URLSearchParams(location.search).get('lang')==='es'?'es':'en'}catch(e){}
+set(l);$('lg').onclick=()=>set(ES_()?'en':'es');
+})();
+</script>
+</body>
+</html>
