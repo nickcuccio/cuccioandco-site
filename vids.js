@@ -8,6 +8,7 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'', es:'6LUAnPAn6bg', t:['NJ Numbers, Ep. 1: NJ sales tax is 6.625%','Números de Nueva Jersey, Ep. 1: el impuesto de ventas es 6.625%'], at:'2026-12-11T10:40:00Z', p:['/es/impuesto-de-ventas-nueva-jersey','/new-jersey-sales-tax-basics']},
     {en:'0E173Yg5CBE', es:'VO3vwT8P7w4', t:['Buy the Dip, Ep. 2: the S&P 500 fell 2.9%. Now what?','Compre en la Caída, Ep. 2: el S&P 500 bajó 2.9%. ¿Y ahora?'], at:'2026-12-10T21:50:00Z', ae:'2026-12-10T22:00:00Z', p:['/buy-the-dip','/stock-market-tracker']},
     {en:'tAYi-BRPd3w', es:'U2NKwXt02IM', t:['Ask Nick #1: my favorite money habit','Pregúntele a Nick #1: mi hábito de dinero favorito'], at:'2026-12-10T13:10:00Z', p:['/ask-nick','/es/preguntele-a-nick']},
     {en:'6R4eb_FQo_w', es:'h5mTVSNHH8A', t:['The Fed raised rates to 4%–4.25%: what it means for your money','La Fed subió las tasas a 4%–4.25%: qué significa para su dinero'], at:'2026-12-09T19:15:00Z', p:['/fed-decision-december-2026','/es/decision-de-la-fed-diciembre-2026','/fed-tracker']},
