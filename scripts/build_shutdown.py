@@ -128,7 +128,7 @@ open(R + SLUG + ".html", "w", encoding="utf-8").write(head + main + foot)
 
 # homepage line
 ix = open(R + "index.html", encoding="utf-8").read()
-line = '<!--SHUTDOWN--><a class="lmk" href="/shutdown-watch" style="color:#c8102e"><span class="en">%s</span><span class="es">%s</span></a><br><!--/SHUTDOWN-->' % (html.escape(D["home"][0]), html.escape(D["home"][1]))
+line = '<!--SHUTDOWN--><a class="lmk" href="/shutdown-watch" style="color:#c8102e"><span class="en">%s</span><span class="es">%s</span></a><!--/SHUTDOWN-->' % (html.escape(D["home"][0]), html.escape(D["home"][1]))
 if D["state"] == "ended":
     line = "<!--SHUTDOWN--><!--/SHUTDOWN-->"
 if "<!--SHUTDOWN-->" in ix:
