@@ -8,3 +8,6 @@ main input:not([type=checkbox]):not([type=radio]):not([type=range]),main select{
 main input:focus-visible,main select:focus-visible,main textarea:focus-visible{outline:none;border-color:#14623f!important;box-shadow:0 0 0 4px rgba(20,98,63,.18)!important}
 main a:focus-visible,main button:focus-visible{outline:3px solid #d4a020;outline-offset:3px}
 @media (prefers-color-scheme:dark){.calc{box-shadow:0 0 0 1px var(--rule),0 2px 0 #d4a020 inset,0 24px 48px -28px rgba(0,0,0,.6)}}
+
+/* Dec 12 round 7: brand-color text highlight */
+::selection{background:#f5d76e;color:#0a2a1c}
