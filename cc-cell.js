@@ -3,6 +3,7 @@
    Dec 12: click an empty spot to type in that cell, like a real sheet. Numbers, words and formulas
    (=A1+B1, =SUM(A1:A4), =AVERAGE, =MIN, =MAX, + - * / and %). Enter moves down, Tab moves right, Esc cancels.
    Nothing is saved: a reload clears the sheet.
+   Round 10: arrow keys move between cells; an Excel-style status bar shows Average, Count and Sum.
    Round 9: hover a filled cell and drag its little corner square to fill, like Excel (Jan > Feb, 100 > 200 after two cells, formulas shift). */
 (function () {
   var hero = document.querySelector('header.hero#top');
@@ -88,7 +89,27 @@
      .replace(/[A-Z]+\d+/g, function (r) { refs.push(r); return ''; });
     return refs.some(function (r) { if (seen[r]) return false; seen[r] = 1; var v = cells[r] || ''; return /\$/.test(v) || (v[0] === '=' && refsMoney(v.slice(1), seen)); });
   }
-  function paint(changed) {
+  // Excel-style status bar: Sum, Average and Count of every number on the sheet.
+  st.textContent += '#ccStat{position:absolute;left:0;top:0;transition:top .2s,left .2s;z-index:3;display:none;gap:18px;padding:7px 14px;background:rgba(10,42,28,.82);color:#e8f2ec;font:600 12px/1 "Public Sans",system-ui,sans-serif;border-top:2px solid #ffd84d;border-right:1px solid rgba(255,255,255,.15);font-variant-numeric:tabular-nums;pointer-events:none;border-radius:0 0 6px 6px;white-space:nowrap}#ccStat b{color:#ffd84d;font-weight:700;margin-left:5px}';
+  var stat = document.createElement('div'); stat.id = 'ccStat'; stat.setAttribute('aria-live', 'polite'); hero.appendChild(stat);
+  function status() {
+    var nums = [], money = false, minX = 1e9, maxY = -1;
+    Object.keys(cells).forEach(function (ref) {
+      var raw = cells[ref], v; if (!raw) return;
+      try { v = raw[0] === '=' ? val(ref, {}) : num(raw); } catch (e) { return; }
+      if (typeof v === 'number' && !isNaN(v)) { var q = parseRef(ref); if (q.x < minX) minX = q.x; if (q.y > maxY) maxY = q.y; nums.push(v); if (/\$/.test(raw) || (raw[0] === '=' && refsMoney(raw))) money = true; }
+    });
+    if (!nums.length) { stat.style.display = 'none'; return; }
+    var es = /^es/.test(document.documentElement.lang || ''), sum = nums.reduce(function (a, b) { return a + b; }, 0);
+    function f(v) { var t = v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: money && v % 1 ? 2 : 0 }); return money ? (v < 0 ? '-$' + t.replace('-', '') : '$' + t) : t; }
+    stat.innerHTML = '<span>' + (es ? 'Promedio' : 'Average') + '<b></b></span><span>' + (es ? 'Cuenta' : 'Count') + '<b></b></span><span>' + (es ? 'Suma' : 'Sum') + '<b></b></span>';
+    var bs = stat.querySelectorAll('b'); bs[0].textContent = f(sum / nums.length); bs[1].textContent = nums.length; bs[2].textContent = f(sum);
+    stat.style.display = 'flex';
+    var hw = hero.getBoundingClientRect().width, left = Math.min(minX * W, hw - stat.offsetWidth - 8);
+    stat.style.left = Math.max(0, left) + 'px'; stat.style.top = (maxY + 1) * H + 4 + 'px';
+  }
+  function paint(changed) { paintCells(changed); status(); }
+  function paintCells(changed) {
     Object.keys(cells).forEach(function (ref) {
       var p = parseRef(ref), el = hero.querySelector('.ccv[data-r="' + ref + '"]'), o = show(ref);
       if (!o.t) { if (el) el.remove(); if (!cells[ref]) delete cells[ref]; return; }
@@ -117,6 +138,8 @@
       if (e.key === 'Enter') { e.preventDefault(); close(true, 0, e.shiftKey ? -1 : 1); }
       else if (e.key === 'Tab') { e.preventDefault(); close(true, e.shiftKey ? -1 : 1, 0); }
       else if (e.key === 'Escape') { e.preventDefault(); close(false); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); close(true, 0, e.key === 'ArrowDown' ? 1 : -1); }
+      else if ((e.key === 'ArrowRight' && ed.selectionStart === ed.value.length) || (e.key === 'ArrowLeft' && ed.selectionStart === 0 && ed.selectionEnd === 0)) { e.preventDefault(); close(true, e.key === 'ArrowRight' ? 1 : -1, 0); }
       e.stopPropagation(); // keeps site-wide typing secrets quiet while you type here
     });
     ed.addEventListener('blur', function () { setTimeout(function () { if (ed && document.activeElement !== ed) close(true); }, 0); });
