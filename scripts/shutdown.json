@@ -1,20 +1,30 @@
 {
  "_doc": "Shutdown Watch data. Edit, then: python3 scripts/build_shutdown.py (rebuilds /shutdown-watch + /es/cierre-del-gobierno, homepage line). state: pending | passed | shutdown | ended. Newest timeline item first. Keep it neutral: what happened, who voted, what it means for money. Cite a source for every item.",
- "state": "pending",
+ "state": "passed",
  "deadline": "2026-12-12T05:00:00Z",
  "updated": [
-  "Dec. 11, 2026, 10:35 PM ET",
-  "11 de dic. de 2026, 10:35 p.m. ET"
+  "Dec. 12, 2026, 2:05 PM ET",
+  "12 de dic. de 2026, 2:05 p.m. ET"
  ],
  "headline": [
-  "The Senate passed the stopgap. It now needs the President's signature.",
-  "El Senado aprobó la medida temporal. Ahora necesita la firma del presidente."
+  "Congress passed the stopgap and it was signed. No shutdown: the government is funded through March 19.",
+  "El Congreso aprobó la medida temporal y fue firmada. No hay cierre: el gobierno tiene fondos hasta el 19 de marzo."
  ],
  "home": [
-  "Shutdown Watch: Senate passed the stopgap, signature next →",
-  "Cierre: el Senado aprobó la medida, falta la firma →"
+  "No shutdown: government funded through March 19 · What it means for your money →",
+  "No hay cierre: gobierno con fondos hasta el 19 de marzo · Qué significa para su dinero →"
  ],
  "timeline": [
+  {
+   "d": [
+    "Sat, Dec 12",
+    "Sáb, 12 dic"
+   ],
+   "en": "The Senate passes the House stopgap, 82-14, and it is signed. Paychecks, benefits, flights and federal offices carry on as normal. The next deadline is March 19, 2027.",
+   "es": "El Senado aprueba la medida temporal de la Cámara, 82-14, y se firma. Los sueldos, beneficios, vuelos y oficinas federales siguen normales. El próximo plazo es el 19 de marzo de 2027.",
+   "src": "https://www.clickondetroit.com/business/2026/12/12/trump-signs-bill-that-keeps-the-government-open-and-averts-shutdown-the-next-deadline-is-in-march/",
+   "sn": "AP"
+  },
   {
    "d": [
     "Fri, Dec 11",
@@ -34,17 +44,6 @@
    "es": "El Senado avanza en una votación de procedimiento la medida temporal que aprobó la Cámara. Se espera la votación final más tarde el viernes; si pasa, la ley va al presidente Trump para su firma. Da fondos a la mayoría de los programas hasta el 19 de marzo de 2027.",
    "src": "https://www.govexec.com/management/2026/12/stopgap-funding-bill-avert-government-shutdown-clears-early-senate-vote/417736/",
    "sn": "Government Executive"
-  },
-  {
-   "d": [
-    "Fri, Dec 11, 11:59 PM ET",
-    "Vie, 11 dic, 11:59 p.m. ET"
-   ],
-   "en": "Current funding runs out. If no bill is signed, agencies start shutting down on Saturday, Dec 12.",
-   "es": "Se acaban los fondos actuales. Si no se firma una ley, las agencias empiezan a cerrar el sábado 12 de diciembre.",
-   "src": "https://www.npr.org/2026/12/09/nx-s1-6070659/government-funding-congress-shutdown",
-   "sn": "NPR",
-   "next": true
   },
   {
    "d": [
