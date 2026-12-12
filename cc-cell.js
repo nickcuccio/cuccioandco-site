@@ -40,7 +40,12 @@
     '#ccEd{position:absolute;z-index:3;width:' + W + 'px;height:' + H + 'px;box-sizing:border-box;margin:0;padding:0 7px;border:2px solid #ffd84d;border-radius:0;background:#fffdf6;color:#0a2a1c;font:600 14px/1 "Public Sans",system-ui,sans-serif;outline:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}' +
     '#ccEd.wide{width:' + (W * 2) + 'px}' +
     '#ccFx{position:absolute;z-index:3;left:0;top:0;margin-top:' + H + 'px;font:600 12px/1 "Public Sans",system-ui,sans-serif;color:#0a2a1c;background:#ffd84d;padding:5px 8px;border-radius:0 0 4px 4px;white-space:nowrap;pointer-events:none}';
-  var cells = {}, ed = null, fx = null, cur = null, hinted = false;
+  // Excel-style data bars behind numbers in any column with 2+ numbers (gold; red for negatives). Width animates via a registered custom property.
+  st.textContent += '@property --bw{syntax:"<percentage>";inherits:false;initial-value:0%}' +
+    '.ccv.bar{--bc:255,216,77;background-image:linear-gradient(90deg,rgba(var(--bc),.42) 0,rgba(var(--bc),.14) var(--bw),transparent var(--bw));transition:--bw .55s cubic-bezier(.2,.8,.2,1)}.ccv.bar.neg{--bc:255,120,135}' +
+    '#ccUndo{position:absolute;z-index:4;padding:5px 9px;background:#0a2a1c;color:#ffd84d;font:600 12px/1 "Public Sans",system-ui,sans-serif;border-radius:4px;pointer-events:none;opacity:0;transition:opacity .2s}#ccUndo.on{opacity:1}';
+  var cells = {}, ed = null, fx = null, cur = null, hinted = false, hist = [];
+  function snap() { hist.push(JSON.stringify(cells)); if (hist.length > 50) hist.shift(); }
   function name(x, y) { return col(x) + (y + 1); }
   function parseRef(r) { var m = /^([A-Z]+)(\d+)$/.exec(r); if (!m) return null; var x = 0; for (var i = 0; i < m[1].length; i++) x = x * 26 + (m[1].charCodeAt(i) - 64); return { x: x - 1, y: +m[2] - 1 }; }
   function num(v) { if (typeof v === 'number') return v; var t = String(v || '').replace(/[$,\s]/g, ''); var pc = /%$/.test(t); t = t.replace(/%$/, ''); if (t === '' || isNaN(t)) return NaN; return pc ? +t / 100 : +t; }
@@ -108,20 +113,40 @@
     var hw = hero.getBoundingClientRect().width, left = Math.min(minX * W, hw - stat.offsetWidth - 8);
     stat.style.left = Math.max(0, left) + 'px'; stat.style.top = (maxY + 1) * H + 4 + 'px';
   }
-  function paint(changed) { paintCells(changed); status(); }
+  function paint(changed) { paintCells(changed); bars(); status(); }
+  function bars() {
+    var colsV = {};
+    Object.keys(cells).forEach(function (ref) {
+      var raw = cells[ref], v; if (!raw) return;
+      try { v = raw[0] === '=' ? val(ref, {}) : num(raw); } catch (e) { return; }
+      if (typeof v !== 'number' || isNaN(v)) return;
+      var x = parseRef(ref).x; (colsV[x] = colsV[x] || []).push([ref, v]);
+    });
+    [].forEach.call(hero.querySelectorAll('.ccv'), function (el) { el.dataset.keep = ''; });
+    Object.keys(colsV).forEach(function (x) {
+      var list = colsV[x]; if (list.length < 2) return;
+      var max = Math.max.apply(null, list.map(function (p) { return Math.abs(p[1]); })) || 1;
+      list.forEach(function (p) {
+        var el = hero.querySelector('.ccv[data-r="' + p[0] + '"]'); if (!el) return;
+        el.dataset.keep = '1'; el.classList.add('bar'); el.classList.toggle('neg', p[1] < 0);
+        el.style.setProperty('--bw', Math.max(4, Math.round(Math.abs(p[1]) / max * 100)) + '%');
+      });
+    });
+    [].forEach.call(hero.querySelectorAll('.ccv.bar'), function (el) { if (!el.dataset.keep) { el.classList.remove('bar', 'neg'); el.style.removeProperty('--bw'); } });
+  }
   function paintCells(changed) {
     Object.keys(cells).forEach(function (ref) {
       var p = parseRef(ref), el = hero.querySelector('.ccv[data-r="' + ref + '"]'), o = show(ref);
       if (!o.t) { if (el) el.remove(); if (!cells[ref]) delete cells[ref]; return; }
       if (!el) { el = document.createElement('div'); el.className = 'ccv'; el.setAttribute('data-r', ref); el.setAttribute('aria-hidden', 'true'); el.style.left = p.x * W + 'px'; el.style.top = p.y * H + 'px'; hero.insertBefore(el, c); }
-      el.className = 'ccv' + (o.k ? ' ' + o.k : ''); el.textContent = o.t;
+      el.className = 'ccv' + (o.k ? ' ' + o.k : '') + (el.classList.contains('bar') ? ' bar' : '') + (el.classList.contains('neg') ? ' neg' : ''); el.textContent = o.t;
       if (ref === changed) { void el.offsetWidth; el.classList.add('pop'); }
     });
   }
   function close(commit, dx, dy) {
     if (!ed) return; var ref = cur, v = ed.value.trim(), x = +ed.dataset.x, y = +ed.dataset.y;
     ed.remove(); fx.remove(); ed = fx = null; cur = null;
-    if (commit) { if (v) cells[ref] = v; else delete cells[ref]; var el = hero.querySelector('.ccv[data-r="' + ref + '"]'); if (!v && el) el.remove(); paint(ref); }
+    if (commit && v !== (cells[ref] || '')) snap(); if (commit) { if (v) cells[ref] = v; else delete cells[ref]; var el = hero.querySelector('.ccv[data-r="' + ref + '"]'); if (!v && el) el.remove(); paint(ref); }
     if (commit && (dx || dy)) open(x + dx, y + dy);
   }
   function open(x, y) {
@@ -221,11 +246,27 @@
     if (!n) return;
     var raw = cells[name(a.x, a.y)], prev = cells[name(a.x - dx, a.y - dy)];
     if (prev && prev[0] === '=') prev = null;
+    snap();
     for (var k = 1; k <= n; k++) cells[name(a.x + dx * k, a.y + dy * k)] = nextVal(raw, prev, k, dx, dy);
     paint();
     for (k = 1; k <= n; k++) { var el = hero.querySelector('.ccv[data-r="' + name(a.x + dx * k, a.y + dy * k) + '"]'); if (el) { el.style.animationDelay = (k * 40) + 'ms'; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } }
     src = b; hinted = true;
   }
+  // Ctrl+Z / Cmd+Z undoes the last change in the grid (while you're not typing somewhere else).
+  var ut = 0;
+  document.addEventListener('keydown', function (e) {
+    if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || (e.key || '').toLowerCase() !== 'z' || ed || !hist.length) return;
+    var a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || (a && a.isContentEditable)) return;
+    var r = hero.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    e.preventDefault();
+    cells = JSON.parse(hist.pop());
+    [].forEach.call(hero.querySelectorAll('.ccv'), function (el) { if (!cells[el.dataset.r]) el.remove(); });
+    paint();
+    var u = document.getElementById('ccUndo'); if (!u) { u = document.createElement('div'); u.id = 'ccUndo'; u.setAttribute('aria-live', 'polite'); hero.appendChild(u); }
+    var es = /^es/.test(document.documentElement.lang || ''); u.textContent = es ? 'Deshecho' : 'Undone';
+    var b = stat.style.display === 'flex' ? stat : null; u.style.left = (b ? b.offsetLeft : 8) + 'px'; u.style.top = (b ? b.offsetTop + b.offsetHeight + 6 : 8) + 'px';
+    u.classList.add('on'); clearTimeout(ut); ut = setTimeout(function () { u.classList.remove('on'); }, 900);
+  });
   hd.addEventListener('pointerup', endDrag); hd.addEventListener('pointercancel', endDrag);
   hero.addEventListener('pointerleave', function () { if (!drag) hd.style.display = 'none'; });
 })();
