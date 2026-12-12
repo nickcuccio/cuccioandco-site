@@ -52,6 +52,7 @@
     f.appendChild(r);
   }
   function hookAll() { document.querySelectorAll(KIT).forEach(hook); }
+  window.CCNLHook = hookAll; // vids.js adds a sign-up box under videos after load
   hookAll();
   document.addEventListener("DOMContentLoaded", hookAll);
 
