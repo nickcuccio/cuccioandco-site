@@ -11,3 +11,13 @@ main a:focus-visible,main button:focus-visible{outline:3px solid #d4a020;outline
 
 /* Dec 12 round 7: brand-color text highlight */
 ::selection{background:#f5d76e;color:#0a2a1c}
+
+/* Page-to-page view transitions (Dec 12, 2026): pages cross-fade with a small lift; the ticker bar stays put.
+   Browsers without cross-document view transitions just load pages as before. */
+@view-transition{navigation:auto}
+#mkbar{view-transition-name:cc-mkbar}
+::view-transition-old(root){animation:ccVtOut .2s ease-in both}
+::view-transition-new(root){animation:ccVtIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ccVtOut{to{opacity:0;transform:translateY(-6px)}}
+@keyframes ccVtIn{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
