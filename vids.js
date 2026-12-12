@@ -9,6 +9,7 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'Aw-jrNaq3JA', es:'2yZLPQMtD9M', t:['North Jersey Number of the Week: 44% fewer homes for sale','¿Por qué no hay casas en el norte de NJ? -44%'], at:'2026-12-12T14:20:00Z', p:['/north-jersey-number','/es/numero-del-norte-de-nueva-jersey','/rent-vs-buy-north-jersey','/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey']},
     {en:'mbPkJs1EouI', es:'xfq9WsAPdgM', t:['How much to spend on Christmas per person','¿Cuánto gastar en Navidad por persona?'], at:'2026-12-12T10:45:00Z', p:['/how-much-to-spend-on-christmas-per-person','/es/cuanto-gastar-en-navidad']},
     {en:'SR56KVxX-z4', es:'', w:1, t:['Is college worth the debt in 2027? A new grad\'s honest take','¿Vale la pena endeudarse por la universidad en 2027?'], at:'2026-12-11T21:40:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos']},
     {en:'Rns11ShKdiA', es:'', w:1, t:['Rent or buy in New Jersey in 2027? Real numbers','¿Alquilar o comprar en Nueva Jersey en 2027? Números reales'], at:'2026-12-11T21:35:00Z', p:['/rent-vs-buy-north-jersey','/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey','/mortgage-calculator','/es/calculadora-de-hipoteca','/north-jersey-money','/es/dinero-en-el-norte-de-nueva-jersey']},
