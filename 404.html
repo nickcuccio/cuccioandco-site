@@ -52,10 +52,15 @@ main.wide{max-width:1040px}
 <main><style>.nf{max-width:720px;margin:0 auto;text-align:center}.nf .big{font-size:96px;font-weight:800;color:#c8102e;line-height:1;margin:10px 0}
 .nf input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:2px solid var(--rule);border-radius:14px;margin:18px 0 8px;box-sizing:border-box}
 #res{text-align:left;list-style:none;padding:0;margin:0}#res li a{display:block;padding:10px 14px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:600}#res li a:hover{background:var(--green2)}
+.nf .dip{display:block;width:min(360px,90%);height:auto;margin:8px auto 4px;overflow:visible}
+.nf .dipl,.nf .dipr{stroke-dasharray:520;stroke-dashoffset:0}.nf .dipr{stroke-dasharray:140}
+@keyframes dipDraw{from{stroke-dashoffset:520}}@keyframes dipDrop{0%,55%{stroke-dashoffset:140}100%{stroke-dashoffset:0}}@keyframes dipPop{0%,80%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:none}}
+.nf .dipl{animation:dipDraw 1.6s ease-out both}.nf .dipr{animation:dipDrop 1.9s ease-in both}.nf .dipd,.nf .dipt{animation:dipPop 2.1s ease-out both}
+@media (prefers-reduced-motion:reduce){.nf .dipl,.nf .dipr,.nf .dipd,.nf .dipt{animation:none}}
 .nf .pop{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0}.nf .pop a{border:2px solid var(--green);border-radius:999px;padding:8px 16px;font-weight:700;text-decoration:none;color:var(--green)}</style>
 <div class="nf">
-<p class="big">404</p>
-<h1 data-t="h">This page isn't here.</h1>
+<svg class="dip" viewBox="0 0 360 150" role="img" aria-label="A stock chart that climbs, then drops to 404"><g stroke="#e3ece7" stroke-width="1"><path d="M0 30H360M0 70H360M0 110H360"/></g><path class="dipl" d="M8 112 L40 98 L66 104 L96 80 L124 86 L152 60 L180 66 L206 40 L232 48 L254 30 L270 34 L290 128 L306 120 L322 136" fill="none" stroke="#14623f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path class="dipr" d="M270 34 L290 128 L306 120 L322 136" fill="none" stroke="#c8102e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="dipd" cx="322" cy="136" r="6" fill="#c8102e"/><text class="dipt" x="6" y="50" font-size="46" font-weight="800" fill="#c8102e">404 <tspan font-size="26">▼</tspan></text></svg>
+<h1 data-t="h">This page took a dip.</h1>
 <p class="lede" data-t="l">The link may be old or mistyped. Search for what you need:</p>
 <input id="q" type="search" placeholder="Try: taxes, invoice, templates" aria-label="Search the site" data-tp="ph">
 <ul id="res"></ul>
@@ -86,7 +91,7 @@ s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return
  if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
 </footer>
 <script>
-const ES={"p7": "Pregunte a nuestro asistente", "nav": "Plantillas", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere todas las herramientas de dinero en un solo lugar?</b>", "cta2": "Consiga nuestras plantillas de Excel en inglés y español. Llene las celdas amarillas y la cuenta se hace sola.", "cta3": "Ver las Plantillas", "cta4": "o pregunte a nuestro asistente", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "h": "Esta página no está aquí.", "l": "El enlace puede ser viejo o tener un error. Busque lo que necesita:", "p1": "Inicio", "p2": "Guías", "p3": "En Vivo", "p4": "Herramientas", "p5": "Plantillas de Excel", "p6": "Empezar"};
+const ES={"p7": "Pregunte a nuestro asistente", "nav": "Plantillas", "nav2": "Herramientas", "nav3": "Aprenda", "cta1": "<b>¿Quiere todas las herramientas de dinero en un solo lugar?</b>", "cta2": "Consiga nuestras plantillas de Excel en inglés y español. Llene las celdas amarillas y la cuenta se hace sola.", "cta3": "Ver las Plantillas", "cta4": "o pregunte a nuestro asistente", "disc": "Esta es información general, no es asesoría fiscal, legal ni de inversión.", "h": "Esta página tuvo una caída.", "l": "El enlace puede ser viejo o tener un error. Busque lo que necesita:", "p1": "Inicio", "p2": "Guías", "p3": "En Vivo", "p4": "Herramientas", "p5": "Plantillas de Excel", "p6": "Empezar"};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='es'?ES:EN;if(d[e.dataset.t]!==undefined)e.innerHTML=d[e.dataset.t]});document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=((x=>/^(en|es)$/.test(x||'')?x:'')(new URLSearchParams(location.search).get('lang')))||localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
