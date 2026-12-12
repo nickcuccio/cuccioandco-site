@@ -9,6 +9,9 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'uKFlHtUwrYw', es:'', t:['College: if you can afford it, go. If not, don\'t.','Universidad: si puede pagarla, vaya. Si no, no.'], at:'2026-12-12T14:50:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos']},
+    {en:'Mzaucl9xqLI', es:'', t:['Skip the bacon egg and cheese. Keep the coffee.','Sáltese el desayuno. Quédese con el café.'], at:'2026-12-12T14:48:00Z', p:['/ask-nick','/es/preguntele-a-nick']},
+    {en:'gwXf2JwPg-M', es:'', t:['Buy your car, don\'t lease it','Compre su carro, no lo arriende'], at:'2026-12-12T14:46:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos']},
     {en:'Aw-jrNaq3JA', es:'2yZLPQMtD9M', t:['North Jersey Number of the Week: 44% fewer homes for sale','¿Por qué no hay casas en el norte de NJ? -44%'], at:'2026-12-12T14:20:00Z', p:['/north-jersey-number','/es/numero-del-norte-de-nueva-jersey','/rent-vs-buy-north-jersey','/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey']},
     {en:'mbPkJs1EouI', es:'xfq9WsAPdgM', t:['How much to spend on Christmas per person','¿Cuánto gastar en Navidad por persona?'], at:'2026-12-12T10:45:00Z', p:['/how-much-to-spend-on-christmas-per-person','/es/cuanto-gastar-en-navidad']},
     {en:'SR56KVxX-z4', es:'', w:1, t:['Is college worth the debt in 2027? A new grad\'s honest take','¿Vale la pena endeudarse por la universidad en 2027?'], at:'2026-12-11T21:40:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos']},
