@@ -2,6 +2,8 @@
    New article? Add one line to A below: slug, topic, English title, Spanish title (use "" when the page has only one language). */
 (function () {
   var A = [
+    ["market-week-2026-12-11", "markets", "A Fed Rate Hike and Stubborn Inflation Knock Stocks Down 3% for the Week", "Un Alza de Tasas de la Fed y una Inflación Persistente Tumban 3% a las Acciones en la Semana"],
+    ["market-week-2026-12-04", "markets", "Stocks Finish Flat After a Friday AI Sell-Off as Hiring Stalls", "Las Acciones Terminan Planas Tras la Caída de la IA del Viernes y el Empleo se Frena"],
     ["money-brief/2026-12-11", "markets", "The Fed Decides, Then Inflation", "La Fed Decide, Luego la Inflación"],
     ["new-jersey-money-changes-2027", "money", "What Changes for Your Money in New Jersey in 2027", "Lo que Cambia en su Dinero en Nueva Jersey en 2027"],
     ["debt-snowball-vs-avalanche", "money", "Debt Snowball vs. Avalanche: Which Is Better?", "Método Bola de Nieve vs. Avalancha: ¿Cuál Es Mejor para Pagar Deudas?"],
@@ -13,7 +15,6 @@
     ["did-jensen-huang-resign-again", "markets", "Did Jensen Huang Resign Again? What Happened at Nvidia, Date by Date", "¿Renunció Otra Vez Jensen Huang? Lo Que Pasó en Nvidia, Fecha por Fecha"],
     ["the-math-behind-your-money", "money", "The Math Behind Your Money", "Las Matemáticas Detrás de su Dinero"],
     ["2026-year-in-money", "markets", "2026: The Year in Money", "2026: El Año en Dinero"],
-    ["market-week-2026-12-04", "markets", "Stocks Finish Flat After a Friday AI Sell-Off as Hiring Stalls", "Las Acciones Terminan Planas Tras la Caída de la IA del Viernes y el Empleo se Frena"],
     ["how-much-does-a-quinceanera-cost", "money", "How Much Does a Quinceañera Cost?", "¿Cuánto Cuesta una Quinceañera en EE. UU.?"],
     ["three-kings-day-2027", "money", "Three Kings Day 2027: Date and How Much to Spend", "Día de Reyes 2027: Fecha y Cuánto Gastar"],
     ["how-much-to-spend-on-christmas-per-person", "money", "How Much to Spend on Christmas, Per Person", "¿Cuánto Gastar en Navidad? Regalos por Persona"],

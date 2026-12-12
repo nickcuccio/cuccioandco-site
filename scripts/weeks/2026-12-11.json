@@ -1,0 +1,68 @@
+{
+ "date": "2026-12-11",
+ "published": "2026-12-12",
+ "modified": "2026-12-12",
+ "range_en": "Dec. 7–11, 2026",
+ "range_es": "7 al 11 de dic. de 2026",
+ "headline_en": "A Fed Rate Hike and Stubborn Inflation Knock Stocks Down 3% for the Week",
+ "headline_es": "Un Alza de Tasas de la Fed y una Inflación Persistente Tumban 3% a las Acciones en la Semana",
+ "dek_en": "The S&amp;P 500 fell 3.2% and small companies 4.6% as the Fed raised rates and prices ran 3.7% above last year. Cheaper oil steadied Friday.",
+ "dek_es": "El S&amp;P 500 bajó 3.2% y las empresas pequeñas 4.6% tras el alza de la Fed y una inflación de 3.7% anual. El petróleo más barato dio calma el viernes.",
+ "card_en": "One 2.9% drop on Thursday did most of the damage. The Fed raised rates and sees two more increases in 2027.",
+ "card_es": "Una caída de 2.9% el jueves hizo casi todo el daño. La Fed subió las tasas y prevé dos alzas más en 2027.",
+ "table": [
+  {"name": "S&P 500", "close": "7,066.17", "week_pts": -230.90, "ytd_pts": 220.67},
+  {"name": "Dow", "close": "48,993.88", "week_pts": -1766.91, "ytd_pts": 930.59},
+  {"name": "Nasdaq", "close": "23,587.96", "week_pts": -598.82, "ytd_pts": 345.97},
+  {"name": "Russell 2000", "close": "2,646.16", "week_pts": -126.75, "ytd_pts": 164.25}
+ ],
+ "table_note_en": "Closing levels on Friday, Dec. 11. Weekly and 2026 changes from The Associated Press.",
+ "table_note_es": "Cierres del viernes 11 de diciembre. Cambios de la semana y de 2026 según The Associated Press.",
+ "moved_en": [
+  "<b>One day did most of the damage.</b> The S&amp;P 500 fell 2.9% on Thursday and the Dow dropped 1,586.58 points, or 3.1%, after the November inflation report. Nearly 95% of the stocks in the S&amp;P 500 fell that day.",
+  "<b>The Fed raised rates.</b> On Wednesday it lifted its key rate by a quarter point in a 12-0 vote, and its projections point to two more increases in 2027. Stocks fell as much as 1.4% after the announcement, then ended about flat.",
+  "<b>Inflation is still too high.</b> Consumer prices were 3.7% higher in November than a year earlier. Core prices, which leave out food and energy, rose 2.9%, above the Fed's 2% goal. An 8.6% drop in gasoline pulled overall prices down 0.1% from October.",
+  "<b>Doubts about AI spending spread.</b> Texas's grid operator said 67% of 429 planned data centers had no signed customers, and Nvidia fell 5.5% on Thursday. Broadcom went the other way after a strong report, rising 3.1% Thursday and 8.7% Friday.",
+  "<b>Oil and rates eased Friday.</b> Brent crude fell 6% to $84.77 a barrel after touching its lowest price in four months, and airline stocks jumped: United rose 10.8% and American 9.3%. The 10-year Treasury yield fell to 4.89% from 5.08% a week earlier."
+ ],
+ "moved_es": [
+  "<b>Un solo día hizo casi todo el daño.</b> El S&amp;P 500 cayó 2.9% el jueves y el Dow bajó 1,586.58 puntos, o 3.1%, después del informe de inflación de noviembre. Ese día bajaron casi el 95% de las acciones del S&amp;P 500.",
+  "<b>La Fed subió las tasas.</b> El miércoles aumentó su tasa principal en un cuarto de punto, con una votación de 12 a 0, y sus proyecciones apuntan a dos aumentos más en 2027. Las acciones llegaron a caer 1.4% tras el anuncio y luego cerraron casi sin cambios.",
+  "<b>La inflación sigue demasiado alta.</b> Los precios al consumidor estaban 3.7% más altos en noviembre que hace un año. Los precios subyacentes, que no incluyen alimentos ni energía, subieron 2.9%, por encima de la meta de 2% de la Fed. Una baja de 8.6% en la gasolina hizo que los precios generales bajaran 0.1% frente a octubre.",
+  "<b>Crecen las dudas sobre el gasto en IA.</b> El operador de la red eléctrica de Texas dijo que el 67% de 429 centros de datos planeados no tenían clientes firmados, y Nvidia bajó 5.5% el jueves. Broadcom fue en sentido contrario tras un buen informe: subió 3.1% el jueves y 8.7% el viernes.",
+  "<b>El petróleo y las tasas bajaron el viernes.</b> El crudo Brent cayó 6% a $84.77 por barril después de tocar su precio más bajo en cuatro meses, y las aerolíneas se dispararon: United subió 10.8% y American 9.3%. El rendimiento del bono del Tesoro a 10 años bajó a 4.89% desde 5.08% una semana antes."
+ ],
+ "money_en": [
+  "<b>Borrowing:</b> The Fed's quarter-point increase usually reaches credit card and home equity line rates within a billing cycle or two, and the Fed's own projections show two more increases in 2027. If you carry a balance, the <a href=\"/loan-calculator\">loan calculator</a> shows what a higher rate adds to your monthly payment. More in <a href=\"/what-a-fed-rate-hike-means-for-you\">What a Fed Rate Hike Means for You</a>.",
+  "<b>Prices:</b> Groceries bought at the store cost 3.1% more than a year ago, and rent and other housing costs 3.7% more. Gas fell 8.6% in November but was still 22.2% higher than a year earlier. Track it month by month on the <a href=\"/inflation-tracker\">inflation tracker</a>.",
+  "<b>Government paychecks:</b> The Senate passed a stopgap 82-14 on Friday night that funds most agencies through March 19, 2027, and sent it to President Trump, who said he would sign it. Follow it on <a href=\"/shutdown-watch\">Shutdown Watch</a>.",
+  "<b>The bigger picture:</b> Even after this week, the S&amp;P 500 is up 3.2% for 2026 and the Russell 2000 is up 6.6%."
+ ],
+ "money_es": [
+  "<b>Préstamos:</b> El alza de un cuarto de punto de la Fed normalmente llega a las tasas de tarjetas de crédito y de líneas de crédito sobre la casa en uno o dos ciclos de cobro, y las propias proyecciones de la Fed muestran dos aumentos más en 2027. Si tiene un saldo pendiente, la <a href=\"/loan-calculator\">calculadora de préstamos</a> le muestra cuánto suma una tasa más alta a su pago mensual. Más en <a href=\"/what-a-fed-rate-hike-means-for-you\">¿Qué Pasa Cuando la Fed Sube las Tasas?</a>.",
+  "<b>Precios:</b> La comida del supermercado cuesta 3.1% más que hace un año, y la renta y otros gastos de vivienda 3.7% más. La gasolina bajó 8.6% en noviembre, pero seguía 22.2% más cara que hace un año. Siga los precios mes a mes en el <a href=\"/inflation-tracker\">monitor de inflación</a>.",
+  "<b>Sueldos del gobierno:</b> El Senado aprobó el viernes por la noche, 82 a 14, una medida temporal que financia a la mayoría de las agencias hasta el 19 de marzo de 2027, y la envió al presidente Trump, quien dijo que la firmaría. Siga el tema en <a href=\"/shutdown-watch\">Cierre del Gobierno</a>.",
+  "<b>El panorama general:</b> Aun después de esta semana, el S&amp;P 500 sube 3.2% en 2026 y el Russell 2000 sube 6.6%."
+ ],
+ "ahead": [
+  {"when_en": "Tue., Dec. 15 · 8:30 a.m. ET", "when_es": "Mar. 15 de dic. · 8:30 a.m. ET", "en": "November wholesale prices (Producer Price Index) from the Bureau of Labor Statistics.", "es": "Precios al productor de noviembre (Índice de Precios al Productor) de la Oficina de Estadísticas Laborales."},
+  {"when_en": "Wed., Dec. 16 · 8:30 a.m. ET", "when_es": "Miér. 16 de dic. · 8:30 a.m. ET", "en": "November retail sales from the Census Bureau, a read on holiday shopping.", "es": "Ventas minoristas de noviembre de la Oficina del Censo, una señal de las compras de temporada."},
+  {"when_en": "Wed., Dec. 16 · 9:15 a.m. ET", "when_es": "Miér. 16 de dic. · 9:15 a.m. ET", "en": "November factory output (industrial production) from the Federal Reserve.", "es": "Producción industrial de noviembre de la Reserva Federal."},
+  {"when_en": "Thu., Dec. 17 · 8:30 a.m. ET", "when_es": "Jue. 17 de dic. · 8:30 a.m. ET", "en": "November housing starts and building permits from the Census Bureau.", "es": "Construcción de viviendas nuevas y permisos de noviembre de la Oficina del Censo."}
+ ],
+ "sources": [
+  ["The Associated Press: How major US stock indexes fared Friday 12/11/2026 (via La Nación)", "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"],
+  ["The Associated Press: Wall Street halts a global sell-off after oil prices drop and AI stocks stabilize (via WPTF)", "https://www.wptf.com/2026/12/11/wall-street-halts-a-global-sell-off-after-oil-prices-drop-and-ai-stocks-stabilize-at-least-for-now/"],
+  ["The Associated Press: How major US stock indexes fared Thursday 12/10/2026 (via La Nación)", "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12102026-nid10122026/"],
+  ["The Associated Press: Thursday's sell-off after the inflation report (via Anchorage Daily News)", "https://www.adn.com/business-economy/2026/12/10/dow-drops-nearly-1000-points-following-latest-reminder-that-inflation-remains-too-high/"],
+  ["The Associated Press: How major US stock indexes fared Wednesday 12/9/2026 (via KRMG)", "https://krmg.com/2026/12/09/how-major-us-stock-indexes-fared-wednesday-12-9-2026/"],
+  ["Yahoo Finance: Stock market today, Wednesday, Dec. 9 (Fed decision)", "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"],
+  ["Bureau of Labor Statistics: Consumer Price Index, November 2026", "https://www.bls.gov/news.release/cpi.nr0.htm"],
+  ["Fortune: Doubts about AI financing and Texas data centers", "https://fortune.com/2026/12/11/stocks-ai-financing-data-centers-texas-dont-have-customers/"],
+  ["Fox News: Senate passes the stopgap, 82-14", "https://www.foxnews.com/live-news/senate-house-votes-avoid-government-shutdown-midnight-deadline-12-11-26"],
+  ["KFOX: What the Senate's funding deal means for Americans", "https://kfoxtv.com/news/nation-world/shutdown-averted-for-now-what-the-senates-funding-deal-means-for-americans"],
+  ["Bureau of Labor Statistics: December 2026 release schedule", "https://www.bls.gov/schedule/2026/12_sched.htm"],
+  ["Census Bureau: 2026 economic indicator calendar", "https://www.census.gov/economic-indicators/calendar-listview-2026.html"],
+  ["Federal Reserve: Industrial production release dates", "https://www.federalreserve.gov/releases/g17/release_dates.htm"]
+ ]
+}
