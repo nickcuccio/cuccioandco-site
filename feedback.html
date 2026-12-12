@@ -34,6 +34,13 @@ p{color:var(--soft)}
   <h1 data-t="h">Help Us Make Cuccio &amp; Co. Better.</h1>
   <p data-t="p">Templates, calculators, guides, market news or the Weekly Money Brief: tell us what works, what's missing and what you'd like next.</p>
   <div id="feedback-form" style="margin:26px 0 10px;text-align:left"></div>
+  <div class="box" id="reviews">
+    <p data-t="rh"><b>Want to Tell Others Too?</b></p>
+    <p data-t="rp">A public review helps other business owners decide. Leave one where you know us, good or bad.</p>
+    <a class="btn" href="https://g.page/r/CZ-I-vO1_UYyEAI/review" target="_blank" rel="noopener" data-t="rg">Review on Google</a>
+    <a class="btn alt" href="https://www.etsy.com/shop/CuccioAndCo#reviews" target="_blank" rel="noopener" data-t="re">Bought on Etsy? Review There</a>
+    <a class="btn alt" href="https://gumroad.com/library" target="_blank" rel="noopener" data-t="rr">Bought on Gumroad? Rate It in Your Library</a>
+  </div>
 </main>
 <footer style="text-align:center;color:#4a5a55;font-size:14px;padding:24px">© 2026 Cuccio &amp; Company LLC, doing business as Cuccio &amp; Co. · <a href="/">cuccioandco.com</a> · <a href="/accessibility">Accessibility</a> · <a href="https://cuccio.gumroad.com/l/tip" target="_blank" rel="noopener">Support Cuccio &amp; Co. ♥</a><div class="langsel" id="langselWrap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><select id="langSel" aria-label="Language / Idioma"><option value="en">English (US)</option><option value="es">Español (EE. UU.)</option><option value="ko">한국어</option><option value="pl">Polski</option><option value="ar">العربية</option></select></div>
 <style>#lang{display:none!important}nav ul li:has(#lang){display:none!important}.langsel{display:inline-flex;align-items:center;gap:8px;margin:14px 8px 4px;padding:6px 10px;border:1px solid currentColor;border-radius:8px;opacity:.9}.langsel select{background:transparent!important;color:inherit!important;border:0!important;padding:0 2px!important;min-height:0!important;width:auto!important;font:inherit;font-size:14px!important;cursor:pointer;outline:none;box-shadow:none!important}.langsel select option{color:#111}</style>
@@ -46,7 +53,7 @@ s.addEventListener('change',()=>{const want=s.value,cur=L();if(want===cur)return
  if(!b){return}if(b.tagName==='A'){try{localStorage.setItem('lang',want)}catch(e){}location.href=b.getAttribute('href');return}b.click()});})();</script>
 </footer>
 <script>
-const ES={h:"Ayúdenos a Mejorar Cuccio &amp; Co.",p:"Plantillas, calculadoras, guías, noticias del mercado o el Weekly Money Brief: cuéntenos qué funciona, qué falta y qué le gustaría ver."};
+const ES={h:"Ayúdenos a Mejorar Cuccio &amp; Co.",p:"Plantillas, calculadoras, guías, noticias del mercado o el Weekly Money Brief: cuéntenos qué funciona, qué falta y qué le gustaría ver.",rh:"<b>¿Quiere Contarlo a Otros?</b>",rp:"Una reseña pública ayuda a otros dueños de negocio a decidir. Déjela donde nos conoce, buena o mala.",rg:"Reseña en Google",re:"¿Compró en Etsy? Deje su Reseña Allí",rr:"¿Compró en Gumroad? Califíquelo en su Biblioteca"};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 function set(l){document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=(l==='es'?ES:EN)[e.dataset.t]);document.documentElement.lang=l;document.getElementById('lang').textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
 let l='en';try{l=((x=>/^(en|es)$/.test(x||'')?x:'')(new URLSearchParams(location.search).get('lang')))||localStorage.getItem('lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
