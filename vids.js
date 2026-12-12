@@ -9,6 +9,12 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'eE2EHbpwc00', es:'', t:['The 401(k) limit goes to $25,500 in 2027','El límite del 401(k) sube a $25,500 en 2027'], at:'2026-12-13T20:00:00Z', p:['/2027-401k-ira-limits','/es/limites-401k-ira-2027']},
+    {en:'XA8nFAkyfjI', es:'', t:['2026 in money in 30 seconds','2026 en dinero en 30 segundos'], at:'2026-12-14T20:00:00Z', p:['/2026-year-in-money','/es/2026-el-ano-en-dinero']},
+    {en:'iqwLGKTLVSE', es:'', t:['3 New Jersey money changes on January 1, 2027','3 cambios de dinero en Nueva Jersey el 1 de enero de 2027'], at:'2026-12-12T20:00:00Z', p:['/new-jersey-money-changes-2027','/es/cambios-de-dinero-en-nueva-jersey-2027']},
+    {en:'uKFlHtUwrYw', es:'', t:['College: if you can afford it, go. If not, don\'t.','Universidad: si puede pagarla, vaya. Si no, no.'], at:'2026-12-12T14:50:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos']},
+    {en:'Mzaucl9xqLI', es:'', t:['Skip the bacon egg and cheese. Keep the coffee.','Sáltese el desayuno. Quédese con el café.'], at:'2026-12-12T14:48:00Z', p:['/ask-nick','/es/preguntele-a-nick']},
+    {en:'gwXf2JwPg-M', es:'', t:['Buy your car, don\'t lease it','Compre su carro, no lo arriende'], at:'2026-12-12T14:46:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos']},
     {en:'Aw-jrNaq3JA', es:'2yZLPQMtD9M', t:['North Jersey Number of the Week: 44% fewer homes for sale','¿Por qué no hay casas en el norte de NJ? -44%'], at:'2026-12-12T14:20:00Z', p:['/north-jersey-number','/es/numero-del-norte-de-nueva-jersey','/rent-vs-buy-north-jersey','/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey']},
     {en:'mbPkJs1EouI', es:'xfq9WsAPdgM', t:['How much to spend on Christmas per person','¿Cuánto gastar en Navidad por persona?'], at:'2026-12-12T10:45:00Z', p:['/how-much-to-spend-on-christmas-per-person','/es/cuanto-gastar-en-navidad']},
     {en:'SR56KVxX-z4', es:'', w:1, t:['Is college worth the debt in 2027? A new grad\'s honest take','¿Vale la pena endeudarse por la universidad en 2027?'], at:'2026-12-11T21:40:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos']},
