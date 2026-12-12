@@ -9,6 +9,7 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'eE2EHbpwc00', es:'', t:['The 401(k) limit goes to $25,500 in 2027','El límite del 401(k) sube a $25,500 en 2027'], at:'2026-12-13T20:00:00Z', p:['/2027-401k-ira-limits','/es/limites-401k-ira-2027']},
     {en:'XA8nFAkyfjI', es:'', t:['2026 in money in 30 seconds','2026 en dinero en 30 segundos'], at:'2026-12-14T20:00:00Z', p:['/2026-year-in-money','/es/2026-el-ano-en-dinero']},
     {en:'iqwLGKTLVSE', es:'', t:['3 New Jersey money changes on January 1, 2027','3 cambios de dinero en Nueva Jersey el 1 de enero de 2027'], at:'2026-12-12T20:00:00Z', p:['/new-jersey-money-changes-2027','/es/cambios-de-dinero-en-nueva-jersey-2027']},
     {en:'mbPkJs1EouI', es:'xfq9WsAPdgM', t:['How much to spend on Christmas per person','¿Cuánto gastar en Navidad por persona?'], at:'2026-12-12T10:45:00Z', p:['/how-much-to-spend-on-christmas-per-person','/es/cuanto-gastar-en-navidad']},
