@@ -9,6 +9,9 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'8yAnKuuFouA', es:'', w:1, t:['Side hustle or ask for a raise in 2027? Real numbers + my hot take','¿Trabajo extra o pedir un aumento en 2027? Números reales'], at:'2026-12-12T17:40:00Z', p:['/2027-paycheck-calculator','/es/calculadora-de-sueldo-neto-2027']},
+    {en:'gWVrbc4VXg4', es:'', w:1, t:['Live at home or move out? North Jersey rent numbers','¿Vivir con tus padres o mudarte? Alquiler en el norte de Nueva Jersey'], at:'2026-12-12T17:35:00Z', p:['/budget-calculator','/es/calculadora-de-presupuesto']},
+    {en:'uHeguFQpxoE', es:'', w:1, t:['Stay or leave New Jersey in 2027? North Jersey numbers','¿Quedarse o irse de Nueva Jersey en 2027? Números del norte de NJ'], at:'2026-12-12T17:30:00Z', p:['/stay-or-leave-new-jersey','/es/quedarse-o-irse-de-nueva-jersey','/north-jersey-money','/es/dinero-en-el-norte-de-nueva-jersey']},
     {en:'_l5tTd404Yo', es:'xgqtd_9G2Y0', t:['"Just one drink" = $87','"Solo un trago" = $87'], at:'2026-12-12T15:30:00Z', p:['/budget-calculator','/es/calculadora-de-presupuesto']},
     {en:'JuqzwchU9NM', es:'BCnseRsDfZ8', t:['Our homepage is a spreadsheet now','Nuestra página ahora es una hoja de cálculo'], at:'2026-12-12T15:30:00Z', p:['/excel-for-beginners','/es/excel-para-principiantes']},
     {en:'eE2EHbpwc00', es:'', t:['The 401(k) limit goes to $25,500 in 2027','El límite del 401(k) sube a $25,500 en 2027'], at:'2026-12-13T20:00:00Z', p:['/2027-401k-ira-limits','/es/limites-401k-ira-2027']},
