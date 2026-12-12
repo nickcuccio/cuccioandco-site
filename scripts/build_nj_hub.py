@@ -40,6 +40,7 @@ SECTIONS = [
   (("Start Here", "Empiece Aquí"), [
     ("/new-jersey-money-changes-2027", "/es/cambios-de-dinero-en-nueva-jersey-2027", "What Changes in NJ in 2027", "Lo Que Cambia en NJ en 2027", "Minimum wage, paycheck deductions, tolls, PATH, gas tax and the child tax credit, with dates.", "Salario mínimo, descuentos del cheque, peajes, PATH, impuesto a la gasolina y crédito por hijos, con fechas."),
     ("/rent-vs-buy-north-jersey", "/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey", "Rent vs. Buy in North Jersey", "¿Alquilar o Comprar en el Norte de NJ?", "Your county's prices, rents and taxes: the year buying pulls ahead.", "Precios, rentas e impuestos de su condado: el año en que comprar gana."),
+    ("/stay-or-leave-new-jersey", "/es/quedarse-o-irse-de-nueva-jersey", "Stay in NJ or Leave?", "¿Quedarse en NJ o Irse?", "Property tax, income tax and pay vs Florida, Pennsylvania and North Carolina.", "Impuesto a la propiedad, impuesto sobre el ingreso y sueldo contra Florida, Pensilvania y Carolina del Norte."),
   ]),
   (("Prices", "Precios"), [
     ("/nj-gas-prices", "/es/precios-de-gasolina-en-nueva-jersey", "NJ Gas Prices", "Precios de la Gasolina en NJ", "North vs South Jersey vs the U.S., updated monthly.", "Norte vs sur de NJ vs EE. UU., cada mes."),
