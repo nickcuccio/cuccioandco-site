@@ -9,6 +9,8 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'gTEdEtr3Zmc', es:'', t:['Index funds or pick your own stocks? My take','¿Fondos indexados o elegir tus propias acciones?'], at:'2026-12-12T18:30:00Z', p:['/compound-interest-calculator','/es/calculadora-de-interes-compuesto']},
+    {en:'xD4SHMeHeIA', es:'', w:1, t:['Credit cards: use them or cut them up? Real numbers + my take','Tarjetas de crédito: ¿usarlas o cortarlas?'], at:'2026-12-12T18:30:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos']},
     {en:'8yAnKuuFouA', es:'', w:1, t:['Side hustle or ask for a raise in 2027? Real numbers + my hot take','¿Trabajo extra o pedir un aumento en 2027? Números reales'], at:'2026-12-12T17:40:00Z', p:['/2027-paycheck-calculator','/es/calculadora-de-sueldo-neto-2027']},
     {en:'gWVrbc4VXg4', es:'', w:1, t:['Live at home or move out? North Jersey rent numbers','¿Vivir con tus padres o mudarte? Alquiler en el norte de Nueva Jersey'], at:'2026-12-12T17:35:00Z', p:['/budget-calculator','/es/calculadora-de-presupuesto']},
     {en:'uHeguFQpxoE', es:'', w:1, t:['Stay or leave New Jersey in 2027? North Jersey numbers','¿Quedarse o irse de Nueva Jersey en 2027? Números del norte de NJ'], at:'2026-12-12T17:30:00Z', p:['/stay-or-leave-new-jersey','/es/quedarse-o-irse-de-nueva-jersey','/north-jersey-money','/es/dinero-en-el-norte-de-nueva-jersey']},
