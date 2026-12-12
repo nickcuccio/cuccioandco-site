@@ -1,0 +1,10 @@
+/* Cuccio & Co. site-wide polish (Dec 12, 2026): newsroom serif headlines, sharper tools. Layouts unchanged.
+   Loaded on every page next to mkbar.js. Homepage keeps its own <style id="glow2"> for the hero. */
+main h1,main h2,header.hero h1,.nlbox h2{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important;font-optical-sizing:auto;font-weight:800!important;letter-spacing:-.022em!important}
+main>h1:first-of-type,main>.wrap>h1:first-of-type,main section:first-of-type h1{font-size:clamp(40px,5vw,64px);line-height:1.02}
+main h1:first-of-type::before{content:"";display:block;width:56px;height:4px;background:#c8102e;margin:0 0 18px;border-radius:2px}
+.calc{border-radius:18px!important;background:var(--card,#fff);border-color:transparent!important;box-shadow:0 0 0 1px var(--rule,#e8ddcc),0 2px 0 #d4a020 inset,0 24px 48px -28px rgba(15,81,53,.35)}
+main input:not([type=checkbox]):not([type=radio]):not([type=range]),main select{transition:border-color .15s,box-shadow .15s}
+main input:focus-visible,main select:focus-visible,main textarea:focus-visible{outline:none;border-color:#14623f!important;box-shadow:0 0 0 4px rgba(20,98,63,.18)!important}
+main a:focus-visible,main button:focus-visible{outline:3px solid #d4a020;outline-offset:3px}
+@media (prefers-color-scheme:dark){.calc{box-shadow:0 0 0 1px var(--rule),0 2px 0 #d4a020 inset,0 24px 48px -28px rgba(0,0,0,.6)}}

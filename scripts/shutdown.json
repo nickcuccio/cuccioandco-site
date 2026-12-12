@@ -3,18 +3,28 @@
  "state": "pending",
  "deadline": "2026-12-12T05:00:00Z",
  "updated": [
-  "Dec. 11, 2026, 4:45 PM ET",
-  "11 de dic. de 2026, 4:45 p.m. ET"
+  "Dec. 11, 2026, 10:35 PM ET",
+  "11 de dic. de 2026, 10:35 p.m. ET"
  ],
  "headline": [
-  "The Senate advanced the House stopgap Friday. A final vote is expected tonight, before the midnight deadline.",
-  "El Senado avanzó el viernes la medida temporal de la Cámara. Se espera la votación final esta noche, antes del plazo de medianoche."
+  "The Senate passed the stopgap. It now needs the President's signature.",
+  "El Senado aprobó la medida temporal. Ahora necesita la firma del presidente."
  ],
  "home": [
-  "Shutdown Watch: Funding runs out Friday midnight · What it means for your money →",
-  "Cierre del gobierno: los fondos se acaban el viernes a medianoche · Qué significa para su dinero →"
+  "Shutdown Watch: Senate passed the stopgap, signature next →",
+  "Cierre: el Senado aprobó la medida, falta la firma →"
  ],
  "timeline": [
+  {
+   "d": [
+    "Fri, Dec 11",
+    "Vie, 11 dic"
+   ],
+   "en": "The Senate passes the House stopgap, 82-14. It goes to the President to be signed.",
+   "es": "El Senado aprueba la medida temporal de la Cámara, 82-14. Pasa al presidente para su firma.",
+   "src": "https://www.wunc.org/news/2026-12-11/senate-passes-stopgap-bill-to-extend-government-funding-averting-a-shutdown",
+   "sn": "NPR"
+  },
   {
    "d": [
     "Fri, Dec 11",
