@@ -10,6 +10,9 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {nl:1, en:'coxX1tV62eU', es:'', t:['Eat out or cook at home? My take','¿Comer fuera o cocinar en casa? Mi opinión'], at:'2026-12-12T22:10:00Z', p:['/budget-calculator','/es/calculadora-de-presupuesto','/big-money-debates','/es/grandes-debates-de-dinero']},
+    {nl:1, en:'4TTkwi7AHEs', es:'', t:['College or go straight to work? My take','¿Universidad o ponerte a trabajar? Mi opinión'], at:'2026-12-12T22:10:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos','/big-money-debates','/es/grandes-debates-de-dinero']},
+    {nl:1, en:'YT_VoJ6CbTw', es:'', t:['Gym membership or work out at home? My take','¿Gimnasio o hacer ejercicio en casa? Mi opinión'], at:'2026-12-12T22:10:00Z', p:['/budget-calculator','/es/calculadora-de-presupuesto','/big-money-debates','/es/grandes-debates-de-dinero']},
     {nl:1, en:'aKPdqFdvu4c', es:'', t:['Big wedding or save for a home? My take','¿Boda grande o ahorrar para una casa? Mi opinión'], at:'2026-12-12T21:53:54Z', p:['/mortgage-calculator','/es/calculadora-de-hipoteca','/rent-vs-buy-north-jersey','/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey','/big-money-debates','/es/grandes-debates-de-dinero']},
     {nl:1, en:'R2kqesY-UsY', es:'', t:['Is a new iPhone every year worth it? My take','¿Vale la pena un iPhone nuevo cada año? Mi opinión'], at:'2026-12-12T21:53:01Z', p:['/budget-calculator','/es/calculadora-de-presupuesto','/big-money-debates','/es/grandes-debates-de-dinero']},
     {nl:1, en:'8lZw2zA7pz4', es:'', t:['Tip or don\'t tip? My take','¿Dejar propina o no? Mi opinión'], at:'2026-12-12T21:52:26Z', p:['/budget-calculator','/es/calculadora-de-presupuesto','/big-money-debates','/es/grandes-debates-de-dinero']},
