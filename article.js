@@ -152,3 +152,79 @@
   addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint);
   measure(); paint();
 })();
+
+/* Money words (Dec 12, 2026): the first time a money term shows up in an article it gets a dotted underline.
+   Tap or hover it and a short meaning pops up beside it. Popover API + CSS anchor positioning, with a JS fallback for older browsers. */
+(function () {
+  var es = /^es/.test(document.documentElement.lang || '');
+  var EN = [
+    ['APR', 'The yearly cost of borrowing, fees included. 24% APR on a $1,000 balance is about $240 a year.'],
+    ['APY', 'What savings really earn in a year once interest compounds. 4.5% APY on $10,000 is $450.'],
+    ['compound interest', 'Interest that earns interest. $10,000 at 7% grows to about $19,700 in 10 years without adding a dollar.'],
+    ['emergency fund', 'Cash for what you can’t plan: a layoff, a car repair, an ER bill. Most people aim for 3 to 6 months of bills.'],
+    ['inflation', 'Prices rising over time. At 3.7%, a $100 grocery run costs $103.70 a year later.'],
+    ['CPI', 'Consumer Price Index: the government’s monthly price check on everyday stuff. It’s the main inflation number.'],
+    ['federal funds rate', 'The overnight rate banks charge each other, set by the Fed. Credit cards, car loans and savings rates follow it.'],
+    ['index fund', 'One fund that buys a whole market, like all 500 companies in the S&P 500. Low fees, no stock picking.'],
+    ['S&P 500', 'The 500 biggest US companies rolled into one number. When people say “the market,” they usually mean this.'],
+    ['401(k)', 'A retirement account through work. Money goes in before taxes, and a lot of jobs match part of it.'],
+    ['Roth IRA', 'A retirement account you fund with money already taxed. The growth and withdrawals in retirement owe no tax.'],
+    ['debt snowball', 'Pay the smallest balance first for a quick win, then roll that payment into the next one.'],
+    ['debt avalanche', 'Pay the highest interest rate first. It saves the most money.'],
+    ['credit score', 'A 300 to 850 number lenders use to size you up. Higher score, cheaper loans.'],
+    ['recession', 'When the economy shrinks for a while: fewer jobs, less spending. A common rule is two quarters of falling GDP.'],
+    ['net worth', 'Everything you own minus everything you owe.']
+  ];
+  var ES = [
+    ['interés compuesto', 'Interés que gana interés. $10,000 al 7% crecen a unos $19,700 en 10 años sin agregar un dólar.'],
+    ['fondo de emergencia', 'Efectivo para lo que no se planea: un despido, un arreglo del carro, una cuenta del hospital. La meta común es de 3 a 6 meses de gastos.'],
+    ['inflación', 'Los precios subiendo con el tiempo. Al 3.7%, una compra de $100 cuesta $103.70 un año después.'],
+    ['puntaje de crédito', 'Un número de 300 a 850 que usan los prestamistas. Más alto, préstamos más baratos.'],
+    ['fondo indexado', 'Un fondo que compra todo un mercado, como las 500 empresas del S&P 500. Comisiones bajas, sin escoger acciones.'],
+    ['patrimonio neto', 'Todo lo que tiene menos todo lo que debe.'],
+    ['recesión', 'Cuando la economía se achica por un tiempo: menos empleos, menos gasto.']
+  ];
+  var list = es ? ES : EN, root = document.querySelector('main'); if (!root) return;
+  var pop = 'popover' in HTMLElement.prototype, anchor = window.CSS && CSS.supports && CSS.supports('position-area', 'top');
+  var st = document.createElement('style');
+  st.textContent = '.mw{all:unset;cursor:help;color:inherit;font:inherit;border-bottom:1.5px dotted currentColor;text-decoration:none;transition:background .2s}.mw:hover,.mw[aria-expanded="true"]{background:rgba(255,216,77,.35)}.mw:focus-visible{outline:2px solid #1a8a57;outline-offset:2px}' +
+    '.mw-pop{inset:auto;margin:0 0 8px;max-width:min(300px,86vw);padding:12px 14px;border:0;border-top:3px solid #ffd84d;border-radius:6px;background:#0a2a1c;color:#e8f2ec;font:400 15px/1.45 "Public Sans",system-ui,sans-serif;text-align:left;box-shadow:0 14px 36px -10px rgba(0,0,0,.45);position-area:top;position-try-fallbacks:flip-block;opacity:1;translate:0 0;transition:opacity .18s,translate .18s,display .18s allow-discrete,overlay .18s allow-discrete}' +
+    '.mw-pop b{display:block;color:#ffd84d;font-weight:700;margin-bottom:3px}.mw-pop b::first-letter{text-transform:uppercase}' +
+    '@starting-style{.mw-pop:popover-open{opacity:0;translate:0 6px}}' +
+    '.mw-pop.js{position:fixed;margin:0}' +
+    '@media (prefers-reduced-motion:reduce){.mw-pop{transition:none}}';
+  document.head.appendChild(st);
+  var SKIP = 'a,button,h1,h2,h3,h4,h5,h6,nav,label,input,textarea,select,code,pre,script,style,table,figcaption,.mw,.mw-pop,[aria-hidden="true"],.nlbox,form,footer';
+  function esc(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  var used = 0, n = 0;
+  list.forEach(function (pair) {
+    if (used >= 8) return;
+    var re = new RegExp('(^|[^\\w])(' + esc(pair[0]) + ')(?![\\w])', pair[0] === pair[0].toUpperCase() ? '' : 'i');
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (t) { return t.parentElement && !t.parentElement.closest(SKIP) && re.test(t.nodeValue) ? 1 : 3; } });
+    var node = w.nextNode(); if (!node) return;
+    var m = re.exec(node.nodeValue), at = m.index + m[1].length, word = node.nodeValue.substr(at, m[2].length);
+    var after = node.splitText(at); after.nodeValue = after.nodeValue.slice(word.length);
+    var id = 'mw-' + (++n), b = document.createElement('button');
+    b.type = 'button'; b.className = 'mw'; b.textContent = word; b.setAttribute('aria-expanded', 'false');
+    var p = document.createElement('div'); p.id = id; p.className = 'mw-pop' + (anchor ? '' : ' js'); p.setAttribute('role', 'tooltip');
+    p.innerHTML = '<b></b><span></span>'; p.firstChild.textContent = pair[0]; p.lastChild.textContent = pair[1];
+    node.parentNode.insertBefore(b, after);
+    if (anchor) { b.style.setProperty('anchor-name', '--' + id); p.style.setProperty('position-anchor', '--' + id); }
+    if (!pop) { b.title = pair[1]; used++; return; }
+    p.popover = 'auto'; b.popoverTargetElement = p; b.setAttribute('aria-describedby', id);
+    document.body.appendChild(p);
+    function place() { // fallback for browsers without CSS anchor positioning
+      if (anchor) return; var r = b.getBoundingClientRect(), pr = p.getBoundingClientRect();
+      var x = Math.max(8, Math.min(innerWidth - pr.width - 8, r.left + r.width / 2 - pr.width / 2)), y = r.top - pr.height - 8; if (y < 8) y = r.bottom + 8;
+      p.style.left = x + 'px'; p.style.top = y + 'px';
+    }
+    p.addEventListener('toggle', function (e) { var o = e.newState === 'open'; b.setAttribute('aria-expanded', o); if (o) place(); });
+    if (!b.popoverTargetElement) b.addEventListener('click', function () { p.togglePopover(); });
+    var ht = 0; // hover opens it too on a mouse
+    b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(ht); ht = setTimeout(function () { if (!p.matches(':popover-open')) p.showPopover({ source: b }); }, 260); });
+    b.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(ht); ht = setTimeout(function () { if (p.matches(':popover-open')) p.hidePopover(); }, 200); });
+    p.addEventListener('pointerenter', function () { clearTimeout(ht); }); p.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') ht = setTimeout(function () { p.hidePopover(); }, 200); });
+    used++;
+  });
+  addEventListener('scroll', function () { document.querySelectorAll('.mw-pop.js:popover-open').forEach(function (p) { p.hidePopover(); }); }, { passive: true });
+})();
