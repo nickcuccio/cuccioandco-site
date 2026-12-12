@@ -9,6 +9,8 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {en:'_l5tTd404Yo', es:'xgqtd_9G2Y0', t:['"Just one drink" = $87','"Solo un trago" = $87'], at:'2026-12-12T15:30:00Z', p:['/budget-calculator','/es/calculadora-de-presupuesto']},
+    {en:'JuqzwchU9NM', es:'BCnseRsDfZ8', t:['Our homepage is a spreadsheet now','Nuestra página ahora es una hoja de cálculo'], at:'2026-12-12T15:30:00Z', p:['/excel-for-beginners','/es/excel-para-principiantes']},
     {en:'SR56KVxX-z4', es:'', w:1, t:['Is college worth the debt in 2027? A new grad\'s honest take','¿Vale la pena endeudarse por la universidad en 2027?'], at:'2026-12-11T21:40:00Z', p:['/loan-calculator','/es/calculadora-de-prestamos']},
     {en:'Rns11ShKdiA', es:'', w:1, t:['Rent or buy in New Jersey in 2027? Real numbers','¿Alquilar o comprar en Nueva Jersey en 2027? Números reales'], at:'2026-12-11T21:35:00Z', p:['/rent-vs-buy-north-jersey','/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey','/mortgage-calculator','/es/calculadora-de-hipoteca','/north-jersey-money','/es/dinero-en-el-norte-de-nueva-jersey']},
     {en:'BFQMpaWVPnw', es:'', w:1, t:['How to build your 2027 money plan in one weekend','Cómo armar su plan de dinero 2027 en un fin de semana'], at:'2026-12-11T15:20:00Z', p:['/2027-money-reset','/es/reinicio-de-dinero-2027']},
