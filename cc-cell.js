@@ -2,7 +2,8 @@
    with its column-row name (like D7), the way Excel shows a selected cell. Mouse only, homepage hero only.
    Dec 12: click an empty spot to type in that cell, like a real sheet. Numbers, words and formulas
    (=A1+B1, =SUM(A1:A4), =AVERAGE, =MIN, =MAX, + - * / and %). Enter moves down, Tab moves right, Esc cancels.
-   Nothing is saved: a reload clears the sheet. */
+   Nothing is saved: a reload clears the sheet.
+   Round 9: hover a filled cell and drag its little corner square to fill, like Excel (Jan > Feb, 100 > 200 after two cells, formulas shift). */
 (function () {
   var hero = document.querySelector('header.hero#top');
   if (!hero || !window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -19,6 +20,7 @@
   function col(n) { var s = ''; n++; while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }
   var raf = 0, ex = 0, ey = 0;
   hero.addEventListener('pointermove', function (e) {
+    if (e.target && e.target.id === 'ccHandle') return; // hovering the fill handle: keep the box where it is
     ex = e.clientX; ey = e.clientY;
     if (raf) return;
     raf = requestAnimationFrame(function () {
@@ -27,6 +29,7 @@
       var cx = Math.floor((ex - r.left) / W), cy = Math.floor((ey - r.top) / H);
       c.style.transform = 'translate(' + cx * W + 'px,' + cy * H + 'px)';
       lab.textContent = col(cx) + (cy + 1) + (hinted ? '' : hintTxt);
+      if (window.__ccHover) window.__ccHover(cx, cy);
     });
   }, { passive: true });
 
@@ -117,7 +120,7 @@
       e.stopPropagation(); // keeps site-wide typing secrets quiet while you type here
     });
     ed.addEventListener('blur', function () { setTimeout(function () { if (ed && document.activeElement !== ed) close(true); }, 0); });
-    hero.appendChild(fx); hero.appendChild(ed); ed.focus();
+    hero.appendChild(fx); hero.appendChild(ed); ed.focus(); if (window.__ccHandleHide) window.__ccHandleHide();
     c.style.opacity = '0';
     hinted = true;
   }
@@ -135,4 +138,71 @@
   hero.addEventListener('pointermove', function () { if (!ed) c.style.opacity = ''; }, { passive: true });
   // First visit hint on the cell label until someone types.
   var hintTxt = /^es/.test(document.documentElement.lang || '') ? ' · clic para escribir' : ' · click to type';
+
+  // ---- Fill handle: drag the corner square of a filled cell to copy or continue it ----
+  st.textContent += '#ccHandle{position:absolute;z-index:4;width:11px;height:11px;margin:-6px 0 0 -6px;background:#ffd84d;border:2px solid #0f5135;box-sizing:border-box;cursor:crosshair;display:none;touch-action:none}' +
+    '#ccRange{position:absolute;z-index:2;border:2px dashed #ffd84d;box-sizing:border-box;pointer-events:none;display:none}';
+  var hd = document.createElement('div'); hd.id = 'ccHandle'; hd.title = 'Drag to fill'; hero.appendChild(hd);
+  var rg = document.createElement('div'); rg.id = 'ccRange'; hero.appendChild(rg);
+  var src = null, drag = null;
+  window.__ccHandleHide = function () { hd.style.display = 'none'; };
+  window.__ccHover = function (cx, cy) {
+    if (drag || ed) return;
+    var ref = name(cx, cy);
+    if (cells[ref]) { src = { x: cx, y: cy }; hd.style.left = (cx + 1) * W + 'px'; hd.style.top = (cy + 1) * H + 'px'; hd.style.display = 'block'; }
+    else hd.style.display = 'none';
+  };
+  var MON = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'], MONL = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+  var DAY = ['mon','tue','wed','thu','fri','sat','sun'], DAYL = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
+  function caseLike(w, t) { return t === t.toUpperCase() ? w.toUpperCase() : t[0] === t[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w; }
+  function shiftRefs(f, dx, dy) { return f.replace(/(\$?)([A-Za-z]+)(\$?)(\d+)/g, function (m, d1, c, d2, r) { if (/^(SUM|AVERAGE|AVG|MIN|MAX)$/i.test(c)) return m; var p = parseRef(c.toUpperCase() + r); if (!p) return m; var x = d1 ? p.x : p.x + dx, y = d2 ? p.y : p.y + dy; if (x < 0 || y < 0) return '#REF'; return d1 + col(x) + d2 + (y + 1); }); }
+  function nextVal(raw, prev, k, dx, dy) {
+    if (raw[0] === '=') return '=' + shiftRefs(raw.slice(1), dx * k, dy * k);
+    var t = raw.trim(), lo = t.toLowerCase(), i;
+    if ((i = MONL.indexOf(lo)) > -1) return caseLike(MONL[(i + k) % 12], t);
+    if ((i = MON.indexOf(lo)) > -1) return caseLike(MON[(i + k) % 12], t);
+    if ((i = DAYL.indexOf(lo)) > -1) return caseLike(DAYL[(i + k) % 7], t);
+    if ((i = DAY.indexOf(lo)) > -1) return caseLike(DAY[(i + k) % 7], t);
+    var m = /^(.*?)(\d+)$/.exec(t);
+    if (m && isNaN(num(t))) return m[1] + (+m[2] + k); // Week 1 > Week 2, Q1 > Q2
+    var a = num(t);
+    if (!isNaN(a) && prev != null && !isNaN(num(prev))) { // two numbers in a row: keep the step going
+      var v = a + (a - num(prev)) * k, money = /\$/.test(t), pc = /%$/.test(t);
+      v = Math.round(v * 1e6) / 1e6;
+      return pc ? (v * 100).toFixed(0) + '%' : money ? '$' + v : String(v);
+    }
+    return t; // one plain number or word: copy it, like Excel
+  }
+  function cellAt(e) { var r = hero.getBoundingClientRect(); return { x: Math.floor((e.clientX - r.left) / W), y: Math.floor((e.clientY - r.top) / H) }; }
+  hd.addEventListener('pointerdown', function (e) {
+    if (!src) return; e.preventDefault(); e.stopPropagation();
+    hd.setPointerCapture(e.pointerId); drag = { from: src, to: src };
+    rg.style.display = 'block'; place(); c.style.opacity = '0';
+  });
+  function place() {
+    var a = drag.from, b = drag.to, x0 = Math.min(a.x, b.x), y0 = Math.min(a.y, b.y), x1 = Math.max(a.x, b.x), y1 = Math.max(a.y, b.y);
+    rg.style.left = x0 * W + 'px'; rg.style.top = y0 * H + 'px'; rg.style.width = (x1 - x0 + 1) * W + 'px'; rg.style.height = (y1 - y0 + 1) * H + 'px';
+    hd.style.left = (b.x + 1) * W + 'px'; hd.style.top = (b.y + 1) * H + 'px';
+  }
+  hd.addEventListener('pointermove', function (e) {
+    if (!drag) return; var p = cellAt(e), a = drag.from, hr = hero.getBoundingClientRect();
+    var maxX = Math.floor(hr.width / W) - 1, maxY = Math.floor(hr.height / H) - 1;
+    // fill runs in one direction only, like Excel: whichever way you pulled further
+    if (Math.abs(p.x - a.x) > Math.abs(p.y - a.y)) p.y = a.y; else p.x = a.x;
+    p.x = Math.max(0, Math.min(maxX, p.x)); p.y = Math.max(0, Math.min(maxY, p.y));
+    drag.to = p; place();
+  });
+  function endDrag() {
+    if (!drag) return; var a = drag.from, b = drag.to; drag = null; rg.style.display = 'none'; c.style.opacity = '';
+    var dx = Math.sign(b.x - a.x), dy = Math.sign(b.y - a.y), n = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+    if (!n) return;
+    var raw = cells[name(a.x, a.y)], prev = cells[name(a.x - dx, a.y - dy)];
+    if (prev && prev[0] === '=') prev = null;
+    for (var k = 1; k <= n; k++) cells[name(a.x + dx * k, a.y + dy * k)] = nextVal(raw, prev, k, dx, dy);
+    paint();
+    for (k = 1; k <= n; k++) { var el = hero.querySelector('.ccv[data-r="' + name(a.x + dx * k, a.y + dy * k) + '"]'); if (el) { el.style.animationDelay = (k * 40) + 'ms'; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } }
+    src = b; hinted = true;
+  }
+  hd.addEventListener('pointerup', endDrag); hd.addEventListener('pointercancel', endDrag);
+  hero.addEventListener('pointerleave', function () { if (!drag) hd.style.display = 'none'; });
 })();
