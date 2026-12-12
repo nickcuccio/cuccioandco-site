@@ -126,3 +126,29 @@
   render();
   new MutationObserver(function () { setTimeout(render, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
+
+/* Dec 12, 2026: reading line. A thin stock line along the top of the screen climbs as you read and turns gold at the end. */
+(function () {
+  if (window.self !== window.top) return;
+  var W = 1000, pts = [], y = 15, i;
+  for (i = 0; i <= 40; i++) { y = Math.max(2, Math.min(15, 15 - i * 0.32 + (i % 3 === 1 ? 2.2 : i % 4 === 2 ? -1.4 : 0.6))); pts.push((i * W / 40).toFixed(0) + ',' + y.toFixed(1)); }
+  var css = document.createElement('style');
+  css.textContent = '#rdline{position:fixed;left:0;top:0;width:100%;height:20px;z-index:9000;pointer-events:none;opacity:0;transition:opacity .3s;background:rgba(255,252,246,.94);box-shadow:0 1px 0 rgba(10,42,28,.12)}#rdline.on{opacity:1}' +
+    '#rdline polyline{fill:none;stroke:#1a8a57;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:stroke .4s}#rdline.done polyline{stroke:#d4a72c}' +
+    '@media print{#rdline{display:none}}';
+  document.head.appendChild(css);
+  var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.id = 'rdline'; svg.setAttribute('viewBox', '0 0 ' + W + ' 18'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = '<polyline points="' + pts.join(' ') + '"/>';
+  document.body.appendChild(svg);
+  var line = svg.firstChild, L = 0;
+  function measure() { L = line.getTotalLength(); line.style.strokeDasharray = L; }
+  function paint() {
+    var max = document.documentElement.scrollHeight - innerHeight, k = max > 0 ? Math.min(scrollY / max, 1) : 0;
+    if (!L) measure();
+    line.style.strokeDashoffset = (L * (1 - k)).toFixed(1);
+    svg.classList.toggle('on', scrollY > 120); svg.classList.toggle('done', k > 0.98);
+  }
+  addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint);
+  measure(); paint();
+})();
