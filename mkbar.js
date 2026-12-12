@@ -1,7 +1,8 @@
 /* Cuccio & Co. market bar: slim live ticker across the very top of every page.
    Quotes: TradingView ticker tape widget (no-cost embed, keeps their required credit link).
    Add to a page with: <script src="/mkbar.js?v=1" defer></script> (next to consent.js).
-   Dec 12, 2026: market light at the left (NYSE open/closed, time left or next open). Holidays + early closes from economic-calendar.html, through 2027. */
+   Dec 12, 2026: market light at the left (NYSE open/closed, time left or next open). Holidays + early closes from economic-calendar.html, through 2027.
+   Round 8: type "bull" or "bear" for a little run across the bar. */
 (function () {
   if (window.self !== window.top) return;            // never inside embeds/iframes
   if (document.getElementById('mkbar')) return;
@@ -64,6 +65,32 @@
     el.title = main + ', ' + sub + ' (ET)';
   }
   paint(); setInterval(paint, 30000);
+
+  // Secret: type "bull" or "bear" anywhere (outside a text box) and one runs across the bar.
+  var css2 = document.createElement('style');
+  css2.textContent = '#mkbar .mkrun{position:absolute;top:50%;left:-60px;font-size:30px;line-height:1;z-index:3;pointer-events:none;animation:mkRun 2.6s linear forwards}' +
+    '#mkbar .mkrun.bear{left:auto;right:-60px;animation-name:mkRunL}' +
+    '@keyframes mkRun{0%{transform:translate(0,-50%)}100%{transform:translate(calc(100vw + 120px),-50%)}}' +
+    '@keyframes mkRunL{0%{transform:translate(0,-50%) scaleX(1)}100%{transform:translate(calc(-100vw - 120px),-50%)}}' +
+    '#mkbar.mk-bull{box-shadow:inset 0 -46px 0 rgba(47,212,122,.18);transition:box-shadow .3s}#mkbar.mk-bear{box-shadow:inset 0 -46px 0 rgba(200,16,46,.28);transition:box-shadow .3s}' +
+    '#mkbar .mksay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 14px/1 system-ui,sans-serif;color:#fff;background:#0a2a1c;padding:6px 12px;border-radius:999px;z-index:4;pointer-events:none;animation:mkSay 2.6s ease forwards}' +
+    '@keyframes mkSay{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}';
+  document.head.appendChild(css2);
+  var typed = '';
+  document.addEventListener('keydown', function (e) {
+    var t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    typed = (typed + (e.key || '')).toLowerCase().slice(-4);
+    if (typed !== 'bull' && typed !== 'bear') return;
+    var bull = typed === 'bull'; typed = '';
+    if (bar.querySelector('.mkrun')) return;
+    var a = document.createElement('span'); a.className = 'mkrun' + (bull ? '' : ' bear'); a.setAttribute('aria-hidden', 'true'); a.textContent = bull ? '🐂' : '🐻';
+    var say = document.createElement('span'); say.className = 'mksay'; say.setAttribute('role', 'status');
+    say.textContent = bull ? (es ? 'Mercado alcista' : 'Bull market') : (es ? 'Mercado bajista' : 'Bear market');
+    if (!bull) a.style.transform = 'translate(0,-50%)';
+    bar.appendChild(a); bar.appendChild(say); bar.classList.add(bull ? 'mk-bull' : 'mk-bear');
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) a.style.display = 'none';
+    setTimeout(function () { a.remove(); say.remove(); bar.classList.remove('mk-bull', 'mk-bear'); }, 2700);
+  });
 
   var s = document.createElement('script');
   s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
