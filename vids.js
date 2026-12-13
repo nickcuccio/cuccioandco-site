@@ -97,7 +97,8 @@
     '.ccv .pl span:after{content:"";position:absolute;left:25px;top:19px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}' +
     '.ccv iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:14px;display:block}.ccv figcaption{font-size:15px;line-height:1.35;margin-top:8px}' +
     '.ccv figure.wd{grid-column:1/-1;max-width:760px}.ccv figure.wd .pl,.ccv figure.wd iframe{aspect-ratio:16/9}' +
-    '.ccvnl{margin:14px 0 0;max-width:760px;padding:18px 20px;border-radius:16px;background:#0d3f29;color:#fff}.ccvnl b{display:block;font-size:20px;line-height:1.25}.ccvnl p{margin:4px 0 12px;color:#d6e7dd;font-size:15px;line-height:1.45}.ccvnl form{display:flex;gap:8px;flex-wrap:wrap;margin:0}.ccvnl input{flex:1 1 220px;min-height:46px;padding:10px 12px;border:0;border-radius:10px;font:inherit;font-size:16px;color:#11181c}.ccvnl button{min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:#c8102e;color:#fff;font:inherit;font-weight:800;cursor:pointer}.ccvnl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}html[lang^="es"] .ccvnl .en,html:not([lang^="es"]) .ccvnl .es{display:none!important}' +
+    '.ccvask{margin:12px 0 0;max-width:760px;font-weight:600}.ccvask a{color:var(--green,#14623f)}'+
+    '.ccvnl{margin:14px 0 0;max-width:760px;padding:18px 20px;border-radius:16px;background:#0d3f29;color:#fff}.ccvnl b{display:block;font-size:20px;line-height:1.25}.ccvnl p{margin:4px 0 12px;color:#d6e7dd;font-size:15px;line-height:1.45}.ccvnl form{display:flex;gap:8px;flex-wrap:wrap;margin:0}.ccvnl input{flex:1 1 220px;min-height:46px;padding:10px 12px;border:0;border-radius:10px;font:inherit;font-size:16px;color:#11181c}.ccvnl button{min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:#c8102e;color:#fff;font:inherit;font-weight:800;cursor:pointer}.ccvnl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}html[lang^="es"] .ccvnl .en,html:not([lang^="es"]) .ccvnl .es,html[lang^="es"] .ccvask .en,html:not([lang^="es"]) .ccvask .es{display:none!important}' +
     '.ccvsec{margin:28px 0}.ccvsec h2{margin-bottom:4px}.ccvsec .ccvn{font-size:14px;opacity:.75}';
   function card(v) {
     var c = pick(v), f = document.createElement('figure'); if (v.w) f.className = 'wd';
@@ -136,6 +137,12 @@
           sec.appendChild(nb);
           nb.querySelector('form').addEventListener('submit', function () { try { if (window.gtag) gtag('event', 'sign_up', {method: 'money_brief', box: 'video', page_path: path, transport_type: 'beacon'}); } catch (e) {} });
           if (window.CCNLHook) window.CCNLHook();
+        }
+        if (!/preguntele-a-nick|ask-nick/.test(path)) {
+          var ak = document.createElement('p'); ak.className = 'ccvask';
+          ak.innerHTML = '<a href="/ask-nick" class="en">Got a money question? Ask me anything. I answer the good ones in the Brief.</a><a href="/es/preguntele-a-nick" class="es">¿Tienes una pregunta de dinero? Pregúntame lo que quieras. Contesto las buenas en el Boletín.</a>';
+          ak.addEventListener('click', function () { try { if (window.gtag) gtag('event', 'ask_nick_click', {box: 'video', page_path: path, transport_type: 'beacon'}); } catch (e) {} });
+          sec.appendChild(ak);
         }
       }
     }
