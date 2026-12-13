@@ -10,6 +10,9 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {nl:1, en:'IV66UlC5cPA', es:'', t:['Coffee does nothing for you?','¿El café no hace nada por ti?'], at:'2026-12-13T15:10:00Z', p:[]},
+    {nl:1, en:'i_hlnj9B0cs', es:'', t:['North Jersey doesn\'t have enough homes. Here\'s why.','El norte de NJ no tiene suficientes casas. Por qué.'], at:'2026-12-13T15:05:00Z', p:['/new-jersey-money-changes-2027','/es/cambios-de-dinero-en-nueva-jersey-2027','/north-jersey-money','/es/dinero-en-el-norte-de-nueva-jersey']},
+    {nl:1, en:'', es:'YycX-GtSVrU', t:['Inflation: 3.7% in a year. Why?','Inflación: 3.7% en un año. ¿Por qué?'], at:'2026-12-13T15:05:00Z', p:['/inflation-tracker','/es/inflacion-en-estados-unidos']},
     {nl:1, en:'LIMtqJKBauE', es:'', t:['Couples will fight about money','Las parejas van a pelear por dinero'], at:'2026-12-13T09:45:00Z', p:['/budget-calculator','/es/calculadora-de-presupuesto']},
     {nl:1, en:'-YQWFlPEfXw', es:'', t:['Buy a house before marriage?','¿Comprar casa antes de casarse?'], at:'2026-12-13T09:45:00Z', p:['/mortgage-calculator','/es/calculadora-de-hipoteca','/big-money-debates','/es/grandes-debates-de-dinero']},
     {nl:1, en:'Z4Gvhhp6a48', es:'', t:['Pay off your partner\'s debt?','¿Pagar la deuda de tu pareja?'], at:'2026-12-13T09:45:00Z', p:['/debt-payoff-calculator','/es/calculadora-para-pagar-deudas','/big-money-debates','/es/grandes-debates-de-dinero']},
