@@ -10,6 +10,8 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {nl:1, en:'', es:'XWf2oBcUxKg', t:['North Jersey property tax: up to $12,910 a year','Impuesto a la propiedad en el norte de NJ: hasta $12,910 al año'], at:'2027-02-03T00:00:00Z', p:['/es/dinero-en-el-norte-de-nueva-jersey']},
+    {nl:1, en:'', es:'Pa4nbgiKF6k', t:['Renting 3 bedrooms in North Jersey: $2,584 a month','¿Cuánto cuesta rentar en el norte de NJ? $2,584 al mes'], at:'2027-02-02T00:00:00Z', p:['/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey','/es/dinero-en-el-norte-de-nueva-jersey']},
     {nl:1, en:'IV66UlC5cPA', es:'', t:['Coffee does nothing for you?','¿El café no hace nada por ti?'], at:'2026-12-13T15:10:00Z', p:[]},
     {nl:1, en:'i_hlnj9B0cs', es:'', t:['North Jersey doesn\'t have enough homes. Here\'s why.','El norte de NJ no tiene suficientes casas. Por qué.'], at:'2026-12-13T15:05:00Z', p:['/new-jersey-money-changes-2027','/es/cambios-de-dinero-en-nueva-jersey-2027','/north-jersey-money','/es/dinero-en-el-norte-de-nueva-jersey']},
     {nl:1, en:'', es:'YycX-GtSVrU', t:['Inflation: 3.7% in a year. Why?','Inflación: 3.7% en un año. ¿Por qué?'], at:'2026-12-13T15:05:00Z', p:['/inflation-tracker','/es/inflacion-en-estados-unidos']},
