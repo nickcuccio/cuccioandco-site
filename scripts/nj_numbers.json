@@ -2,6 +2,26 @@
  "_doc": "North Jersey Number of the Week. Each week: add one entry at the TOP of weeks (checked number + source links), then run python3 scripts/nj_number.py (rebuilds /north-jersey-number + /es/numero-del-norte-de-nueva-jersey, sitemap lastmod). Pick the next topic from queue and move it out. Every number needs a primary source link. Weekly task trig: see memory youtube-channel.md. Rent by county and property tax by county already have Spanish Shorts (Dec 14 uploads): skip as topics.",
  "weeks": [
   {
+   "date": "2026-12-16",
+   "num": "+107%",
+   "en": {
+    "k": "Home prices",
+    "t": "Hudson County home prices more than doubled in 10 years",
+    "body": "<p>From 2015 to 2025, home prices in Hudson County went up 107%. That is about 7.5% a year, the fastest of the four North Jersey counties.</p><p>A $300,000 Hudson home in 2015 would be about $620,000 in 2025. Essex and Passaic went up 87%. Bergen went up 74%.</p><p>It hasn't slowed down. Hudson prices went up 9.6% in 2025 alone. My take: if you're waiting for Hudson to get cheap, the last 10 years say don't hold your breath.</p>",
+    "src": "Prices: <a href=\"https://fred.stlouisfed.org/series/ATNHPIUS34017A\" target=\"_blank\" rel=\"noopener\">FHFA All-Transactions House Price Index via FRED</a> (Hudson; same series for Bergen, Essex and Passaic), 2015 vs. 2025. The $300,000 home is an example using the index change.",
+    "cta": "Rent or buy? Run your county's numbers",
+    "cta_href": "/rent-vs-buy-north-jersey"
+   },
+   "es": {
+    "k": "Precios de casas",
+    "t": "Los precios de las casas en Hudson se duplicaron en 10 años",
+    "body": "<p>De 2015 a 2025, los precios de las casas en el condado de Hudson subieron 107%. Son como 7.5% al año, lo más rápido de los cuatro condados del norte de Nueva Jersey.</p><p>Una casa de $300,000 en Hudson en 2015 valdría unos $620,000 en 2025. Essex y Passaic subieron 87%. Bergen subió 74%.</p><p>Y no ha frenado. Solo en 2025, los precios en Hudson subieron 9.6%. Mi opinión: si esperas que Hudson se ponga barato, los últimos 10 años dicen que no lo esperes sentado.</p>",
+    "src": "Precios: <a href=\"https://fred.stlouisfed.org/series/ATNHPIUS34017A\" target=\"_blank\" rel=\"noopener\">Índice de Precios de Vivienda FHFA vía FRED</a> (Hudson; la misma serie para Bergen, Essex y Passaic), 2015 vs. 2025. La casa de $300,000 es un ejemplo con el cambio del índice.",
+    "cta": "¿Rentar o comprar? Haz la cuenta de tu condado",
+    "cta_href": "/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey"
+   }
+  },
+  {
    "date": "2026-12-11",
    "num": "-44%",
    "en": {
@@ -24,7 +44,6 @@
  ],
  "queue": [
   "Bergen median home value $655,400 (ACS 2024), highest of the four",
-  "Hudson home prices +7.5% a year over 10 years (FHFA), fastest of the four",
   "NY-Newark rent up 3.5% a year since 1995 (BLS rent index)",
   "NJ minimum wage $16.48 from Jan 1, 2027 (NJ DOL)",
   "North Jersey gas price vs US (EIA/BLS Newark)",
