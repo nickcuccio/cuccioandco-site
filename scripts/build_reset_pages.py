@@ -441,7 +441,7 @@ HUB = dict(en_slug="2027-money-reset", es_slug="reinicio-de-dinero-2027",
                  ("budget-calculator", "50/30/20 Budget", "Split your take-home pay for the year ahead."),
                  ("debt-payoff-calculator", "Debt Payoff", "Pick a date to be done with the card."),
                  ("compound-interest-calculator", "Compound Interest", "What a year of saving turns into.")],
-          check="<b>Get the 2027 Money Checklist.</b> It comes with the Weekly Money Brief: markets and money in five minutes, every Friday.", checkbtn="Join the Money Brief"),
+          check="<b>Get the 2027 Money Checklist.</b> It comes with the Weekly Money Brief: markets and money in five minutes, every Friday.", checkbtn="See the Checklist", checkurl="/2027-money-checklist"),
   es=dict(title="Reinicio de Dinero 2027: Nuevos Límites, Tramos de Impuestos y un Plan de Metas | Cuccio &amp; Co.",
           desc="Todo lo que cambia con su dinero el 1 de enero de 2027: nuevos límites del 401(k) y la IRA, tramos de impuestos y un planificador para sus metas.",
           h1="Su Reinicio de Dinero 2027",
@@ -456,7 +456,7 @@ HUB = dict(en_slug="2027-money-reset", es_slug="reinicio-de-dinero-2027",
                  ("es/calculadora-de-presupuesto", "Presupuesto 50/30/20", "Reparta su pago neto para el año que viene."),
                  ("es/calculadora-para-pagar-deudas", "Pagar Deudas", "Elija una fecha para terminar con la tarjeta."),
                  ("es/calculadora-de-interes-compuesto", "Interés Compuesto", "En qué se convierte un año de ahorro.")],
-          check="<b>Reciba la Lista de Dinero 2027.</b> Llega con el Resumen Semanal de Dinero: mercados y dinero en cinco minutos, cada viernes.", checkbtn="Suscribirse al Resumen"))
+          check="<b>Reciba la Lista de Dinero 2027.</b> Llega con el Resumen Semanal de Dinero: mercados y dinero en cinco minutos, cada viernes.", checkbtn="Ver la Lista", checkurl="/es/lista-de-dinero-2027"))
 
 
 def shell(p, es, main_html, js="", schema=None):
@@ -548,7 +548,7 @@ def hub_page(es):
 <p class="lede">{c['ans']}</p>
 {glance}
 <div class="hub">{cards}</div>
-<div class="box"><p>{c['check']}</p><a class="btn" href="{nl}">{c['checkbtn']}</a></div>
+<div class="box"><p>{c['check']}</p><a class="btn" href="{c.get('checkurl', nl)}">{c['checkbtn']}</a></div>
 {more}"""
     return shell(HUB, es, main)
 
