@@ -31,7 +31,7 @@
     var hide=0,hs=d.querySelectorAll(HIDE);
     if(hs.length&&w.IntersectionObserver){var vis=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?vis.add(x.target):vis.delete(x.target)});hide=vis.size;tick()});hs.forEach(function(h){io.observe(h)})}
     function tick(){var ok=1;try{ok=!!localStorage.getItem('cc-consent')}catch(e){}var on=ok&&!hide&&w.scrollY>w.innerHeight*0.7&&(w.innerHeight+w.scrollY)<d.documentElement.scrollHeight-260;
-      var ob=d.querySelector('.obar'),oh=ob&&getComputedStyle(ob).display!=='none'&&getComputedStyle(ob).position==='fixed';if(oh)on=false;bar.classList.toggle('on',on);d.body.classList.toggle('bb-on',on)}
+      [].forEach.call(d.querySelectorAll('.obar,.mbar'),function(ob){var cs=getComputedStyle(ob);if(cs.display!=='none'&&cs.position==='fixed')on=false});bar.classList.toggle('on',on);d.body.classList.toggle('bb-on',on)}
     w.addEventListener('scroll',tick,{passive:true});w.addEventListener('resize',tick);tick();setInterval(tick,1500);
   }
   d.readyState==='loading'?d.addEventListener('DOMContentLoaded',start):start();
