@@ -135,7 +135,7 @@
     ".nlx h2{margin:0 0 6px;font-size:clamp(22px,3.4vw,28px);line-height:1.2;color:#fff;border:0;padding:0}" +
     ".nlx p.d{margin:0 0 14px;color:#d6e7dd;font-size:16px;line-height:1.5}" +
     ".nlx form{display:flex;gap:10px;flex-wrap:wrap;margin:0}" +
-    ".nlx input{flex:1 1 220px;min-height:48px;padding:12px 14px;border:0;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#11181c}" +
+    ".nlx input{flex:1 1 220px;min-width:0;min-height:48px;padding:12px 14px;border:0;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#11181c}" +
     ".nlx button{min-height:48px;padding:12px 22px;border:0;border-radius:10px;background:#c8102e;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}" +
     ".nlx button:hover{background:#a50d26}" +
     ".nlx small{display:block;margin-top:10px;color:#b9d2c4;font-size:13px}" +
