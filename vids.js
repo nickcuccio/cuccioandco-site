@@ -10,6 +10,7 @@
    (then youtube-nocookie.com), so pages stay light and no YouTube cookies are set before a tap. */
 (function () {
   var V = [
+    {nl:1, en:'k1oW0PDkWik', es:'', t:['North Jersey Number of the Week: rent tripled since 1995','Número del norte de NJ: la renta se triplicó desde 1995'], at:'2027-02-28T00:00:00Z', p:['/north-jersey-number','/rent-vs-buy-north-jersey']},
     {nl:1, en:'yTxWEmA5B6k', es:'', t:['North Jersey Number of the Week: Hudson home prices +107%','Número del norte de NJ: casas en Hudson +107%'], at:'2027-02-26T00:00:00Z', p:['/north-jersey-number','/rent-vs-buy-north-jersey','/north-jersey-money']},
     {nl:1, en:'', es:'XWf2oBcUxKg', t:['North Jersey property tax: up to $12,910 a year','Impuesto a la propiedad en el norte de NJ: hasta $12,910 al año'], at:'2027-02-03T00:00:00Z', p:['/es/dinero-en-el-norte-de-nueva-jersey']},
     {nl:1, en:'', es:'Pa4nbgiKF6k', t:['Renting 3 bedrooms in North Jersey: $2,584 a month','¿Cuánto cuesta rentar en el norte de NJ? $2,584 al mes'], at:'2027-02-02T00:00:00Z', p:['/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey','/es/dinero-en-el-norte-de-nueva-jersey']},
