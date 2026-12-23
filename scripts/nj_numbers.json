@@ -2,6 +2,26 @@
  "_doc": "North Jersey Number of the Week. Each week: add one entry at the TOP of weeks (checked number + source links), then run python3 scripts/nj_number.py (rebuilds /north-jersey-number + /es/numero-del-norte-de-nueva-jersey, sitemap lastmod). Pick the next topic from queue and move it out. Every number needs a primary source link. Weekly task trig: see memory youtube-channel.md. Rent by county and property tax by county already have Spanish Shorts (Dec 14 uploads): skip as topics.",
  "weeks": [
   {
+   "date": "2026-12-23",
+   "num": "3x",
+   "en": {
+    "k": "Rent",
+    "t": "Rent around here has tripled since 1995",
+    "body": "<p>Rent in the New York-Newark-Jersey City area is up 199% since January 1995. That's about 3.5% a year, every year, for 30 years.</p><p>So a $1,000 rent in 1995 is about $2,990 today. Everything else got more expensive too, but slower: overall prices here are up 129% over the same time.</p><p>Over the last year, rent went up 4.0%. My take: plan your budget like rent goes up every single year, because around here it does.</p>",
+    "src": "Rent: <a href=\"https://fred.stlouisfed.org/series/CUURA101SEHA\" target=\"_blank\" rel=\"noopener\">BLS CPI, Rent of Primary Residence, New York-Newark-Jersey City via FRED</a>, Jan. 1995 vs. Nov. 2026. All prices: BLS CPI, all items, same area (CUURA101SA0). The $1,000 rent is an example using the index change.",
+    "cta": "Rent or buy? Run your county's numbers",
+    "cta_href": "/rent-vs-buy-north-jersey"
+   },
+   "es": {
+    "k": "Renta",
+    "t": "La renta por aquí se triplicó desde 1995",
+    "body": "<p>La renta en el área de Nueva York-Newark-Jersey City subió 199% desde enero de 1995. Son como 3.5% al año, todos los años, por 30 años.</p><p>Una renta de $1,000 en 1995 hoy sería unos $2,990. Todo lo demás también subió, pero más lento: los precios en general aquí subieron 129% en el mismo tiempo.</p><p>En el último año, la renta subió 4.0%. Mi opinión: arma tu presupuesto como si la renta subiera todos los años, porque aquí sube.</p>",
+    "src": "Renta: <a href=\"https://fred.stlouisfed.org/series/CUURA101SEHA\" target=\"_blank\" rel=\"noopener\">IPC de BLS, renta de vivienda principal, Nueva York-Newark-Jersey City vía FRED</a>, ene. 1995 vs. nov. 2026. Precios en general: IPC de BLS, todos los artículos, misma área (CUURA101SA0). La renta de $1,000 es un ejemplo con el cambio del índice.",
+    "cta": "¿Rentar o comprar? Haz la cuenta de tu condado",
+    "cta_href": "/es/alquilar-o-comprar-en-el-norte-de-nueva-jersey"
+   }
+  },
+  {
    "date": "2026-12-16",
    "num": "+107%",
    "en": {
@@ -44,7 +64,6 @@
  ],
  "queue": [
   "Bergen median home value $655,400 (ACS 2024), highest of the four",
-  "NY-Newark rent up 3.5% a year since 1995 (BLS rent index)",
   "NJ minimum wage $16.48 from Jan 1, 2027 (NJ DOL)",
   "North Jersey gas price vs US (EIA/BLS Newark)",
   "Commute: NJ Transit / PATH fare changes 2027 (check agency)"
