@@ -1,0 +1,149 @@
+{
+ "date": "2026-12-18",
+ "published": "2026-12-19",
+ "modified": "2026-12-19",
+ "range_en": "Dec. 14–18, 2026",
+ "range_es": "14 al 18 de dic. de 2026",
+ "headline_en": "Nvidia Leads a Three-Day Comeback That Lifts Stocks 3.3% for the Week",
+ "headline_es": "Nvidia Encabeza una Remontada de Tres Días y la Bolsa Sube 3.3% en la Semana",
+ "dek_en": "The S&amp;P 500 sat nearly 12% below its record early in the week, then rallied three days straight. Wholesale prices cooled; oil climbed back to $90.",
+ "dek_es": "El S&amp;P 500 llegó a estar casi 12% bajo su récord y luego subió tres días seguidos. Los precios al por mayor se enfriaron y el petróleo volvió a $90.",
+ "card_en": "Two down days, then the best three-day run since April 2025. The Nasdaq gained 5.5% and the S&amp;P 500 is up 6.7% for 2026.",
+ "card_es": "Dos días de caídas y luego la mejor racha de tres días desde abril de 2025. El Nasdaq ganó 5.5% y el S&amp;P 500 sube 6.7% en 2026.",
+ "table": [
+  {
+   "name": "S&P 500",
+   "close": "7,301.33",
+   "week_pts": 235.16,
+   "ytd_pts": 455.83
+  },
+  {
+   "name": "Dow",
+   "close": "49,574.63",
+   "week_pts": 580.75,
+   "ytd_pts": 1511.34
+  },
+  {
+   "name": "Nasdaq",
+   "close": "24,888.18",
+   "week_pts": 1300.22,
+   "ytd_pts": 1646.19
+  },
+  {
+   "name": "Russell 2000",
+   "close": "2,687.17",
+   "week_pts": 41.01,
+   "ytd_pts": 205.26
+  }
+ ],
+ "table_note_en": "Closing levels on Friday, Dec. 18. Weekly and 2026 changes from The Associated Press.",
+ "table_note_es": "Cierres del viernes 18 de diciembre. Cambios de la semana y de 2026 según The Associated Press.",
+ "moved_en": [
+  "<b>A rough start, then a sharp turn.</b> Stocks fell Monday and Tuesday, and the Dow's 786-point drop on Tuesday erased its gain for 2026. From there the S&amp;P 500 rose three days in a row, its best three-day stretch since April 2025, and ended the week within 6.6% of its all-time high after sitting nearly 12% below it.",
+  "<b>Nvidia did the heavy lifting.</b> Its 11.9% jump on Thursday drove the S&amp;P 500's 3.2% gain, the second-best day of 2026, and the Dow rose 1,057 points. That day Commerce Secretary Howard Lutnick testified to a Senate committee about how advanced Nvidia chips ended up in China. On Wednesday, Micron rose 7.9% after an $8.5 billion deal to make memory chips for Apple in the U.S.",
+  "<b>Wholesale prices cooled a little.</b> Producer prices fell 0.1% in November and were up 5.7% from a year earlier, down from 6.3% in October. Wholesale gasoline fell 15.6% in the month. Retail sales were flat at $748.7 billion, 6.2% above a year ago, as spending at gas stations dropped 5.3%.",
+  "<b>Company reports cut both ways.</b> Oracle rose 9.9% Tuesday after its results and $42 billion in new contracts with Google and Meta. Micron fell 6.2% Friday even though its quarter beat forecasts, and Nike fell 6.6% after its report.",
+  "<b>Rates rose abroad, and oil came back.</b> The European Central Bank raised rates Thursday, while the Bank of England held steady. Brent crude ended Friday at $90.02 a barrel after jumps of more than 3.5% on both Wednesday and Thursday. The 10-year Treasury yield finished the week at 4.98%."
+ ],
+ "moved_es": [
+  "<b>Un mal comienzo y luego un giro fuerte.</b> La bolsa cayó el lunes y el martes, y la baja de 786 puntos del Dow el martes borró su ganancia de 2026. Desde ahí, el S&amp;P 500 subió tres días seguidos, su mejor racha de tres días desde abril de 2025, y cerró la semana a 6.6% de su máximo histórico, después de haber estado casi 12% por debajo.",
+  "<b>Nvidia cargó con casi todo el peso.</b> Su salto de 11.9% el jueves impulsó el alza de 3.2% del S&amp;P 500, el segundo mejor día de 2026, y el Dow subió 1,057 puntos. Ese día, el secretario de Comercio, Howard Lutnick, testificó ante un comité del Senado sobre cómo chips avanzados de Nvidia terminaron en China. El miércoles, Micron subió 7.9% tras un acuerdo de $8,500 millones para fabricar chips de memoria para Apple en EE. UU.",
+  "<b>Los precios al por mayor se enfriaron un poco.</b> Los precios al productor bajaron 0.1% en noviembre y estaban 5.7% más altos que hace un año, frente a 6.3% en octubre. La gasolina al por mayor bajó 15.6% en el mes. Las ventas minoristas no cambiaron, en $748,700 millones, 6.2% más que hace un año, porque el gasto en gasolineras cayó 5.3%.",
+  "<b>Los reportes de empresas fueron mixtos.</b> Oracle subió 9.9% el martes tras sus resultados y $42,000 millones en contratos nuevos con Google y Meta. Micron bajó 6.2% el viernes aunque su trimestre superó lo esperado, y Nike cayó 6.6% tras su reporte.",
+  "<b>Suben las tasas en otros países y vuelve a subir el petróleo.</b> El Banco Central Europeo subió sus tasas el jueves, mientras que el Banco de Inglaterra las dejó igual. El crudo Brent cerró el viernes en $90.02 por barril, después de subir más de 3.5% tanto el miércoles como el jueves. El rendimiento del bono del Tesoro a 10 años terminó la semana en 4.98%."
+ ],
+ "money_en": [
+  "<b>Borrowing:</b> The 10-year Treasury yield is near 5%, and mortgage and car loan rates tend to follow it. New York Fed President John Williams said Tuesday that higher borrowing costs will likely be needed next year. If you're shopping for a loan, run the payment at a slightly higher rate with the <a href=\"/loan-calculator\">loan calculator</a>.",
+  "<b>Gas:</b> Cheaper gasoline pulled November's price reports down, but oil rose back to about $90 a barrel this week, and oil prices tend to reach the pump. Track it month by month on the <a href=\"/inflation-tracker\">inflation tracker</a>.",
+  "<b>Retirement accounts:</b> An S&amp;P 500 index fund lost ground Monday and Tuesday, then finished the week up 3.3%, and the index is up 6.7% for 2026. See where your own savings stand with the <a href=\"/retirement-calculator\">retirement calculator</a>."
+ ],
+ "money_es": [
+  "<b>Préstamos:</b> El rendimiento del bono del Tesoro a 10 años está cerca de 5%, y las tasas de hipotecas y préstamos de auto suelen seguirlo. El presidente de la Fed de Nueva York, John Williams, dijo el martes que probablemente harán falta costos de crédito más altos el próximo año. Si busca un préstamo, calcule el pago con una tasa un poco más alta en la <a href=\"/loan-calculator\">calculadora de préstamos</a>.",
+  "<b>Gasolina:</b> La gasolina más barata bajó los informes de precios de noviembre, pero el petróleo volvió a cerca de $90 por barril esta semana, y ese precio suele llegar a la gasolinera. Siga los precios mes a mes en el <a href=\"/inflation-tracker\">monitor de inflación</a>.",
+  "<b>Cuentas de retiro:</b> Un fondo ligado al S&amp;P 500 perdió terreno el lunes y el martes, y luego terminó la semana con un alza de 3.3%. El índice sube 6.7% en 2026. Vea cómo van sus ahorros con la <a href=\"/retirement-calculator\">calculadora de retiro</a>."
+ ],
+ "ahead": [
+  {
+   "when_en": "Wed., Dec. 23 · 8:30 a.m. ET",
+   "when_es": "Miér. 23 de dic. · 8:30 a.m. ET",
+   "en": "November personal income and spending, with the PCE inflation measure the Fed watches most, from the Bureau of Economic Analysis.",
+   "es": "Ingresos y gastos personales de noviembre, con la medida de inflación PCE que más vigila la Fed, de la Oficina de Análisis Económico."
+  },
+  {
+   "when_en": "Wed., Dec. 23 · 8:30 a.m. ET",
+   "when_es": "Miér. 23 de dic. · 8:30 a.m. ET",
+   "en": "Third estimate of economic growth (GDP) for July through September, from the Bureau of Economic Analysis. The second estimate was a 4.3% annual rate.",
+   "es": "Tercera estimación del crecimiento económico (PIB) de julio a septiembre, de la Oficina de Análisis Económico. La segunda estimación fue de 4.3% anual."
+  },
+  {
+   "when_en": "Wed., Dec. 23 · 10 a.m. ET",
+   "when_es": "Miér. 23 de dic. · 10 a.m. ET",
+   "en": "November new home sales from the Census Bureau, after November durable goods orders at 8:30 a.m.",
+   "es": "Ventas de casas nuevas de noviembre de la Oficina del Censo, después de los pedidos de bienes duraderos de noviembre a las 8:30 a.m."
+  },
+  {
+   "when_en": "Thu., Dec. 24 · 1 p.m. ET",
+   "when_es": "Jue. 24 de dic. · 1 p.m. ET",
+   "en": "Stock markets close early for Christmas Eve and stay closed Friday, Dec. 25.",
+   "es": "La bolsa cierra temprano por Nochebuena y permanece cerrada el viernes 25 de diciembre."
+  }
+ ],
+ "sources": [
+  [
+   "The Associated Press: How major US stock indexes fared Friday 12/18/2026 (via KRMG)",
+   "https://krmg.com/2026/12/18/how-major-us-stock-indexes-fared-friday-12-18-2026/"
+  ],
+  [
+   "The Associated Press: How major US stock indexes fared Friday 12/18/2026 (via Chron)",
+   "https://www.chron.com/business/article/how-major-us-stock-indexes-fared-friday-12-18-2026-22588292.php"
+  ],
+  [
+   "The Associated Press: US stocks rally to the finish of their best 3-day stretch since two Aprils ago (via Toledo Blade)",
+   "https://www.toledoblade.com/business/stock-market/2026/12/18/us-stocks-rally-finish-best-3-day-stretch-since-two-aprils-ago/stories/20261218105"
+  ],
+  [
+   "The Associated Press: S&amp;P 500 soars 3.2%, and the Dow jumps more than 1,000 points (via BNN Bloomberg)",
+   "https://www.bnnbloomberg.ca/markets/2026/12/17/us-futures-poised-to-extend-rally-after-wall-street-posts-its-best-day-in-weeks/"
+  ],
+  [
+   "The Associated Press: Wall Street rallies to its best day in weeks as AI chip stocks lead the way (via Anchorage Daily News)",
+   "https://adn.com/business-economy/2026/12/16/wall-street-wobbles-in-mixed-trading-a-day-after-the-dow-lost-all-of-its-gain-for-2026"
+  ],
+  [
+   "Reuters: Dow drops 786 points as energy shares weigh despite Oracle rally (via Honolulu Star-Advertiser)",
+   "https://www.staradvertiser.com/2026/12/15/breaking-news/dow-drops-786-points-as-energy-shares-weigh-despite-oracle-rally/"
+  ],
+  [
+   "TheStreet Pro: Stock market today, Dec. 18, 2026 (Micron, Nike)",
+   "https://pro.thestreet.com/stock-market-today/2026-12-18"
+  ],
+  [
+   "Bureau of Labor Statistics: Producer Price Index, November 2026",
+   "https://www.bls.gov/news.release/ppi.nr0.htm"
+  ],
+  [
+   "Census Bureau: 2026 economic indicator calendar",
+   "https://www.census.gov/economic-indicators/calendar-listview-2026.html"
+  ],
+  [
+   "Advisor Perspectives: Retail sales flat in November",
+   "https://www.advisorperspectives.com/dshort/updates/2026/12/16/retail-sales-november-2026"
+  ],
+  [
+   "MLQ: US retail sales flat in November as gas station sales drop 5.3%",
+   "https://mlq.ai/news/us-retail-sales-flat-in-november-as-gas-station-sales-drop-53/"
+  ],
+  [
+   "Bureau of Economic Analysis: Release schedule",
+   "https://www.bea.gov/news/schedule"
+  ],
+  [
+   "Bureau of Economic Analysis: GDP (Second Estimate), 3rd Quarter 2026",
+   "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026"
+  ],
+  [
+   "New York Stock Exchange: Holidays and trading hours",
+   "https://www.nyse.com/trade/hours-calendars"
+  ]
+ ]
+}
