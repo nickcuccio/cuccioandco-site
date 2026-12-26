@@ -1,0 +1,175 @@
+{
+ "date": "2026-12-24",
+ "published": "2026-12-26",
+ "modified": "2026-12-26",
+ "range_en": "Dec. 21–24, 2026",
+ "range_es": "21 al 24 de dic. de 2026",
+ "headline_en": "Dow Tops 50,000 Again in a Christmas Week of Trade Truce and Stubborn Inflation",
+ "headline_es": "El Dow Vuelve a Superar los 50,000 en una Semana Navideña de Tregua Comercial e Inflación Persistente",
+ "dek_en": "The S&amp;P 500 gained 1.8% in four days, its second winning week in a row. Core inflation hit a three-year high, and mortgage rates rose to 7.21%.",
+ "dek_es": "El S&amp;P 500 ganó 1.8% en cuatro días, su segunda semana seguida al alza. La inflación subyacente tocó su nivel más alto en tres años.",
+ "card_en": "One down day, three up days, and a China truce that now runs to July 10. The S&amp;P 500 is up 8.6% for 2026.",
+ "card_es": "Un día de baja, tres de alza y una tregua con China que ahora llega al 10 de julio. El S&amp;P 500 sube 8.6% en 2026.",
+ "table": [
+  {
+   "name": "S&P 500",
+   "close": "7,430.93",
+   "week_pts": 129.6,
+   "ytd_pts": 585.43
+  },
+  {
+   "name": "Dow",
+   "close": "50,539.15",
+   "week_pts": 964.52,
+   "ytd_pts": 2475.86
+  },
+  {
+   "name": "Nasdaq",
+   "close": "25,187.15",
+   "week_pts": 298.97,
+   "ytd_pts": 1945.16
+  },
+  {
+   "name": "Russell 2000",
+   "close": "2,701.40",
+   "week_pts": 14.23,
+   "ytd_pts": 219.49
+  }
+ ],
+ "table_note_en": "Closing levels on Thursday, Dec. 24, when trading ended at 1 p.m. ET. Markets were closed Friday for Christmas. Source: The Associated Press.",
+ "table_note_es": "Cierres del jueves 24 de diciembre, cuando la bolsa cerró a la 1 p.m. ET. El viernes no abrió por Navidad. Fuente: The Associated Press.",
+ "moved_en": [
+  "<b>Three up days out of four.</b> The S&amp;P 500 rose 0.7% Monday, slipped 0.4% Tuesday, then added 0.8% Wednesday and 0.7% in Thursday's half day. That puts it back within 5% of its all-time high, a week after it sat nearly 12% below. The Dow closed above 50,000 on Wednesday and ended the week at 50,539.15.",
+  "<b>The China truce got six more months.</b> It was set to expire Jan. 10 and now runs to July 10, 2027. Washington announced the extension Wednesday and Beijing confirmed it Thursday. U.S. tariffs on Chinese goods went as high as 145% in early 2025.",
+  "<b>Chip stocks had a rougher week.</b> Nvidia fell 4.6% and AMD fell 5.8% on Tuesday, after Congress passed limits on selling advanced AI chips to China and S&amp;P cut Nvidia's credit rating to AA- from AA. A key index of chip stocks lost 4.4% for the week. President Trump said Thursday he will sign the bill, and China promised “resolute countermeasures.”",
+  "<b>Core inflation hit 3.4%.</b> That's the highest since November 2023 on the gauge the Fed watches most, which leaves out food and energy. Overall prices were up 3.8% from a year earlier in November. The economy grew at a 4.3% annual rate from July through September, the same as the last estimate.",
+  "<b>The 10-year yield finished above 5%.</b> It ended Thursday at 5.03%, up from 4.98% a week earlier. Brent crude jumped to $93.90 a barrel Tuesday, fell more than 3% Wednesday after Trump spoke against new attacks on Iran, and settled Thursday at $90.80, up 0.9% for the week."
+ ],
+ "moved_es": [
+  "<b>Tres días de alza en cuatro.</b> El S&amp;P 500 subió 0.7% el lunes, bajó 0.4% el martes y luego sumó 0.8% el miércoles y 0.7% en la media jornada del jueves. Así quedó a menos de 5% de su máximo histórico, una semana después de haber estado casi 12% por debajo. El Dow cerró arriba de 50,000 el miércoles y terminó la semana en 50,539.15.",
+  "<b>La tregua con China ganó seis meses más.</b> Vencía el 10 de enero y ahora llega hasta el 10 de julio de 2027. Washington anunció la extensión el miércoles y Pekín la confirmó el jueves. Los aranceles de EE. UU. a los productos chinos llegaron a 145% a principios de 2025.",
+  "<b>Las acciones de chips la pasaron peor.</b> Nvidia cayó 4.6% y AMD 5.8% el martes, después de que el Congreso aprobó límites a la venta de chips avanzados de IA a China y de que S&amp;P bajó la calificación de crédito de Nvidia de AA a AA-. Un índice clave de acciones de chips perdió 4.4% en la semana. El presidente Trump dijo el jueves que firmará la ley, y China prometió responder con contramedidas firmes.",
+  "<b>La inflación subyacente llegó a 3.4%.</b> Es el nivel más alto desde noviembre de 2023 en el indicador que más vigila la Fed, que excluye alimentos y energía. En general, los precios de noviembre estaban 3.8% más altos que un año antes. La economía creció a un ritmo anual de 4.3% de julio a septiembre, igual que en la estimación anterior.",
+  "<b>El bono a 10 años terminó arriba de 5%.</b> Su rendimiento cerró el jueves en 5.03%, frente a 4.98% una semana antes. El crudo Brent saltó a $93.90 por barril el martes, cayó más de 3% el miércoles, cuando Trump se pronunció en contra de nuevos ataques a Irán, y cerró el jueves en $90.80, un alza de 0.9% en la semana."
+ ],
+ "money_en": [
+  "<b>Buying a home:</b> The average 30-year mortgage rose to 7.21% from 7.15%, Freddie Mac said Thursday. A year ago it was 6.18%. On a $300,000 loan, that's about $2,038 a month now against $1,834 then, before taxes and insurance. Plug in your own price with the <a href=\"/mortgage-calculator\">mortgage calculator</a>.",
+  "<b>Gas:</b> Regular averaged $3.35 a gallon nationally on Saturday, according to AAA. That's down from $3.63 a month ago, but still well above last Christmas, when it was $2.85.",
+  "<b>Prices:</b> Spending rose 0.4% in November while income rose 0.3%, so the average budget got a little tighter. See which prices are moving on the <a href=\"/inflation-tracker\">inflation tracker</a>.",
+  "<b>Jobs:</b> New claims for unemployment benefits held at 181,000 last week, below the 190,000 economists expected. Layoffs are still low, even though only 26.3% of people told the Conference Board that jobs are plentiful, down from 30.1% in November."
+ ],
+ "money_es": [
+  "<b>Comprar casa:</b> La hipoteca promedio a 30 años subió a 7.21% desde 7.15%, informó Freddie Mac el jueves. Hace un año estaba en 6.18%. En un préstamo de $300,000, son unos $2,038 al mes ahora frente a $1,834 entonces, antes de impuestos y seguro. Ponga su propio precio en la <a href=\"/mortgage-calculator\">calculadora de hipoteca</a>.",
+  "<b>Gasolina:</b> La regular promedió $3.35 por galón en el país el sábado, según AAA. Es menos que los $3.63 de hace un mes, pero todavía bastante más que en la Navidad pasada, cuando costaba $2.85.",
+  "<b>Precios:</b> En noviembre el gasto subió 0.4% y los ingresos 0.3%, así que el presupuesto promedio quedó un poco más apretado. Vea qué precios se mueven en el <a href=\"/inflation-tracker\">monitor de inflación</a>.",
+  "<b>Empleo:</b> Las solicitudes nuevas de subsidio por desempleo se mantuvieron en 181,000 la semana pasada, por debajo de las 190,000 que esperaban los economistas. Los despidos siguen bajos, aunque solo 26.3% de las personas le dijo al Conference Board que hay muchos empleos, frente a 30.1% en noviembre."
+ ],
+ "ahead": [
+  {
+   "when_en": "Mon., Dec. 28 · 8:30 a.m. ET",
+   "when_es": "Lun. 28 de dic. · 8:30 a.m. ET",
+   "en": "First look at November trade in goods, plus retail and wholesale inventories, from the Census Bureau. Stocks reopen at 9:30 a.m.",
+   "es": "Primer vistazo al comercio de bienes de noviembre y a los inventarios minoristas y mayoristas, de la Oficina del Censo. La bolsa reabre a las 9:30 a.m."
+  },
+  {
+   "when_en": "Wed., Dec. 30 · 2 p.m. ET",
+   "when_es": "Miér. 30 de dic. · 2 p.m. ET",
+   "en": "Minutes from the Fed's Dec. 8–9 meeting, when it raised its rate to 4%–4.25%. See the <a href=\"/fed-tracker\">Fed tracker</a>.",
+   "es": "Minutas de la reunión de la Fed del 8 y 9 de diciembre, cuando subió su tasa a 4%–4.25%. Vea el <a href=\"/fed-tracker\">monitor de la Fed</a>."
+  },
+  {
+   "when_en": "Thu., Dec. 31 · 4 p.m. ET",
+   "when_es": "Jue. 31 de dic. · 4 p.m. ET",
+   "en": "The last trading day of 2026 ends at the regular time.",
+   "es": "El último día de bolsa de 2026 termina a la hora normal."
+  },
+  {
+   "when_en": "Fri., Jan. 1",
+   "when_es": "Vie. 1 de ene.",
+   "en": "Stock markets are closed for New Year's Day.",
+   "es": "La bolsa no abre por el Año Nuevo."
+  }
+ ],
+ "sources": [
+  [
+   "The Associated Press: How major US stock indexes fared Thursday 12/24/2026 (via KRMG)",
+   "https://krmg.com/2026/12/24/how-major-us-stock-indexes-fared-thursday-12-24-2026/"
+  ],
+  [
+   "The Associated Press: US stocks rise to the finish of a second straight winning week (via WHEC)",
+   "https://www.whec.com/ap-top-news/us-stocks-rise-to-the-finish-of-a-second-straight-winning-week/"
+  ],
+  [
+   "The Associated Press: Tech stocks fall and help break Wall Street's 4-day winning streak (via BNN Bloomberg)",
+   "https://www.bnnbloomberg.ca/business/international/2026/12/22/tech-stocks-fall-and-help-break-wall-streets-4-day-winning-streak/"
+  ],
+  [
+   "Reuters: Wall Street ends higher on Christmas Eve (via The Spokesman-Review)",
+   "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/"
+  ],
+  [
+   "The Associated Press: US-China tariff truce extended (via NBC5)",
+   "https://www.mynbc5.com/article/us-china-tariff-truce-extended-until-2027/74785538"
+  ],
+  [
+   "ABC News: Trump says he'll sign chip export control bill",
+   "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009"
+  ],
+  [
+   "OPB: Trump says he will sign a bill curbing China's access to advanced U.S. chips",
+   "https://www.opb.org/article/2026/12/25/trump-says-he-will-sign-a-bill-curbing-china-s-access-to-advanced-u-s-chips/"
+  ],
+  [
+   "Yahoo Finance: S&P cuts Nvidia's credit rating",
+   "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html"
+  ],
+  [
+   "Bureau of Economic Analysis: Personal Income and Outlays, November 2026 (PDF)",
+   "https://www.bea.gov/sites/default/files/2026-12/pi1126.pdf"
+  ],
+  [
+   "Stock Titan: November 2026 PCE inflation report",
+   "https://www.stocktitan.net/articles/november-2026-pce-inflation-report"
+  ],
+  [
+   "Advisor Perspectives: Q3 GDP third estimate",
+   "https://www.advisorperspectives.com/dshort/updates/2026/12/23/gdp-gross-domestic-product-q3-2026-third-estimate"
+  ],
+  [
+   "The Company Chronicle: Oil settlements, Dec. 24, 2026",
+   "https://thecompanychronicle.com/story/oil-brent-wti-christmas-eve-settle-december-24-2026"
+  ],
+  [
+   "Freddie Mac: Mortgage rates average 7.21% (via GlobeNewswire)",
+   "https://www.globenewswire.com/news-release/2026/12/24/3427322/0/en/mortgage-rates-average-7-21.html"
+  ],
+  [
+   "AAA: Gas prices",
+   "https://gasprices.aaa.com/?state=FL"
+  ],
+  [
+   "Politixia: AAA gas prices a month and a year ago",
+   "https://politixia.com/2026/12/23/gas-prices-fall-to-3-36-ahead-of-christmas-aaa-data/"
+  ],
+  [
+   "Yahoo Finance: Weekly jobless claims",
+   "https://finance.yahoo.com/economy/articles/us-weekly-jobless-claims-unexpectedly-151835892.html"
+  ],
+  [
+   "The Conference Board: Consumer confidence, December 2026 (via PR Newswire)",
+   "https://www.prnewswire.com/news-releases/us-consumer-confidence-retreated-in-december-302973651.html"
+  ],
+  [
+   "Census Bureau: 2026 economic indicator calendar",
+   "https://www.census.gov/economic-indicators/calendar-listview-2026.html"
+  ],
+  [
+   "Federal Reserve: December 2026 calendar",
+   "https://www.federalreserve.gov/newsevents/2026-december.htm"
+  ],
+  [
+   "New York Stock Exchange: Holidays and trading hours",
+   "https://www.nyse.com/trade/hours-calendars"
+  ]
+ ]
+}

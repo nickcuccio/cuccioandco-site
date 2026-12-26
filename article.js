@@ -2,10 +2,11 @@
    New article? Add one line to A below: slug, topic, English title, Spanish title (use "" when the page has only one language). */
 (function () {
   var A = [
-    ["how-to-save-10000-in-6-months", "money", "How to Save $10,000 in 6 Months", "Cómo Ahorrar $10,000 en 6 Meses"],
+    ["market-week-2026-12-24", "markets", "Dow Tops 50,000 Again in a Christmas Week of Trade Truce and Stubborn Inflation", "El Dow Vuelve a Superar los 50,000 en una Semana Navideña de Tregua Comercial e Inflación Persistente"],
     ["market-week-2026-12-18", "markets", "Nvidia Leads a Three-Day Comeback That Lifts Stocks 3.3% for the Week", "Nvidia Encabeza una Remontada de Tres Días y la Bolsa Sube 3.3% en la Semana"],
     ["market-week-2026-12-11", "markets", "A Fed Rate Hike and Stubborn Inflation Knock Stocks Down 3% for the Week", "Un Alza de Tasas de la Fed y una Inflación Persistente Tumban 3% a las Acciones en la Semana"],
     ["market-week-2026-12-04", "markets", "Stocks Finish Flat After a Friday AI Sell-Off as Hiring Stalls", "Las Acciones Terminan Planas Tras la Caída de la IA del Viernes y el Empleo se Frena"],
+    ["how-to-save-10000-in-6-months", "money", "How to Save $10,000 in 6 Months", "Cómo Ahorrar $10,000 en 6 Meses"],
     ["52-week-money-challenge", "money", "52-Week Money Challenge 2027: Save $1,378, $5,000 or $10,000", "Reto de las 52 Semanas de Ahorro 2027: $1,378, $5,000 o $10,000"],
     ["how-to-make-a-budget-in-excel", "money", "How to Make a Budget in Excel", "Cómo Hacer un Presupuesto en Excel"],
     ["how-to-lower-credit-card-interest-rate", "money", "How to Lower Your Credit Card Interest Rate", "Cómo Bajar la Tasa de Interés de su Tarjeta de Crédito"],
