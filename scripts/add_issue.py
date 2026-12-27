@@ -18,6 +18,8 @@ issue.json = {
  ],
  "sources": [["AP", "https://apnews.com/..."]]
 }
+The last section of every issue is one move for the week (Nick, Dec 27, 2026):
+   h_en "Here's What You Should Do This Week", h_es "Esto Es lo que Debe Hacer Esta Semana".
 Section HTML may use p, ul/ol/li, b, i, a. Links to our own pages start with "/".
 Leave out subscriber-only parts of the email (the 2027 Money Checklist download link, "hit reply" lines).
 
