@@ -73,11 +73,11 @@ main h2{font-size:28px;margin:52px 0 6px}
 # Live examples: [label, starting value, kind]; f = the result formula shown in the bar. The page's script does the same math.
 EX_EN = [
     {"b": "Price a cake", "q": "“I sell cakes from home. I want to type in my costs and see what to charge.”",
-     "r": [["Ingredients", 14, "$"], ["Hours of work", 3, ""], ["Pay per hour", 20, "$"], ["Box and delivery", 4, "$"], ["Profit I want", 20, "%"]], "out": "Charge", "f": "=(B1+B2*B3+B4)/(1-B5)"},
+     "r": [["Ingredients", 14, "$"], ["Hours of work", 3, ""], ["Pay per hour", 20, "$"], ["Box and delivery", 4, "$"], ["Profit I want", 20, "%"]], "out": "Charge", "f": "=(B1+B2*B3+B4)/(1-B5/100)"},
     {"b": "Split the rent", "q": "“Three of us share a place. I want one number each of us pays, every month.”",
      "r": [["Rent", 2700, "$"], ["Electric and gas", 240, "$"], ["Internet", 60, "$"], ["People", 3, ""]], "out": "Each person pays", "f": "=(B1+B2+B3)/B4"},
     {"b": "Track creator pay", "q": "“I get paid by sponsors, YouTube and tips. How much of it is really mine after I set some aside?”",
-     "r": [["Sponsors", 800, "$"], ["YouTube", 350, "$"], ["Tips", 90, "$"], ["Set aside for taxes", 25, "%"]], "out": "Mine to spend", "f": "=(B1+B2+B3)*(1-B4)"},
+     "r": [["Sponsors", 800, "$"], ["YouTube", 350, "$"], ["Tips", 90, "$"], ["Set aside for taxes", 25, "%"]], "out": "Mine to spend", "f": "=(B1+B2+B3)*(1-B4/100)"},
 ]
 EX_ES = [
     {"b": "Precio de un pastel", "q": "“Vendo pasteles desde mi casa. Quiero escribir mis costos y ver cuánto cobrar.”",
