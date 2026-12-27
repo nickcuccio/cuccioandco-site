@@ -5,8 +5,8 @@
   var RELAY = "https://ovel.cuccio-nicholas.workers.dev";
   var KEY = "cc-assistant-chat";
   var T = {
-    en: { item: "Ask our assistant", itemSub: "Answers in seconds", title: "Cuccio & Co. Assistant", sub: "Questions about templates, tools and money", hi: "Hi! I'm the Cuccio & Co. assistant. Ask me about our Excel templates, our calculators or any money question for your business.", ph: "Type your question…", send: "Send", close: "Close", fresh: "New chat", wa: "See the Templates", err: "Sorry, I can't answer right now. Please try again in a little while.", limit: "You've reached today's limit. Please come back tomorrow.", chips: ["Which template should I start with?", "What's in the Money Kit?", "How much should I save for taxes?"], btn: "Ask us", hand: "Ready to get organized? Our Excel templates do the math for you, in English and Spanish.", handWa: "Get the Money Kit ($29)", handEm: "See all templates", waHi: "Hi Nicholas! I was chatting with your website assistant.", waQ: "My question: ", emSub: "Question from the website" },
-    es: { item: "Pregunte a nuestro asistente", itemSub: "Respuestas en segundos", title: "Asistente de Cuccio & Co.", sub: "Preguntas sobre plantillas, herramientas y dinero", hi: "¡Hola! Soy el asistente de Cuccio & Co. Pregúnteme sobre nuestras plantillas de Excel, nuestras calculadoras o cualquier pregunta de dinero para su negocio.", ph: "Escriba su pregunta…", send: "Enviar", close: "Cerrar", fresh: "Nuevo chat", wa: "Ver las Plantillas", err: "Perdón, no puedo responder ahora. Intente de nuevo en un rato.", limit: "Llegó al límite de hoy. Vuelva mañana.", chips: ["¿Con qué plantilla empiezo?", "¿Qué trae el Kit de Dinero?", "¿Cuánto guardo para impuestos?"], btn: "Pregúntenos", hand: "¿Listo para organizarse? Nuestras plantillas de Excel hacen las cuentas por usted, en inglés y español.", handWa: "Comprar el Kit de Dinero ($29)", handEm: "Ver todas las plantillas", waHi: "¡Hola Nicholas! Estaba hablando con el asistente de su sitio web.", waQ: "Mi pregunta: ", emSub: "Pregunta desde el sitio web" }
+    en: { item: "Ask our assistant", itemSub: "Answers in seconds", title: "Cuccio & Co. Assistant", sub: "Questions about templates, tools and money", privacy: "Do not share passwords, account numbers or other sensitive information. Chat history is stored in this tab; messages go to our AI service.", include: "Include numeric calculator inputs with my question", hi: "Hi! I'm the Cuccio & Co. assistant. Ask me about our Excel templates, our calculators or any money question for your business.", ph: "Type your question…", send: "Send", close: "Close", fresh: "New chat", wa: "See the Templates", err: "Sorry, I can't answer right now. Please try again in a little while.", limit: "You've reached today's limit. Please come back tomorrow.", chips: ["Which template should I start with?", "What's in the Money Kit?", "How much should I save for taxes?"], btn: "Ask us", hand: "Ready to get organized? Our Excel templates do the math for you, in English and Spanish.", handWa: "Get the Money Kit ($29)", handEm: "See all templates", waHi: "Hi Nicholas! I was chatting with your website assistant.", waQ: "My question: ", emSub: "Question from the website" },
+    es: { item: "Pregunte a nuestro asistente", itemSub: "Respuestas en segundos", title: "Asistente de Cuccio & Co.", sub: "Preguntas sobre plantillas, herramientas y dinero", privacy: "No comparta contraseñas, números de cuenta ni otros datos confidenciales. El historial se guarda en esta pestaña; los mensajes se envían a nuestro servicio de IA.", include: "Incluir los datos numéricos de la calculadora con mi pregunta", hi: "¡Hola! Soy el asistente de Cuccio & Co. Pregúnteme sobre nuestras plantillas de Excel, nuestras calculadoras o cualquier pregunta de dinero para su negocio.", ph: "Escriba su pregunta…", send: "Enviar", close: "Cerrar", fresh: "Nuevo chat", wa: "Ver las Plantillas", err: "Perdón, no puedo responder ahora. Intente de nuevo en un rato.", limit: "Llegó al límite de hoy. Vuelva mañana.", chips: ["¿Con qué plantilla empiezo?", "¿Qué trae el Kit de Dinero?", "¿Cuánto guardo para impuestos?"], btn: "Pregúntenos", hand: "¿Listo para organizarse? Nuestras plantillas de Excel hacen las cuentas por usted, en inglés y español.", handWa: "Comprar el Kit de Dinero ($29)", handEm: "Ver todas las plantillas", waHi: "¡Hola Nicholas! Estaba hablando con el asistente de su sitio web.", waQ: "Mi pregunta: ", emSub: "Pregunta desde el sitio web" }
   };
   var PAGE = {
     templates: [["Which template should I start with?", "What's the difference between Simple and Pro?"], ["¿Con qué plantilla empiezo?", "¿Cuál es la diferencia entre Simple y Pro?"]],
@@ -42,7 +42,7 @@
     "#ccA input:focus{outline:2px solid #14623f;border-color:transparent}" +
     "#ccA form button{border:0;border-radius:999px;background:#0d3f29;color:#fff;font:700 14px inherit;padding:0 16px;cursor:pointer}" +
     "#ccA .f{display:flex;justify-content:space-between;gap:8px;padding:6px 14px 10px;background:#fff;font-size:12.5px}" +
-    "#ccA .f a,#ccA .f button{color:#14623f;font:600 12.5px inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}" +
+    "#ccA .privacy{margin:0;padding:7px 14px;background:#fff;color:#333;font-size:12px;line-height:1.4}#ccA .share-inputs{display:flex;align-items:center;gap:8px;padding:5px 14px;background:#fff;color:#333;font-size:13px}#ccA .share-inputs input{flex:none;width:20px;height:20px;padding:0;accent-color:#14623f}#ccA .f a,#ccA .f button{color:#14623f;font:600 12.5px inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}" +
     "#ccA .dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#14623f;animation:ccd 1s infinite}" +
     "#ccA .dots span:nth-child(2){animation-delay:.15s}#ccA .dots span:nth-child(3){animation-delay:.3s}" +
     "@keyframes ccd{0%,100%{opacity:.25}50%{opacity:1}}" +
@@ -58,13 +58,15 @@
   var box = document.createElement("div"); box.id = "ccA"; box.setAttribute("role", "dialog");
   box.innerHTML = '<div class="h"><span class="av">C&amp;Co</span><span><b class="tt"></b><small class="ts"></small></span><button type="button" class="x" aria-label="Close">×</button></div>' +
     '<div class="log" aria-live="polite"></div><div class="chips"></div>' +
+    '<p class="privacy"></p><label class="share-inputs"><input type="checkbox" autocomplete="off"><span></span></label>' +
     '<form><input maxlength="1000" autocomplete="off"><button type="submit"></button></form>' +
     '<div class="f"><a class="wa" href="/templates"></a><button type="button" class="nw"></button></div>';
   document.body.appendChild(box);
-  var log = box.querySelector(".log"), input = box.querySelector("input"), chips = box.querySelector(".chips");
-  var msgs = []; try { msgs = JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (e) {}
+  var log = box.querySelector(".log"), input = box.querySelector("form input"), include = box.querySelector(".share-inputs input"), chips = box.querySelector(".chips");
+  var msgs = []; try { localStorage.removeItem(KEY); } catch (e) {}
+  try { var saved = JSON.parse(sessionStorage.getItem(KEY) || "[]"); if (Array.isArray(saved)) msgs = saved.filter(function (m) { return m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string"; }).slice(-20); } catch (e) {}
   var busy = false;
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(msgs.slice(-20))); } catch (e) {} }
+  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-20))); } catch (e) {} }
   function summary() {
     var L = t(), qs = msgs.filter(function (m) { return m.role === "user"; }).map(function (m) { return m.content; });
     var body = L.waHi + (qs.length ? "\n\n" + L.waQ + qs.slice(-3).join(" / ") : "") + "\n\n(" + location.pathname + ")";
@@ -72,23 +74,21 @@
   }
   function waUrl() { return "https://wa.me/15512458522?text=" + encodeURIComponent(summary()); }
   function emUrl() { return "mailto:nick@cuccioandco.com?subject=" + encodeURIComponent("Cuccio & Co. — " + t().emSub) + "&body=" + encodeURIComponent(summary()); }
+  // Only share visible numeric inputs, and only when the visitor opts in for this question.
   function screen() {
+    if (!include.checked) return "";
+    include.checked = false;
     try {
-      var root = document.querySelector("main") || document.body, skip = "#ccA,#ccs,#cfab,nav,header,footer";
-      var f = [].filter.call(root.querySelectorAll("input,select,textarea"), function (el) { return !el.closest(skip) && el.type !== "hidden" && el.type !== "search" && el.offsetParent; });
-      var out = [];
-      f.slice(0, 30).forEach(function (el) {
-        var lb = (el.id && document.querySelector('label[for="' + el.id + '"]')) || el.closest("label"), name = "";
-        if (lb) { var c = lb.cloneNode(true); [].forEach.call(c.querySelectorAll("input,select,textarea,option"), function (x) { x.remove(); }); name = c.textContent; }
-        if (!name.trim()) name = el.getAttribute("aria-label") || el.name || el.placeholder || el.id || "";
-        var v = el.tagName === "SELECT" ? (el.options[el.selectedIndex] || {}).text : (el.type === "checkbox" || el.type === "radio") ? (el.checked ? "yes" : "no") : el.value;
-        out.push(name.replace(/\s+/g, " ").trim().slice(0, 60) + ": " + String(v || "").slice(0, 80));
+      var main = document.querySelector("main") || document.body, out = [];
+      main.querySelectorAll('input[type="number"],input[inputmode="decimal"],input[inputmode="numeric"]').forEach(function (el) {
+        if (!el.offsetParent || el.closest("#ccA,nav,header,footer") || out.length >= 30) return;
+        var label = (el.labels && el.labels[0]) || el.closest("label");
+        var name = label ? label.textContent : (el.getAttribute("aria-label") || el.placeholder || "");
+        if (!name.trim() || /password|pin\b|ssn|routing|account\s*(number|no\.?|#)|card\s*(number|no\.?|#)|phone|email|social security|contrase|cuenta|tarjeta|teléfono|correo/i.test(name + " " + el.name + " " + el.id)) return;
+        var value = String(el.value || "").trim();
+        if (value && /^[-+]?\d+(?:[.,]\d+)?$/.test(value) && value.length <= 20) out.push(name.replace(/\s+/g," ").trim().slice(0,60) + ": " + value);
       });
-      var box = f.length ? f[0].parentNode : null;
-      while (box && box !== root && f.some(function (el) { return !box.contains(el); })) box = box.parentNode;
-      while (box && box !== root && box.parentNode && box.parentNode !== root && box.parentNode.innerText.length < 1800) box = box.parentNode;
-      var txt = ((box && box.innerText) || ((document.querySelector("h1") || {}).innerText || "") + "\n" + root.innerText.slice(0, 900)).replace(/\n{2,}/g, "\n");
-      return ((out.length ? "Inputs:\n" + out.join("\n") + "\n\nOn screen:\n" : "") + txt).slice(0, 2000);
+      return out.length ? "Calculator inputs shared by the visitor:\n" + out.join("\n") : "";
     } catch (e) { return ""; }
   }
   var handShown = false;
@@ -125,6 +125,7 @@
   function draw() {
     var L = t();
     box.querySelector(".tt").textContent = L.title; box.querySelector(".ts").textContent = L.sub;
+    box.querySelector(".privacy").textContent = L.privacy; box.querySelector(".share-inputs span").textContent = L.include;
     box.querySelector(".x").setAttribute("aria-label", L.close); box.setAttribute("aria-label", L.title);
     input.placeholder = L.ph; input.setAttribute("aria-label", L.ph);
     box.querySelector("form button").textContent = L.send;
@@ -136,7 +137,7 @@
     if (btn) btn.textContent = L.btn;
   }
   function ask(q) {
-    q = (q || "").trim(); if (!q || busy) return; busy = true; input.value = ""; chips.innerHTML = "";
+    q = (q || "").trim(); if (!q || busy) return; busy = true; box.querySelector(".nw").disabled = true; input.value = ""; chips.innerHTML = "";
     msgs.push({ role: "user", content: q }); save(); bubble("user", q);
     var w = bubble("assistant", ""); w.innerHTML = '<span class="dots"><span></span><span></span><span></span></span>';
     fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: "chat", messages: msgs.slice(-12), page: location.pathname, title: document.title + (lang() === "es" ? " (visitor reading in Spanish)" : ""), screen: screen() }) })
@@ -150,13 +151,13 @@
         else { msgs.pop(); save(); w.innerHTML = linkify(res.j && res.j.error === "limit_user" ? t().limit : t().err); }
       })
       .catch(function () { msgs.pop(); save(); w.innerHTML = linkify(t().err); })
-      .then(function () { busy = false; log.scrollTop = log.scrollHeight; });
+      .then(function () { busy = false; box.querySelector(".nw").disabled = false; log.scrollTop = log.scrollHeight; });
   }
   function open() { box.classList.add("on"); var m = document.getElementById("cfabm"); if (m) { m.hidden = true; var b = document.getElementById("cfabb"); if (b) b.setAttribute("aria-expanded", "false"); } setTimeout(function () { input.focus(); }, 50); }
   function close() { box.classList.remove("on"); }
   box.querySelector(".x").onclick = close;
   box.querySelector("form").onsubmit = function (e) { e.preventDefault(); ask(input.value); };
-  box.querySelector(".nw").onclick = function () { msgs = []; save(); handShown = false; draw(); };
+  box.querySelector(".nw").onclick = function () { if (busy) return; msgs = []; try { sessionStorage.removeItem(KEY); } catch(e) {} include.checked = false; handShown = false; draw(); };
   
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.classList.contains("on")) close(); });
 

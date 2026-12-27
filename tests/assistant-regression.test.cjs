@@ -46,3 +46,17 @@ for (const file of ['custom-spreadsheet.html', 'es/hoja-de-excel-a-la-medida.htm
     assert.ok(Number.isNaN(val(2, [800, 350, 90, 101])));
   });
 }
+
+test('assistant only shares calculator values with explicit one-time opt-in', () => {
+  const include = {checked:false};
+  const mk=(label,value,id)=>({offsetParent:{},labels:[{textContent:label}],value,id,name:id,closest:()=>null});
+  const inputs=[mk('Monthly income','5000','income'),mk('Account number','123456','account'),mk('Phone','555555','phone'),mk('Invalid','a1','invalid')];
+  const document={querySelector:()=>({querySelectorAll:()=>inputs})};
+  const screen=getFunction('assistant.js','screen','handCard',{include,document});
+  assert.equal(screen(),'');
+  include.checked=true;
+  assert.match(screen(),/Monthly income: 5000/);
+  assert.equal(include.checked,false);
+  include.checked=true;
+  const out=screen(); assert.doesNotMatch(out,/123456|555555|a1/);
+});
