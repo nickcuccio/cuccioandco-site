@@ -1,4 +1,4 @@
-"""Builder for /money-plan (calm money page + Personal Money Plan). DRAFT: noindex and not linked until Nick approves.
+"""Builder for /money-plan (calm money page + Personal Money Plan). Live since Dec 27, 2026.
 Requests post to the site feedback Worker (task feedback, message starts with [Money Plan]). The form never asks for dollar amounts:
 that inbox keeps entries, so a buyer's numbers travel only on the worksheet we email after they say yes.
 Edit the price or text here, then: python3 scripts/build_money_plan.py && python3 scripts/build_spanish_pages.py money-plan"""
@@ -27,7 +27,10 @@ head = head.replace("https://cuccioandco.com/ask-nick", url)
 head = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", head)
 head = re.sub(r'<script type="application/ld\+json">.*?</script>', "", head, flags=re.S)
 head = re.sub(r'<script src="/mkbar\.js[^>]*></script>', "", head)  # no market ticker on the calm page
-head = head.replace("</title>", '</title>\n<meta name="robots" content="noindex">', 1)  # remove this line at launch
+schema = {"@context": "https://schema.org", "@type": "Service", "name": "Personal Money Plan", "serviceType": "Budget and debt payoff plan", "description": desc, "url": url, "areaServed": "US",
+          "provider": {"@type": "Organization", "name": "Cuccio & Co.", "url": "https://cuccioandco.com"},
+          "offers": {"@type": "Offer", "price": str(PRICE), "priceCurrency": "USD", "url": url}}
+head = head.replace("</head>", '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(schema), 1)
 
 
 def T(k, en, es, tag="span", attrs=""):
