@@ -25,8 +25,8 @@
   };
   var topic = tag && TOPICS[tag.getAttribute("data-topic")] ? tag.getAttribute("data-topic") : "bills";
   var L = {
-    en: { h: "We'll build your spreadsheet for you.", q: "What do you want to track?", b: "Get My Price", eg: "Like: ", n: "From " + FROM + ". Your price comes by email within 2 business days. You pay only if you say yes.", to: "/custom-spreadsheet#request" },
-    es: { h: "Nosotros hacemos la hoja de Excel.", q: "¿Qué hay que controlar?", b: "Quiero Mi Precio", eg: "Por ejemplo: ", n: "Desde " + FROM + ". El precio llega por correo en 2 días hábiles. Solo se paga después de aceptarlo.", to: "/es/hoja-de-excel-a-la-medida#request" }
+    en: { h: "We'll build your spreadsheet for you.", q: "What do you want to track?", b: "Get My Price", eg: "Like: ", n: "From " + FROM + ". Your price comes by email within 2 business days. You pay only if you say yes. Leave out account and Social Security numbers.", to: "/custom-spreadsheet#request" },
+    es: { h: "Nosotros hacemos la hoja de cálculo.", q: "¿Qué hay que controlar?", b: "Pedir Mi Precio", eg: "Por ejemplo: ", n: "Desde " + FROM + ". El precio llega por correo en 2 días hábiles. Solo se paga después de aceptarlo. No incluya números de cuenta ni de Seguro Social.", to: "/es/hoja-de-excel-a-la-medida#request" }
   };
   function lang() { return (d.documentElement.lang || "").slice(0, 2) === "es" ? "es" : "en"; }
   function track(name) { try { if (w.gtag) w.gtag("event", name, { topic: topic, page: location.pathname, lang: lang() }); } catch (e) {} }
