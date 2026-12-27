@@ -6,7 +6,7 @@
   var d=document,w=window;
   try{if(sessionStorage.getItem('bb-x'))return}catch(e){}
   function es(){return (d.documentElement.lang||'').slice(0,2)==='es'}
-  var HIDE='#which,.which,footer';
+  var HIDE='#which,.which,.bif,footer';
   function OFFER(){var s27=Date.now()<Date.parse('2027-01-01T05:00:00Z');
     if(s27)return es()?
       {id:'start-2027',name:'Paquete Empiece 2027',price:'4 plantillas por $29',sub:'$64 por separado. Hasta el 31 de dic. Hecho por un creador independiente.',cta:'Comprar el paquete',href:'https://cuccio.gumroad.com/l/start-2027'}:

@@ -109,7 +109,7 @@ const NJ=[[0,.014],[20000,.0175],[35000,.035],[40000,.05525],[75000,.0637],[5000
 const $=n=>isFinite(n)?'$'+Math.round(n).toLocaleString('en-US'):'–';
 function go(){const a=parseFloat(document.getElementById('amt').value)||0,p=+document.getElementById('per').value,P=Math.max(0,a*p);
 const T=Y[document.getElementById('ty').value]||Y[2027],base=P*0.9235;let se=0,add=0;if(base>=400){add=0.009*Math.max(0,base-200000);se=0.124*Math.min(base,T.ss)+0.029*base+add}
-const fed=br(Math.max(0,P-(se-add)/2-T.std),T.fed),nj=br(Math.max(0,P-1000),NJ),tot=se+fed+nj;
+const fed=br(Math.max(0,P-(se-add)/2-T.std),T.fed),nj=P<=10000?0:br(Math.max(0,P-1000),NJ),tot=se+fed+nj;
 document.getElementById('pct').textContent=P&&isFinite(tot/P)?Math.round(tot/P*100)+'%':'–';
 document.getElementById('mo').textContent=$(tot/12);document.getElementById('qt').textContent=$(tot/4);document.getElementById('yr').textContent=$(tot);
 document.getElementById('se').textContent=$(se);document.getElementById('fed').textContent=$(fed);document.getElementById('nj').textContent=$(nj);}
@@ -127,7 +127,7 @@ L();new MutationObserver(L).observe(document.documentElement,{attributes:true,at
 <script defer="" src="/nav.js?v=20261207"></script>
 <script defer="" src="/calc-share.js?v=1"></script>
 <script defer="" src="/vids.js?v=1"></script>
-<script src="/buybar.js" defer></script>
+<script src="/buildit.js" data-topic="tax" defer></script><script src="/buybar.js" defer></script>
 <script src="/checked.js" defer></script>
 </body>
 </html>

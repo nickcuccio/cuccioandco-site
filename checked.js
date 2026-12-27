@@ -1,15 +1,15 @@
 /* checked.js: one line on tax and pay pages with the date we last checked the numbers and who published them.
-   Change a date here only after checking that page's numbers against the source again. */
+   Each page has its own date. Change one only after checking that page's numbers against the source again. */
 (function () {
-  var D = "2026-12-27", IRS = ["the IRS", "el IRS"], SSA = ["Social Security", "el Seguro Social"], NJ = ["New Jersey", "Nueva Jersey"];
+  var IRS = ["the IRS", "el IRS"], SSA = ["Social Security", "el Seguro Social"], NJ = ["New Jersey", "Nueva Jersey"];
   var P = {
-    "tax-calculator": [D, IRS, SSA, NJ], "calculadora-de-impuestos-trabajador-independiente": [D, IRS, SSA, NJ],
-    "2027-paycheck-calculator": [D, IRS, SSA], "calculadora-de-sueldo-neto-2027": [D, IRS, SSA],
-    "nj-employee-cost-calculator": [D, SSA, NJ], "costo-de-un-empleado-nueva-jersey": [D, SSA, NJ],
-    "nj-minimum-wage-calculator": [D, NJ], "salario-minimo-nueva-jersey-2027": [D, NJ],
-    "2027-tax-brackets": [D, IRS], "tramos-de-impuestos-2027": [D, IRS],
-    "2027-401k-ira-limits": [D, IRS], "limites-401k-ira-2027": [D, IRS],
-    "1099-checker": [D, IRS]
+    "tax-calculator": ["2026-12-27", IRS, SSA, NJ], "calculadora-de-impuestos-trabajador-independiente": ["2026-12-27", IRS, SSA, NJ],
+    "2027-paycheck-calculator": ["2026-12-27", IRS, SSA], "calculadora-de-sueldo-neto-2027": ["2026-12-27", IRS, SSA],
+    "nj-employee-cost-calculator": ["2026-12-27", SSA, NJ], "costo-de-un-empleado-nueva-jersey": ["2026-12-27", SSA, NJ],
+    "nj-minimum-wage-calculator": ["2026-12-27", NJ], "salario-minimo-nueva-jersey-2027": ["2026-12-27", NJ],
+    "2027-tax-brackets": ["2026-12-27", IRS], "tramos-de-impuestos-2027": ["2026-12-27", IRS],
+    "2027-401k-ira-limits": ["2026-12-27", IRS], "limites-401k-ira-2027": ["2026-12-27", IRS],
+    "1099-checker": ["2026-12-27", IRS]
   };
   var c = P[location.pathname.replace(/\/$/, "").split("/").pop().replace(/\.html$/, "")];
   if (!c) return;
