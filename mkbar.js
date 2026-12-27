@@ -102,7 +102,7 @@
     symbols: [
       { proName: 'FOREXCOM:DJI', title: 'Dow' },
       { proName: 'FOREXCOM:SPXUSD', title: 'S&P 500' },
-      { proName: 'FOREXCOM:NSXUSD', title: 'Nasdaq' },
+      { proName: 'FOREXCOM:NSXUSD', title: 'Nasdaq 100' },
       { proName: 'TVC:USOIL', title: es ? 'Petróleo' : 'Crude Oil' },
       { proName: 'TVC:GOLD', title: es ? 'Oro' : 'Gold' },
       { proName: 'FX_IDC:EURUSD', title: 'EUR/USD' },
