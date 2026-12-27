@@ -60,6 +60,8 @@ CSS = """<style>
 .askf .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .askf .two label:first-child{margin-top:16px}
 .askf button{display:block;width:100%;background:#c8102e;color:#fff;font:800 18px "Public Sans",sans-serif;border:0;border-radius:999px;padding:15px;margin-top:20px;cursor:pointer;min-height:52px}.askf button:disabled{opacity:.6}
+.askf .more{margin:16px 0 0}.askf summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.pl{margin:0 0 4px;font-weight:700}#request{scroll-margin-top:90px;margin-top:26px!important}
 .askf .hp{position:absolute;left:-9999px}.askf .err{color:light-dark(#c8102e,#ff8d9b);font-weight:600;min-height:1.2em;margin:8px 0 0}
 .done{background:var(--green2);border-radius:14px;padding:22px;margin:14px 0 0}.done h2{margin-top:0}
 .fq details{border-top:1px solid var(--rule);padding:12px 0}.fq summary{font-weight:700;cursor:pointer;min-height:28px}.fq p{margin:8px 0 0}
@@ -121,7 +123,20 @@ main = "<main>" + CSS + '<p class="k">' + T("k", "Made to Order", "Hecho a la Me
     T("h", "Tell Us What to Track. We'll Build the Spreadsheet.", "Dinos Qué Quieres Controlar. Nosotros Hacemos la Hoja.") + '</h1><p class="lede">' + \
     T("l", "Set price, from $%d. You see it in writing before you pay, and the file is yours to keep." % PRICES["simple"],
       "Precio fijo, desde $%d. Lo ves por escrito antes de pagar, y el archivo es tuyo para siempre." % PRICES["simple"]) + \
-    '</p><a class="btn" href="#request">' + T("c", "Tell Us What You Need", "Cuéntanos Qué Necesitas") + "</a>" + \
+    '</p><p class="pl"><a href="#prices">' + T("pl", "One Sheet $%d · Tracker $%d · Full Workbook $%d" % tuple(PRICES.values()), "Una Hoja $%d · Control $%d · Libro Completo $%d" % tuple(PRICES.values())) + "</a></p>" + \
+    '<h2 id="request">' + T("fh", "What Do You Want to Track?", "¿Qué Quieres Controlar?") + """</h2>
+<form class="askf" id="csf" novalidate><label for="cq">""" + T("fq", "Tell us in your own words", "Cuéntanos con tus palabras") + """</label><textarea id="cq" maxlength="1500" required aria-describedby="cqh"></textarea><p class="hint" id="cqh">""" + \
+    T("fqh", "What do you write down now, and what number do you wish you could see? Leave out passwords, account numbers and Social Security numbers.",
+      "¿Qué anotas hoy y qué número te gustaría ver? No incluyas contraseñas, números de cuenta ni de Seguro Social.") + \
+    '</p><label for="ce">' + T("fe", "Email", "Correo") + '</label><input type="email" id="ce" maxlength="120" autocomplete="email" required>' + \
+    '<details class="more"><summary>' + T("mo", "Add your name, size, or Excel or Google Sheets (optional)", "Agrega tu nombre, el tamaño o si usas Excel o Google Sheets (opcional)") + '</summary><div class="two"><div><label for="cs">' + T("fs", "Size", "Tamaño") + '</label><select id="cs">' + size_opts + '</select></div><div><label for="cp">' + T("fp", "Where will you use it?", "¿Dónde lo vas a usar?") + \
+    '</label><select id="cp"><option value="Not sure" data-t="p2">Not sure</option><option value="Excel">Excel</option><option value="Google Sheets">Google Sheets</option></select></div>' + \
+    '<div><label for="cn">' + T("fn", "First name", "Nombre") + '</label><input type="text" id="cn" maxlength="40" autocomplete="given-name"></div></div></details><input class="hp" type="text" id="cw" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" id="cgo">' + \
+    T("go", "Get My Price", "Pedir Mi Precio") + '</button><p class="err" id="cerr" role="alert"></p><p class="src" style="margin:0">' + \
+    T("pv", 'No payment now. We only use your email to answer this request. <a href="/privacy">Privacy</a>.', 'No pagas nada ahora. Solo usamos tu correo para contestar esta solicitud. <a href="/privacy">Privacidad</a>.') + \
+    '</p></form><div class="done" id="cdone" role="status" tabindex="-1" hidden><h2>' + T("dh", "Got It. Your Price Is Next.", "Recibido. Ahora Va Tu Precio.") + "</h2><p>" + \
+    T("dp", "We'll email you within 2 business days with the price and what's in the file. Need to add something? Write to nick@cuccioandco.com.",
+      "Te escribimos en 2 días hábiles con el precio y lo que trae el archivo. ¿Quieres agregar algo? Escribe a nick@cuccioandco.com.") + "</p></div>" + \
     '<section class="ex" aria-label="Examples"><div class="ex-p" id="exp"></div><p class="ask" id="exq">' + e0["q"] + '</p><div class="xl"><div class="xl-f"><b id="exc"></b><span id="exf"></span></div><table><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody id="exb"></tbody></table></div><p class="hint">' + \
     T("hi", "Example requests. Type in the yellow cells.", "Solicitudes de ejemplo. Escribe en las celdas amarillas.") + "</p></section>" + \
     '<h2 id="prices">' + T("ph", "Three Sizes, Three Prices", "Tres Tamaños, Tres Precios") + '</h2><ul class="pr">' + tiers_html + '</ul><p class="inc">' + \
@@ -131,19 +146,6 @@ main = "<main>" + CSS + '<p class="k">' + T("k", "Made to Order", "Hecho a la Me
     T("s1", "<b>1. You tell us</b>A few plain sentences. No Excel words needed.", "<b>1. Nos cuentas</b>Unas frases sencillas. No hace falta saber de Excel.") + "</li><li>" + \
     T("s2", "<b>2. We send a price</b>Within 2 business days, with a list of what's in the file.", "<b>2. Te mandamos el precio</b>En 2 días hábiles, con la lista de lo que trae el archivo.") + "</li><li>" + \
     T("s3", "<b>3. You say yes, we build</b>Your file lands in your inbox, ready to use.", "<b>3. Dices que sí y lo hacemos</b>Tu archivo llega a tu correo, listo para usar.") + "</li></ol>" + \
-    '<h2 id="request">' + T("fh", "What Do You Want to Track?", "¿Qué Quieres Controlar?") + """</h2>
-<form class="askf" id="csf" novalidate><label for="cq">""" + T("fq", "Tell us in your own words", "Cuéntanos con tus palabras") + """</label><textarea id="cq" maxlength="1500" required aria-describedby="cqh"></textarea><p class="hint" id="cqh">""" + \
-    T("fqh", "What do you write down now, and what number do you wish you could see? Leave out passwords, account numbers and Social Security numbers.",
-      "¿Qué anotas hoy y qué número te gustaría ver? No incluyas contraseñas, números de cuenta ni de Seguro Social.") + \
-    '</p><div class="two"><div><label for="cs">' + T("fs", "Size", "Tamaño") + '</label><select id="cs">' + size_opts + '</select></div><div><label for="cp">' + T("fp", "Where will you use it?", "¿Dónde lo vas a usar?") + \
-    '</label><select id="cp"><option value="Excel">Excel</option><option value="Google Sheets">Google Sheets</option><option value="Not sure" data-t="p2">Not sure</option></select></div>' + \
-    '<div><label for="cn">' + T("fn", "First name", "Nombre") + '</label><input type="text" id="cn" maxlength="40" autocomplete="given-name"></div><div><label for="ce">' + T("fe", "Email", "Correo") + \
-    '</label><input type="email" id="ce" maxlength="120" autocomplete="email" required></div></div><input class="hp" type="text" id="cw" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" id="cgo">' + \
-    T("go", "Get My Price", "Quiero Mi Precio") + '</button><p class="err" id="cerr" role="alert"></p><p class="src" style="margin:0">' + \
-    T("pv", 'No payment now. We only use your email to answer this request. <a href="/privacy">Privacy</a>.', 'No pagas nada ahora. Solo usamos tu correo para contestar esta solicitud. <a href="/privacy">Privacidad</a>.') + \
-    '</p></form><div class="done" id="cdone" role="status" tabindex="-1" hidden><h2>' + T("dh", "Got It. Your Price Is Next.", "Recibido. Ahora Va Tu Precio.") + "</h2><p>" + \
-    T("dp", "We'll email you within 2 business days with the price and what's in the file. Need to add something? Write to nick@cuccioandco.com.",
-      "Te escribimos en 2 días hábiles con el precio y lo que trae el archivo. ¿Quieres agregar algo? Escribe a nick@cuccioandco.com.") + "</p></div>" + \
     '<section class="fq"><h2>' + T("qh", "Good Questions", "Buenas Preguntas") + "</h2>" + faq_html + "</section>" + \
     '<p class="note">' + T("tm", 'Want something today? <a href="/templates">Our ready-made templates</a> start at $7.', '¿Lo quieres hoy? <a href="/templates">Nuestras plantillas listas</a> empiezan en $7.') + "</p></main>\n"
 ES["p2"] = "No sé"
@@ -184,13 +186,16 @@ draw();new MutationObserver(draw).observe(document.documentElement,{attributes:t
 var M={need:'Tell us a little more (at least 20 letters).',mail:'Check your email address so we can answer you.',err:"Couldn't send. Please try again in a minute, or email nick@cuccioandco.com.",lim:'We already got several requests from you today. Email nick@cuccioandco.com.',sending:'Sending…'};
 function t(k){return es()?ES[k]:M[k]}
 var f=$('csf'),go=$('cgo'),er=$('cerr');
+/* Words typed in the "We'll build it for you" box on another page (buildit.js) land here */
+var from='';try{var B=JSON.parse(sessionStorage.getItem('cc-build')||'null'); if(B){from=B.from||'';$('cq').value=String(B.q||'').slice(0,1500);var go2=$(B.q&&B.q.length>=20?'ce':'cq');addEventListener('load',function(){setTimeout(function(){go2.focus({preventScroll:true})},60)})}}catch(x){}
+addEventListener('pagehide',function(){try{var v=$('cq').value.trim();if(v&&!f.hidden)sessionStorage.setItem('cc-build',JSON.stringify({q:v,from:from}));else sessionStorage.removeItem('cc-build')}catch(x){}}); // survives the EN/ES switch
 f.addEventListener('submit',function(ev){ev.preventDefault();var g=function(i){return $(i).value.trim()},q=g('cq'),m=g('ce');
  if(q.length<20){er.textContent=t('need');$('cq').focus();return}
  if(!/^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(m)){er.textContent=t('mail');$('ce').focus();return}
  er.textContent='';var lbl=go.innerHTML,lang=es()?'es':'en';go.disabled=true;go.textContent=t('sending');
  fetch('https://ovel.cuccio-nicholas.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'feedback',rating:0,kind:'general',message:'[Custom Sheet] ['+g('cs')+'] ['+g('cp')+'] '+q,page:location.pathname,lang:lang,name:g('cn'),email:m,website:g('cw'),contact_ok:true,quote_ok:false})})
- .then(function(r){if(r.status===429)throw 'limit';if(!r.ok)throw 'err';f.hidden=true;var d=$('cdone');d.hidden=false;d.focus({preventScroll:true});d.scrollIntoView({behavior:'smooth',block:'center'});
-  try{window.gtag&&gtag('event','custom_sheet_request',{size:g('cs'),lang:lang})}catch(x){}})
+ .then(function(r){if(r.status===429)throw 'limit';if(!r.ok)throw 'err';f.hidden=true;try{sessionStorage.removeItem('cc-build')}catch(x){}var d=$('cdone');d.hidden=false;d.focus({preventScroll:true});d.scrollIntoView({behavior:'smooth',block:'center'});
+  try{window.gtag&&gtag('event','custom_sheet_request',{size:g('cs'),lang:lang,from:from})}catch(x){}})
  .catch(function(k){go.disabled=false;go.innerHTML=lbl;er.textContent=k==='limit'?t('lim'):t('err')})});
 })();</script>
 </body>
