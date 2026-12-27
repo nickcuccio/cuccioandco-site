@@ -147,7 +147,7 @@ draw();new MutationObserver(draw).observe(document.documentElement,{attributes:t
 var M={need:'Tell us a little more (at least 20 letters).',mail:'Check your email address so we can answer you.',err:"Couldn't send. Please try again in a minute, or email nick@cuccioandco.com.",lim:'We already got several requests from you today. Email nick@cuccioandco.com.',sending:'Sending…'};
 function t(k){return es()?ES[k]:M[k]}
 var f=$('csf'),go=$('cgo'),er=$('cerr');
-/* Words typed in the "We'll build your spreadsheet" box on another page (buildit.js) land here */
+/* Words typed in the "We'll build it for you" box on another page (buildit.js) land here */
 var from='';try{var B=JSON.parse(sessionStorage.getItem('cc-build')||'null'); if(B){from=B.from||'';$('cq').value=String(B.q||'').slice(0,1500);var go2=$(B.q&&B.q.length>=20?'ce':'cq');addEventListener('load',function(){setTimeout(function(){go2.focus({preventScroll:true})},60)})}}catch(x){}
 addEventListener('pagehide',function(){try{var v=$('cq').value.trim();if(v&&!f.hidden)sessionStorage.setItem('cc-build',JSON.stringify({q:v,from:from}));else sessionStorage.removeItem('cc-build')}catch(x){}}); // survives the EN/ES switch
 f.addEventListener('submit',function(ev){ev.preventDefault();var g=function(i){return $(i).value.trim()},q=g('cq'),m=g('ce');
