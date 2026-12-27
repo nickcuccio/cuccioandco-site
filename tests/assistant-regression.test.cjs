@@ -37,7 +37,9 @@ for (const file of ['custom-spreadsheet.html', 'es/hoja-de-excel-a-la-medida.htm
     assert.equal(val(1, [2700, 240, 60, 3]), 1000);
     assert.equal(val(2, [800, 350, 90, 25]), 930);
     assert.equal(val(2, ['10,50', 0, 0, 0]), 10.5);
-    for (const x of ['-10', '12oops', '12.3.4', '', '1,000']) assert.ok(Number.isNaN(val(2, [x, 0, 0, 0])), x);
+    assert.equal(val(2, ['1,000', 0, 0, 0]), 1000);
+    assert.equal(val(2, ['$1,234.50', 0, 0, 0]), 1234.5);
+    for (const x of ['-10', '12oops', '12.3.4', '', '1,00,0', '1.000,50']) assert.ok(Number.isNaN(val(2, [x, 0, 0, 0])), x);
     assert.ok(Number.isNaN(val(0, [14, 3, 20, 4, 100])));
     assert.ok(Number.isNaN(val(1, [2700, 240, 60, 0])));
     assert.ok(Number.isNaN(val(1, [2700, 240, 60, 2.5])));
