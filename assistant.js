@@ -102,10 +102,24 @@
   }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function linkify(s) {
-    return esc(s).replace(/(https?:\/\/[^\s)<]+)|(^|[\s(])(\/[a-z0-9\-\/.#?=]*[a-z0-9\/#])/gi, function (m, full, lead, path) {
-      if (path) return lead + '<a href="' + path + '">' + path + "</a>";
-      return /^https:\/\/((www\.)?cuccioandco\.com|wa\.me|cuccio\.gumroad\.com)\//.test(full) ? '<a href="' + full + '" target="_blank" rel="noopener">' + full + "</a>" : full;
-    }).replace(/\(551\) 245-8522/g, '<a href="https://wa.me/15512458522" target="_blank" rel="noopener">(551) 245-8522</a>');
+    var text = String(s == null ? "" : s), out = "", end = 0, m;
+    var tokens = /(https?:\/\/[^\s)<>"']+)|(^|[\s(])(\/[a-z0-9\-\/.#?=]*[a-z0-9\/#])|(\(551\) 245-8522)/gi;
+    while ((m = tokens.exec(text))) {
+      out += esc(text.slice(end, m.index));
+      if (m[4]) {
+        out += '<a href="https://wa.me/15512458522" target="_blank" rel="noopener">' + esc(m[4]) + '</a>';
+      } else if (m[3] && !m[3].startsWith("//")) {
+        out += esc(m[2]) + '<a href="' + esc(m[3]) + '">' + esc(m[3]) + '</a>';
+      } else if (m[1]) {
+        var u = null;
+        try { u = new URL(m[1]); } catch (e) {}
+        var trusted = u && u.protocol === "https:" && !u.username && !u.password && !u.port &&
+          ["cuccioandco.com", "www.cuccioandco.com", "wa.me", "cuccio.gumroad.com"].includes(u.hostname);
+        out += trusted ? '<a href="' + esc(u.href) + '" target="_blank" rel="noopener">' + esc(m[1]) + '</a>' : esc(m[0]);
+      } else { out += esc(m[0]); }
+      end = tokens.lastIndex;
+    }
+    return out + esc(text.slice(end));
   }
   function bubble(role, text) { var d = document.createElement("div"); d.className = "m " + (role === "user" ? "u" : "a"); if (role === "user") d.textContent = text; else d.innerHTML = linkify(text); log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
   function draw() {

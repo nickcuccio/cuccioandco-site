@@ -159,13 +159,23 @@ JS = """<script>(function(){
 var X={en:%s,es:%s},cur=0,$=function(i){return document.getElementById(i)},es=function(){return document.documentElement.lang==='es'};
 X.es.forEach(function(e,i){e.f=X.en[i].f;e.r=e.r.map(function(r,j){return [r[0],X.en[i].r[j][1],X.en[i].r[j][2]]})});
 var vals=X.en.map(function(e){return e.r.map(function(r){return String(r[1])})});
-function calc(){var e=X.en[cur],v=vals[cur].map(function(s,j){var n=Math.max(0,parseFloat(String(s).replace(/[^0-9.]/g,''))||0);return e.r[j][2]==='%%'?n/100:n}),a;
- if(cur===0)a=v[4]<1?(v[0]+v[1]*v[2]+v[3])/(1-v[4]):NaN;else if(cur===1)a=v[3]>0?(v[0]+v[1]+v[2])/v[3]:NaN;else a=v[3]<=1?(v[0]+v[1]+v[2])*(1-v[3]):NaN;
- $('exo').textContent=isFinite(a)?a.toLocaleString('en-US',{style:'currency',currency:'USD'}):'–'}
+function readNumber(s){
+ var raw=String(s).trim();if(!/^(?:[0-9]+(?:[.,][0-9]{0,2})?|[.,][0-9]{1,2})$/.test(raw))return NaN;
+ var n=Number(raw.replace(',','.'));return Number.isFinite(n)&&n>=0?n:NaN
+}
+function exampleTotal(kind,raw){
+ var v=raw.map(readNumber);if(!v.every(Number.isFinite))return NaN;
+ if(kind===0)return v[4]<100?(v[0]+v[1]*v[2]+v[3])/(1-v[4]/100):NaN;
+ if(kind===1)return Number.isInteger(v[3])&&v[3]>0?(v[0]+v[1]+v[2])/v[3]:NaN;
+ return v[3]<=100?(v[0]+v[1]+v[2])*(1-v[3]/100):NaN
+}
+function calc(){var a=exampleTotal(cur,vals[cur]),o=$('exo');
+ o.textContent=Number.isFinite(a)?a.toLocaleString(es()?'es-US':'en-US',{style:'currency',currency:'USD'}):'–';
+ o.title=Number.isFinite(a)?'':(es()?'Revisa los valores: escribe números sin separadores de miles; personas enteras y porcentajes válidos.':'Check the values: enter numbers without thousands separators, whole people and valid percentages.')}
 function draw(){var L=X[es()?'es':'en'],e=L[cur],n=e.r.length+1;
  $('exp').innerHTML=L.map(function(x,i){return '<button type="button" aria-pressed="'+(i===cur)+'" data-i="'+i+'">'+x.b+'</button>'}).join('');
  $('exq').textContent=e.q;$('exc').textContent='B'+n;$('exf').textContent=e.f;
- $('exb').innerHTML=e.r.map(function(r,j){return '<tr><th>'+(j+1)+'</th><td><label for="x'+j+'">'+r[0]+(r[2]?' ('+r[2]+')':'')+'</label></td><td><input id="x'+j+'" data-j="'+j+'" inputmode="decimal" maxlength="9" autocomplete="off"></td></tr>'}).join('')+'<tr class="r"><th>'+n+'</th><td>'+e.out+'</td><td><output id="exo"></output></td></tr>';
+ $('exb').innerHTML=e.r.map(function(r,j){return '<tr><th>'+(j+1)+'</th><td><label for="x'+j+'">'+r[0]+(r[2]?' ('+r[2]+')':'')+'</label></td><td><input id="x'+j+'" data-j="'+j+'" inputmode="decimal" maxlength="9" autocomplete="off"></td></tr>'}).join('')+'<tr class="r"><th>'+n+'</th><td>'+e.out+'</td><td><output id="exo" aria-live="polite"></output></td></tr>';
  e.r.forEach(function(r,j){$('x'+j).value=vals[cur][j]});calc()}
 $('exp').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;cur=+b.dataset.i;draw();$('exp').children[cur].focus()});
 $('exb').addEventListener('input',function(ev){vals[cur][+ev.target.dataset.j]=ev.target.value;calc()});
