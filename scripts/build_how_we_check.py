@@ -26,6 +26,7 @@ ROWS = [
 ]
 # What changed on the site, newest first. True changes only.
 LOG = [
+    ("Dec 27, 2026", "27 de dic. de 2026", 'The <a href="/self-employed-tax-tracker-template">Tax Set-Aside Tracker</a> on Gumroad now comes with 2027 rates.', 'El <a href="/es/control-de-impuestos-trabajador-independiente">control de impuestos</a> en Gumroad ya trae las tasas de 2027.'),
     ("Dec 27, 2026", "27 de dic. de 2026", 'Fixed: the <a href="/nj-employee-cost-calculator">employee cost calculator</a> now counts hours over 40 at time and a half.', 'Corregido: la <a href="/es/costo-de-un-empleado-nueva-jersey">calculadora de costo de un empleado</a> ya cuenta las horas después de 40 a tiempo y medio.'),
     ("Dec 27, 2026", "27 de dic. de 2026", 'Fixed: the <a href="/tax-calculator">self-employed tax calculator</a> showed a small New Jersey income tax at $10,000 or less a year. Single filers owe none.', 'Corregido: la <a href="/es/calculadora-de-impuestos-trabajador-independiente">calculadora de impuestos</a> mostraba un pequeño impuesto de Nueva Jersey con $10,000 o menos al año. Un soltero no debe nada.'),
     ("Dec 27, 2026", "27 de dic. de 2026", 'The <a href="/tax-calculator">self-employed tax calculator</a> now does 2027. You can still switch to 2026.', 'La <a href="/es/calculadora-de-impuestos-trabajador-independiente">calculadora de impuestos</a> ya hace 2027. Todavía puede cambiar a 2026.'),
