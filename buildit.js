@@ -27,7 +27,7 @@
   var topic = tag && TOPICS[tag.getAttribute("data-topic")] ? tag.getAttribute("data-topic") : "bills";
   var L = {
     en: { h: "We'll build it for you.", q: "What do you want to track?", b: "Get My Price", eg: "Like: ", n: "From " + FROM + ". Price by email in 2 business days.", to: "/custom-spreadsheet#request" },
-    es: { h: "Lo hacemos por usted.", q: "¿Qué hay que controlar?", b: "Pedir Mi Precio", eg: "Por ejemplo: ", n: "Desde " + FROM + ". Precio por correo en 2 días hábiles.", to: "/es/hoja-de-excel-a-la-medida#request" }
+    es: { h: "Lo hacemos por usted.", q: "¿Qué quiere controlar?", b: "Pedir Mi Precio", eg: "Por ejemplo: ", n: "Desde " + FROM + ". Precio por correo en 2 días hábiles.", to: "/es/hoja-de-excel-a-la-medida#request" }
   };
   function lang() { return (d.documentElement.lang || "").slice(0, 2) === "es" ? "es" : "en"; }
   function track(name, place) { var o = { topic: topic, page: location.pathname, lang: lang() }; if (place) o.place = place; try { if (w.gtag) w.gtag("event", name, o); } catch (e) {} }

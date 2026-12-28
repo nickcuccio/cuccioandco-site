@@ -40,7 +40,7 @@ const TEXT={en:{h1:"We'll Build It for You.",cta:'Get My Price',path:'/custom-sp
    const box=page.locator('.hero form.bif'); await box.waitFor();
    assert.equal(await page.locator('.bif').count(),1,'one request box');
    assert.ok(await page.getByRole('form').count()>=1,'box has a name');
-   const words=box.getByLabel(lang==='es'?'¿Qué hay que controlar?':'What do you want to track?').and(page.locator('textarea'));
+   const words=box.getByLabel(lang==='es'?'¿Qué quiere controlar?':'What do you want to track?').and(page.locator('textarea'));
    assert.equal(await words.count(),1,'field has a label');
    // order: the request box comes before the templates button, by eye on phones and by keyboard everywhere
    const [b,t]=await Promise.all([box.boundingBox(),page.locator('.hero .btns a').boundingBox()]);
