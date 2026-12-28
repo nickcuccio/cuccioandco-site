@@ -2,7 +2,8 @@
    request form on /custom-spreadsheet (this tab only, sessionStorage "cc-build"; never sent to analytics).
    Add to a page: <script src="/buildit.js" data-topic="debt" defer></script>, before /buybar.js if it has one.
    data-topic picks the example in the box (see TOPICS). It lands in <div id="buildit"> if the page has one,
-   else right after the calculator, else in the middle of the article. Price lives here and in scripts/build_custom_sheet.py. */
+   else right after the calculator, else in the middle of the article. <div id="buildit" data-plain> drops the
+   box's own heading (the homepage headline already says it). Price lives here and in scripts/build_custom_sheet.py. */
 (function () {
   var d = document, w = window;
   if (w.self !== w.top || d.querySelector(".bif")) return;
@@ -26,10 +27,10 @@
   var topic = tag && TOPICS[tag.getAttribute("data-topic")] ? tag.getAttribute("data-topic") : "bills";
   var L = {
     en: { h: "We'll build it for you.", q: "What do you want to track?", b: "Get My Price", eg: "Like: ", n: "From " + FROM + ". Price by email in 2 business days.", to: "/custom-spreadsheet#request" },
-    es: { h: "Lo hacemos por usted.", q: "¿Qué hay que controlar?", b: "Pedir Mi Precio", eg: "Por ejemplo: ", n: "Desde " + FROM + ". Precio por correo en 2 días hábiles.", to: "/es/hoja-de-excel-a-la-medida#request" }
+    es: { h: "Lo hacemos por usted.", q: "¿Qué quiere controlar?", b: "Pedir Mi Precio", eg: "Por ejemplo: ", n: "Desde " + FROM + ". Precio por correo en 2 días hábiles.", to: "/es/hoja-de-excel-a-la-medida#request" }
   };
   function lang() { return (d.documentElement.lang || "").slice(0, 2) === "es" ? "es" : "en"; }
-  function track(name) { try { if (w.gtag) w.gtag("event", name, { topic: topic, page: location.pathname, lang: lang() }); } catch (e) {} }
+  function track(name, place) { var o = { topic: topic, page: location.pathname, lang: lang() }; if (place) o.place = place; try { if (w.gtag) w.gtag("event", name, o); } catch (e) {} }
 
   var css = d.createElement("style");
   css.textContent = ".bif{box-sizing:border-box;display:block;max-width:none;margin:34px 0;padding:0!important;background:#fff;color:#11181c;border:1px solid #b9cfc2;border-radius:12px;overflow:hidden;box-shadow:0 24px 48px -30px rgba(15,81,53,.5);text-align:left}" +
@@ -48,16 +49,28 @@
     '<span class="bif-c bif-n" aria-hidden="true">1</span><label for="bifQ"></label><span class="bif-c bif-n" aria-hidden="true">2</span><textarea id="bifQ" rows="2" maxlength="600" autocomplete="off"></textarea></div>' +
     '<div class="bif-f"><p></p><button type="submit"></button></div>';
   f.setAttribute("aria-labelledby", "bifH");
+  var home = d.getElementById("buildit");
+  if (home && home.hasAttribute("data-plain")) { f.querySelector("h2").remove(); f.querySelector("label").id = "bifH"; }
   var q = f.querySelector("textarea");
   function paint() {
     var l = lang(), t = L[l];
-    f.querySelector("h2").textContent = t.h; f.querySelector("label").textContent = t.q;
+    var h = f.querySelector("h2"); if (h) h.textContent = t.h;
+    f.querySelector("label").textContent = t.q;
     q.placeholder = t.eg + TOPICS[topic][l === "es" ? 1 : 0];
     f.querySelector("p").textContent = t.n; f.querySelector("button").textContent = t.b;
+    [].forEach.call(d.querySelectorAll("a[data-cs]"), function (x) { x.setAttribute("href", t.to); }); // page links to the form follow the language
   }
+  function save() { try { sessionStorage.setItem("cc-build", JSON.stringify({ q: q.value.trim(), topic: topic, from: location.pathname })); } catch (e) {} }
+  // Other links to the form (menu, phone bar, sticky bar) keep the words already typed in the box
+  d.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href$="#request"]');
+    if (!a) return;
+    if (q.value.trim()) save();
+    if (a.dataset.cs) track("build_link_click", a.dataset.cs);
+  });
   f.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    try { sessionStorage.setItem("cc-build", JSON.stringify({ q: q.value.trim(), topic: topic, from: location.pathname })); } catch (e) {}
+    save();
     track("build_box_click");
     location.href = L[lang()].to;
   });
