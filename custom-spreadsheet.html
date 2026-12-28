@@ -156,7 +156,8 @@ f.addEventListener('submit',function(ev){ev.preventDefault();var g=function(i){r
  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m)){er.textContent=t('mail');$('ce').focus();return}
  er.textContent='';var lbl=go.innerHTML,lang=es()?'es':'en';go.disabled=true;go.textContent=t('sending');
  fetch('https://ovel.cuccio-nicholas.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'feedback',rating:0,kind:'general',message:'[Custom Sheet] ['+g('cs')+'] ['+g('cp')+'] '+q,page:location.pathname,lang:lang,name:g('cn'),email:m,website:g('cw'),contact_ok:true,quote_ok:false})})
- .then(function(r){if(r.status===429)throw 'limit';if(!r.ok)throw 'err';f.hidden=true;try{sessionStorage.removeItem('cc-build')}catch(x){}var d=$('cdone');d.hidden=false;d.focus({preventScroll:true});d.scrollIntoView({behavior:'smooth',block:'center'});
+ .then(function(r){if(r.status===429)throw 'limit';if(!r.ok)throw 'err';return r.json()})
+ .then(function(data){if(!data||data.ok!==true)throw 'err';f.hidden=true;try{sessionStorage.removeItem('cc-build')}catch(x){}var d=$('cdone');d.hidden=false;d.focus({preventScroll:true});d.scrollIntoView({behavior:'smooth',block:'center'});
   try{window.gtag&&gtag('event','custom_sheet_request',{size:g('cs'),lang:lang,from:from})}catch(x){}})
  .catch(function(k){go.disabled=false;go.innerHTML=lbl;er.textContent=k==='limit'?t('lim'):t('err')})});
 })();</script>
