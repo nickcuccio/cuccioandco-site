@@ -7,7 +7,12 @@
   try{if(sessionStorage.getItem('bb-x'))return}catch(e){}
   function es(){return (d.documentElement.lang||'').slice(0,2)==='es'}
   var HIDE='#which,.which,.bif,footer';
-  function OFFER(){var s27=Date.now()<Date.parse('2027-01-01T05:00:00Z');
+  function OFFER(){
+    /* Homepage sells the custom service (price also in buildit.js and scripts/build_custom_sheet.py); other pages sell templates */
+    if(/^\/(index\.html)?$/.test(location.pathname))return es()?
+      {id:'custom-sheet',name:'Lo hacemos por usted.',price:'Desde $79',sub:'Una hoja a la medida. Precio por correo en 2 días hábiles.',cta:'Pedir Mi Precio',href:'/es/hoja-de-excel-a-la-medida#request'}:
+      {id:'custom-sheet',name:"We'll build it for you.",price:'From $79',sub:'A custom spreadsheet. Price by email in 2 business days.',cta:'Get My Price',href:'/custom-spreadsheet#request'};
+    var s27=Date.now()<Date.parse('2027-01-01T05:00:00Z');
     if(s27)return es()?
       {id:'start-2027',name:'Paquete Empiece 2027',price:'4 plantillas por $29',sub:'$64 por separado. Hasta el 31 de dic. Hecho por un creador independiente.',cta:'Comprar el paquete',href:'https://cuccio.gumroad.com/l/start-2027'}:
       {id:'start-2027',name:'Start 2027 Bundle',price:'4 templates for $29',sub:'$64 apart. Ends Dec 31. Made by an independent creator.',cta:'Get the Bundle',href:'https://cuccio.gumroad.com/l/start-2027'};
