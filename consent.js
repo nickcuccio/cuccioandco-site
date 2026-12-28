@@ -110,7 +110,12 @@
       var host = u.hostname.toLowerCase(), merchant = "";
       if (host === "gumroad.com" || /\.gumroad\.com$/.test(host)) merchant = "gumroad";
       else if (host === "etsy.com" || /\.etsy\.com$/.test(host)) merchant = "etsy";
-      if (merchant) gtag("event", "store_outbound_click", { merchant: merchant, page_path: path });
+      if (merchant) {
+        var match = merchant === "gumroad" ? u.pathname.match(/^\/l\/([a-zA-Z0-9_-]+)\/?$/) : u.pathname.match(/^\/listing\/(\d+)(?:\/|$)/);
+        var params = { merchant: merchant, page_path: path, lang: lang() };
+        if (match) params.product_slug = match[1];
+        gtag("event", "store_outbound_click", params);
+      }
     });
     if (!skip && saved !== "granted" && saved !== "denied" && !gpc) show();
     new MutationObserver(function () { render(); var l = document.querySelector(".ccck-line"); if (l) { l.remove(); footerLink(); } })
