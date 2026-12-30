@@ -9,7 +9,8 @@
     "nj-minimum-wage-calculator": ["2026-12-27", NJ], "salario-minimo-nueva-jersey-2027": ["2026-12-27", NJ],
     "2027-tax-brackets": ["2026-12-27", IRS], "tramos-de-impuestos-2027": ["2026-12-27", IRS],
     "2027-401k-ira-limits": ["2026-12-27", IRS], "limites-401k-ira-2027": ["2026-12-27", IRS],
-    "1099-checker": ["2026-12-27", IRS]
+    "1099-checker": ["2026-12-27", IRS],
+    "mileage-calculator": ["2026-12-30", IRS], "calculadora-deduccion-de-millas": ["2026-12-30", IRS], "como-deducir-millas-negocio": ["2026-12-30", IRS]
   };
   var c = P[location.pathname.replace(/\/$/, "").split("/").pop().replace(/\.html$/, "")];
   if (!c) return;
