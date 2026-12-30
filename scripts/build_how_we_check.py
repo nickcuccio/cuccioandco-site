@@ -8,6 +8,7 @@ CHECKED, CHECKED_EN, CHECKED_ES = "2026-12-27", "December 27, 2026", "27 de dici
 
 IRS_TAX = "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
 IRS_RET = "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+IRS_MI = "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027"
 IRS_15 = "https://www.irs.gov/pub/irs-pdf/p15.pdf"
 SSA = "https://www.ssa.gov/news/en/cola/factsheets/2027.html"
 NJ_WAGE = "https://www.nj.gov/labor/lwdhome/press/2026/20260929_min_wage.shtml"
@@ -20,12 +21,15 @@ ROWS = [
     ("401(k) limit, under age 50", "Límite del 401(k), menores de 50", "$24,500", "$25,500", "IRS", "IRS", IRS_RET, "/2027-401k-ira-limits", "all the limits", "/es/limites-401k-ira-2027", "todos los límites"),
     ("IRA limit, under age 50", "Límite de la IRA, menores de 50", "$7,500", "$7,500", "IRS", "IRS", IRS_RET, "/2027-401k-ira-limits", "all the limits", "/es/limites-401k-ira-2027", "todos los límites"),
     ("Pay a contractor this much, send a 1099-NEC", "Si le paga esto a un contratista, manda un 1099-NEC", "$2,000", "$2,100", "IRS Publication 15", "Publicación 15 del IRS", IRS_15, "/1099-checker", "1099 checker for 2026 pay", "/1099-checker?lang=es", "revisor de 1099 para pagos de 2026"),
+    ("Business miles, IRS rate per mile (2026 changed on July 1)", "Millas de negocio, tarifa del IRS por milla (2026 cambió el 1 de julio)", "72.5¢ / 76¢", "76.5¢", "IRS", "IRS", IRS_MI, "/mileage-calculator", "mileage calculator", "/es/calculadora-deduccion-de-millas", "calculadora de millas"),
     ("New Jersey minimum wage, most workers", "Salario mínimo de Nueva Jersey, la mayoría", "$15.92", "$16.48", "NJ Labor", "Trabajo de NJ", NJ_WAGE, "/nj-minimum-wage-calculator", "wage calculator", "/es/salario-minimo-nueva-jersey-2027", "calculadora de salario"),
     ("NJ disability and family leave, from your check (2027: on pay up to $177,100)", "Incapacidad y licencia familiar de NJ, de su cheque (2027: hasta $177,100 de sueldo)", "0.42%", "0.48%", "NJ Labor", "Trabajo de NJ", NJ_RATE, "/new-jersey-money-changes-2027", "NJ changes", "/es/cambios-de-dinero-en-nueva-jersey-2027", "cambios en NJ"),
     ("Pay that NJ unemployment tax applies to", "Sueldo que paga impuesto de desempleo de NJ", "$44,800", "$46,400", "NJ Labor", "Trabajo de NJ", NJ_RATE, "/nj-employee-cost-calculator", "cost of an employee", "/es/costo-de-un-empleado-nueva-jersey", "costo de un empleado"),
 ]
 # What changed on the site, newest first. True changes only.
 LOG = [
+    ("Dec 30, 2026", "30 de dic. de 2026", 'The IRS set the 2027 mileage rate: 76.5¢ a mile. The <a href="/mileage-calculator">mileage calculator</a> has it now, and does 2026 with both of its rates.', 'El IRS fijó la tarifa de millas de 2027: 76.5¢ por milla. La <a href="/es/calculadora-deduccion-de-millas">calculadora de millas</a> ya la tiene, y hace 2026 con sus dos tarifas.'),
+    ("Dec 30, 2026", "30 de dic. de 2026", 'The <a href="/mileage-log-template">Mileage Log</a> on Gumroad now comes with the 2027 rate. Type 2026 as the year and it uses the 2026 rates.', 'El <a href="/es/plantilla-registro-de-millas">Registro de Millas</a> en Gumroad ya trae la tarifa de 2027. Escriba 2026 como año y usa las tarifas de 2026.'),
     ("Dec 27, 2026", "27 de dic. de 2026", 'The <a href="/self-employed-tax-tracker-template">Tax Set-Aside Tracker</a> on Gumroad now comes with 2027 rates.', 'El <a href="/es/control-de-impuestos-trabajador-independiente">control de impuestos</a> en Gumroad ya trae las tasas de 2027.'),
     ("Dec 27, 2026", "27 de dic. de 2026", 'Fixed: the <a href="/nj-employee-cost-calculator">employee cost calculator</a> and the <a href="/nj-minimum-wage-calculator">minimum wage calculator</a> now count hours over 40 at time and a half.', 'Corregido: la <a href="/es/costo-de-un-empleado-nueva-jersey">calculadora de costo de un empleado</a> y la de <a href="/es/salario-minimo-nueva-jersey-2027">salario mínimo</a> ya cuentan las horas después de 40 a tiempo y medio.'),
     ("Dec 27, 2026", "27 de dic. de 2026", 'Fixed: the <a href="/tax-calculator">self-employed tax calculator</a> showed a small New Jersey income tax at $10,000 or less a year. Single filers owe none.', 'Corregido: la <a href="/es/calculadora-de-impuestos-trabajador-independiente">calculadora de impuestos</a> mostraba un pequeño impuesto de Nueva Jersey con $10,000 o menos al año. Un soltero no debe nada.'),
@@ -43,7 +47,7 @@ foot = foot[:foot.index("<script>(function(){var f=document.getElementById('askf
 
 title = "How We Check Our Numbers: 2027 Tax and Pay Rules, With Sources | Cuccio &amp; Co."
 og = "How We Check Our Numbers"
-desc = "The 2027 tax and pay numbers we've checked, each with its link to the IRS, Social Security or New Jersey, plus what hasn't been announced yet."
+desc = "The 2027 tax and pay numbers we've checked, each with its link to the IRS, Social Security or New Jersey."
 url = "https://cuccioandco.com/" + SLUG
 head = re.sub(r"<title>.*?</title>", lambda m: "<title>%s</title>" % title, head, count=1, flags=re.S)
 for pat in (r'(<meta name="description" content=")[^"]*', r'(<meta property="og:description" content=")[^"]*', r'(<meta name="twitter:description" content=")[^"]*'):
@@ -53,7 +57,7 @@ for pat in (r'(<meta property="og:title" content=")[^"]*', r'(<meta name="twitte
 head = head.replace("https://cuccioandco.com/ask-nick", url)
 head = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", head)
 head = re.sub(r'<script type="application/ld\+json">.*?</script>', "", head, flags=re.S)
-schema = {"@context": "https://schema.org", "@type": "WebPage", "name": og, "description": desc, "url": url, "dateModified": CHECKED,
+schema = {"@context": "https://schema.org", "@type": "WebPage", "name": og, "description": desc, "url": url, "dateModified": "2026-12-30",
           "publisher": {"@type": "Organization", "name": "Cuccio & Co.", "url": "https://cuccioandco.com"}}
 head = head.replace("</head>", '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(schema), 1)
 
@@ -85,13 +89,10 @@ log = "".join("<li>%s%s</li>" % (T("d%d" % i, d, de, "b"), T("g%d" % i, t, te)) 
 main = "<main>" + CSS + "<h1>" + T("h", "How We Check Our Numbers", "Cómo Revisamos los Números") + '</h1><p class="lede">' + \
     T("l", "Tax and pay rules change every January. These are the 2027 numbers we've already checked, with the link to whoever sets them. Go look for yourself.",
       "Las reglas de impuestos y sueldos cambian cada enero. Estos son los números de 2027 que ya revisamos, con el enlace de quien los pone. Véalos usted mismo.") + "</p>" + \
-    "<h2>" + T("h1", "Ready for 2027", "Listos para 2027") + "</h2><p>" + T("c", "Checked " + CHECKED_EN + ".", "Revisado el " + CHECKED_ES + ".") + \
+    "<h2>" + T("h1", "Ready for 2027", "Listos para 2027") + "</h2><p>" + T("c", "Checked " + CHECKED_EN + ". Mileage rate checked December 30, 2026.", "Revisado el " + CHECKED_ES + ". Tarifa de millas revisada el 30 de diciembre de 2026.") + \
     '</p><div class="xl"><table><thead><tr><th scope="col">' + T("th", "The rule", "La regla") + '</th><th scope="col">2026</th><th scope="col">2027</th></tr></thead><tbody>' + rows + "</tbody></table></div><p>" + \
-    T("y", "Filing a return in early 2027? That one is for 2026, so use the 2026 numbers. The 2027 column is for money you earn from January 1.",
-      "¿Va a declarar a principios de 2027? Esa declaración es de 2026, así que use los números de 2026. La columna de 2027 es para lo que gane desde el 1 de enero.") + "</p>" + \
-    "<h2>" + T("h2", "Not Announced Yet", "Todavía Sin Anunciar") + "</h2><p>" + \
-    T("n", "The 2027 IRS mileage rate. We hadn't found it on IRS.gov when we last checked. The last one is 76¢ a mile, for July 1 through December 31, 2026. Until the new one is out, our mileage pages stay on 2026 and say so.",
-      "La tarifa de millas del IRS para 2027. No la encontramos en IRS.gov la última vez que revisamos. La última es de 76¢ por milla, del 1 de julio al 31 de diciembre de 2026. Hasta que salga la nueva, nuestras páginas de millas siguen en 2026 y así lo dicen.") + "</p>" + \
+    T("y", "Filing a return in early 2027? That one is for 2026, so use the 2026 numbers. The 2027 column is for money you earn and miles you drive from January 1.",
+      "¿Va a declarar a principios de 2027? Esa declaración es de 2026, así que use los números de 2026. La columna de 2027 es para lo que gane y las millas que maneje desde el 1 de enero.") + "</p>" + \
     "<h2>" + T("h3", "What We Do Before a Number Goes Up", "Lo Que Hacemos Antes de Publicar un Número") + "</h2><ul><li>" + \
     T("a1", "<b>Go to the source.</b> For tax and pay rules, that's the IRS, Social Security or the State of New Jersey.", "<b>Vamos a la fuente.</b> Para impuestos y sueldos, es el IRS, el Seguro Social o el Estado de Nueva Jersey.") + "</li><li>" + \
     T("a2", "<b>Run the math.</b> We test a calculator against examples worked out separately.", "<b>Hacemos la cuenta.</b> Probamos la calculadora con ejemplos resueltos aparte.") + "</li><li>" + \
