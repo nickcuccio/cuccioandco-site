@@ -2,6 +2,26 @@
  "_doc": "North Jersey Number of the Week. Each week: add one entry at the TOP of weeks (checked number + source links), then run python3 scripts/nj_number.py (rebuilds /north-jersey-number + /es/numero-del-norte-de-nueva-jersey, sitemap lastmod). Pick the next topic from queue and move it out. Every number needs a primary source link. Weekly task trig: see memory youtube-channel.md. Rent by county and property tax by county already have Spanish Shorts (Dec 14 uploads): skip as topics.",
  "weeks": [
   {
+   "date": "2026-12-30",
+   "num": "$16.48",
+   "en": {
+    "k": "Minimum wage",
+    "t": "New Jersey's minimum wage is $16.48 an hour on Jan. 1",
+    "body": "<p>On January 1, 2027, New Jersey's minimum wage goes up 56 cents to $16.48 an hour for most workers. Small and seasonal employers go to $16.25. Tipped workers get at least $6.61 cash, and tips have to bring them up to the full minimum.</p><p>Full time, 40 hours a week, $16.48 is about $34,278 a year before taxes. The federal minimum is still $7.25, so New Jersey's is more than double.</p><p>My take: $34K before taxes is tight in North Jersey, where rent keeps climbing. Write your budget down so every dollar has a job.</p>",
+    "src": "<a href=\"https://www.nj.gov/labor/lwdhome/press/2026/20260929_min_wage.shtml\" target=\"_blank\" rel=\"noopener\">NJ Department of Labor, Sept. 29, 2026</a>. Federal minimum: <a href=\"https://www.dol.gov/agencies/whd/minimum-wage\" target=\"_blank\" rel=\"noopener\">U.S. Department of Labor</a>. Yearly pay = $16.48 x 40 hours x 52 weeks, before taxes.",
+    "cta": "Build your budget in 2 minutes",
+    "cta_href": "/budget-calculator"
+   },
+   "es": {
+    "k": "Salario mínimo",
+    "t": "El salario mínimo de Nueva Jersey es $16.48 la hora desde el 1 de enero",
+    "body": "<p>El 1 de enero de 2027, el salario mínimo de Nueva Jersey sube 56 centavos a $16.48 la hora para la mayoría de los trabajadores. Empleadores pequeños y de temporada pasan a $16.25. Los trabajadores con propinas reciben al menos $6.61 en efectivo, y con las propinas tienen que llegar al mínimo completo.</p><p>A tiempo completo, 40 horas a la semana, $16.48 son unos $34,278 al año antes de impuestos. El mínimo federal sigue en $7.25, así que el de Nueva Jersey es más del doble.</p><p>Mi opinión: $34 mil antes de impuestos es apretado en el norte de NJ, donde la renta sigue subiendo. Escribe tu presupuesto para que cada dólar tenga un trabajo.</p>",
+    "src": "<a href=\"https://www.nj.gov/labor/lwdhome/press/2026/20260929_min_wage.shtml\" target=\"_blank\" rel=\"noopener\">Departamento de Trabajo de NJ, 29 de sept. de 2026</a>. Mínimo federal: <a href=\"https://www.dol.gov/agencies/whd/minimum-wage\" target=\"_blank\" rel=\"noopener\">Departamento de Trabajo de EE. UU.</a>. Pago anual = $16.48 x 40 horas x 52 semanas, antes de impuestos.",
+    "cta": "Arma tu presupuesto en 2 minutos",
+    "cta_href": "/es/calculadora-de-presupuesto"
+   }
+  },
+  {
    "date": "2026-12-23",
    "num": "3x",
    "en": {
@@ -64,7 +84,6 @@
  ],
  "queue": [
   "Bergen median home value $655,400 (ACS 2024), highest of the four",
-  "NJ minimum wage $16.48 from Jan 1, 2027 (NJ DOL)",
   "North Jersey gas price vs US (EIA/BLS Newark)",
   "Commute: NJ Transit / PATH fare changes 2027 (check agency)"
  ]
