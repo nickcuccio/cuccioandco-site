@@ -14,6 +14,7 @@
     pay: ["My pay changes every week. How much goes to bills, savings and spending", "Mi sueldo cambia cada semana. Cuánto va a cuentas, ahorro y gastos"],
     price: ["What each cake costs me to make, and what to charge", "Lo que me cuesta hacer cada pastel y cuánto cobrar"],
     food: ["What each dish costs me, and the price that keeps food at 30%", "Lo que me cuesta cada plato y el precio para que la comida quede en 30%"],
+    spend: ["What I buy for the business each week, by category, and what I can deduct", "Lo que compro para el negocio cada semana, por categoría, y lo que puedo deducir"],
     miles: ["My work trips, the miles, and the total for each month", "Mis viajes de trabajo, las millas y el total de cada mes"],
     cash: ["What I sell each day, cash and card, and the month's total", "Lo que vendo cada día, efectivo y tarjeta, y el total del mes"],
     save: ["What I've saved so far, my goal, and how much to add each month", "Lo que llevo ahorrado, mi meta y cuánto agregar cada mes"],
