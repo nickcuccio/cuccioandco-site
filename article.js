@@ -2,6 +2,8 @@
    New article? Add one line to A below: slug, topic, English title, Spanish title (use "" when the page has only one language). */
 (function () {
   var A = [
+    ["money-brief/2027-01-01", "markets", "Mortgage Rates End 2026 at 7.25%. Card Rates Are Triple.", "Las Tasas Hipotecarias Cierran 2026 en 7.25%. Las de Tarjetas, el Triple."],
+    ["money-brief/2026-12-11", "markets", "The Fed Decides, Then Inflation", "La Fed Decide, Luego la Inflación"],
     ["market-week-2026-12-24", "markets", "Dow Tops 50,000 Again in a Christmas Week of Trade Truce and Stubborn Inflation", "El Dow Vuelve a Superar los 50,000 en una Semana Navideña de Tregua Comercial e Inflación Persistente"],
     ["market-week-2026-12-18", "markets", "Nvidia Leads a Three-Day Comeback That Lifts Stocks 3.3% for the Week", "Nvidia Encabeza una Remontada de Tres Días y la Bolsa Sube 3.3% en la Semana"],
     ["market-week-2026-12-11", "markets", "A Fed Rate Hike and Stubborn Inflation Knock Stocks Down 3% for the Week", "Un Alza de Tasas de la Fed y una Inflación Persistente Tumban 3% a las Acciones en la Semana"],
@@ -12,7 +14,6 @@
     ["52-week-money-challenge", "money", "52-Week Money Challenge 2027: Save $1,378, $5,000 or $10,000", "Reto de las 52 Semanas de Ahorro 2027: $1,378, $5,000 o $10,000"],
     ["how-to-make-a-budget-in-excel", "money", "How to Make a Budget in Excel", "Cómo Hacer un Presupuesto en Excel"],
     ["how-to-lower-credit-card-interest-rate", "money", "How to Lower Your Credit Card Interest Rate", "Cómo Bajar la Tasa de Interés de su Tarjeta de Crédito"],
-    ["money-brief/2026-12-11", "markets", "The Fed Decides, Then Inflation", "La Fed Decide, Luego la Inflación"],
     ["new-jersey-money-changes-2027", "money", "What Changes for Your Money in New Jersey in 2027", "Lo que Cambia en su Dinero en Nueva Jersey en 2027"],
     ["debt-snowball-vs-avalanche", "money", "Debt Snowball vs. Avalanche: Which Is Better?", "Método Bola de Nieve vs. Avalancha: ¿Cuál Es Mejor para Pagar Deudas?"],
     ["excel-for-beginners", "money", "Excel for Beginners: Use Any Template in 5 Minutes", "Excel para Principiantes: Use Cualquier Plantilla en 5 Minutos"],
