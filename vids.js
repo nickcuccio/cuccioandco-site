@@ -190,7 +190,6 @@
             '<p><span class="en">The Weekly Money Brief: what moved your money this week, in 2 minutes. From me, Nick.</span><span class="es">El Boletín Semanal de Dinero: lo que movió tu dinero esta semana, en 2 minutos. De mi parte, Nick.</span></p>' +
             '<form action="https://app.kit.com/forms/10289646/subscriptions" method="post" target="_blank"><label class="sr" for="ccvnl-email">Email</label><input id="ccvnl-email" type="email" name="email_address" required placeholder="you@email.com" autocomplete="email"><button type="submit"><span class="en">Sign Me Up</span><span class="es">Suscribirme</span></button></form>';
           sec.appendChild(nb);
-          nb.querySelector('form').addEventListener('submit', function () { try { if (window.gtag) gtag('event', 'sign_up', {method: 'money_brief', box: 'video', page_path: path, transport_type: 'beacon'}); } catch (e) {} });
           if (window.CCNLHook) window.CCNLHook();
         }
         if (!/preguntele-a-nick|ask-nick/.test(path)) {
