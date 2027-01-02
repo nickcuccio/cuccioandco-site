@@ -1,0 +1,159 @@
+{
+ "date": "2026-12-31",
+ "published": "2027-01-02",
+ "modified": "2027-01-02",
+ "range_en": "Dec. 28–31, 2026",
+ "range_es": "28 al 31 de dic. de 2026",
+ "headline_en": "Stocks Fall 4 Days Straight to Close Out 2026 as Iran Fears Send Oil Up 7%",
+ "headline_es": "La Bolsa Cae 4 Días Seguidos para Cerrar 2026 y el Petróleo Salta 7% por Temor a Irán",
+ "dek_en": "The S&amp;P 500 lost 2.2% for the week and still ended 2026 up 6.1%, its weakest year since 2022. Mortgage rates rose to 7.25%.",
+ "dek_es": "El S&amp;P 500 perdió 2.2% en la semana y aun así cerró 2026 con un alza de 6.1%, su año más flojo desde 2022. La hipoteca subió a 7.25%.",
+ "card_en": "The S&amp;P 500 dropped 2.2% and the Dow slipped back under 50,000. For all of 2026, the S&amp;P 500 gained 6.1%.",
+ "card_es": "El S&amp;P 500 bajó 2.2% y el Dow volvió a quedar por debajo de 50,000. En todo 2026, el S&amp;P 500 ganó 6.1%.",
+ "table": [
+  {
+   "name": "S&P 500",
+   "close": "7,265.61",
+   "week_pts": -165.32,
+   "ytd_pts": 420.11
+  },
+  {
+   "name": "Dow",
+   "close": "49,520.78",
+   "week_pts": -1018.37,
+   "ytd_pts": 1457.49
+  },
+  {
+   "name": "Nasdaq",
+   "close": "24,493.17",
+   "week_pts": -693.98,
+   "ytd_pts": 1251.18
+  },
+  {
+   "name": "Russell 2000",
+   "close": "2,621.44",
+   "week_pts": -79.95,
+   "ytd_pts": 139.54
+  }
+ ],
+ "table_note_en": "Closing levels on Thursday, Dec. 31, the last trading day of 2026. Markets were closed Friday for New Year's Day. Source: The Associated Press.",
+ "table_note_es": "Cierres del jueves 31 de diciembre, el último día de bolsa de 2026. El viernes no abrió por Año Nuevo. Fuente: The Associated Press.",
+ "moved_en": [
+  "<b>4 days, 4 losses.</b> The S&amp;P 500 slipped 0.2% Monday and 0.3% Tuesday, then fell 0.8% Wednesday and 0.9% Thursday. That ended a 2-week winning streak. December was also its 4th losing month in a row, the longest run since 2011. The Dow closed at 49,520.78, back under 50,000.",
+  "<b>Oil jumped 7.1% in one day.</b> Brent crude settled Thursday at $90.33 a barrel after The New York Times reported that President Trump was weighing major strikes on Iran. A year ago it was about $60. On New Year's Day, with U.S. markets closed, Trump announced new strikes on Iran, and Israel's military said it took part. Stocks haven't traded since.",
+  "<b>The 10-year yield hit 5.21%.</b> It was 5.03% a week earlier, and most of the jump came Thursday. Minutes from the Fed's December meeting, out Wednesday, showed almost all officials think more rate increases “would likely be appropriate.” A couple saw merit in a half-point move.",
+  "<b>Chip stocks kept sliding.</b> Nvidia fell 2.5% Wednesday and 1.3% Thursday, and finished the year 27.7% below its October high. A new U.S. law limiting China's access to advanced chips and chipmaking equipment took effect Jan. 1.",
+  "<b>Copper rose 10.1% on Thursday.</b> A 15% U.S. tariff on refined copper imports started Jan. 1 and goes to 30% in 2028. Miner Freeport-McMoRan gained 12.5%. Cruise lines went the other way after U.S. strikes on Cuba: Norwegian fell 3% Monday and Royal Caribbean 2.3%."
+ ],
+ "moved_es": [
+  "<b>4 días, 4 bajas.</b> El S&amp;P 500 bajó 0.2% el lunes y 0.3% el martes, y luego cayó 0.8% el miércoles y 0.9% el jueves. Así terminó una racha de 2 semanas de ganancias. Diciembre fue además su 4.º mes seguido de pérdidas, la racha más larga desde 2011. El Dow cerró en 49,520.78, otra vez por debajo de 50,000.",
+  "<b>El petróleo saltó 7.1% en un día.</b> El crudo Brent cerró el jueves en $90.33 por barril, después de que The New York Times informó que el presidente Trump evaluaba ataques de gran escala contra Irán. Hace un año costaba cerca de $60. El día de Año Nuevo, con la bolsa de EE. UU. cerrada, Trump anunció nuevos ataques contra Irán, y el ejército de Israel dijo que participó. Las acciones no se han negociado desde entonces.",
+  "<b>El rendimiento del bono a 10 años llegó a 5.21%.</b> Una semana antes estaba en 5.03%, y casi toda el alza fue el jueves. Las minutas de la reunión de diciembre de la Fed, publicadas el miércoles, mostraron que casi todos los funcionarios creen que probablemente convendrá seguir subiendo las tasas. Un par de ellos vio mérito en un alza de medio punto.",
+  "<b>Las acciones de chips siguieron a la baja.</b> Nvidia cayó 2.5% el miércoles y 1.3% el jueves, y terminó el año 27.7% por debajo de su máximo de octubre. El 1 de enero entró en vigor una nueva ley de EE. UU. que limita el acceso de China a chips avanzados y a los equipos para fabricarlos.",
+  "<b>El cobre subió 10.1% el jueves.</b> El 1 de enero empezó un arancel de EE. UU. de 15% al cobre refinado importado, que pasará a 30% en 2028. La minera Freeport-McMoRan ganó 12.5%. A las líneas de cruceros les fue al revés tras los ataques de EE. UU. en Cuba: Norwegian cayó 3% el lunes y Royal Caribbean 2.3%."
+ ],
+ "money_en": [
+  "<b>Buying a home:</b> The average 30-year mortgage rose to 7.25% from 7.21%, Freddie Mac said Thursday. A year ago it was 6.15%. On a $300,000 loan, that's about $2,047 a month now against $1,828 then, before taxes and insurance. Try your own price in the <a href=\"/mortgage-calculator\">mortgage calculator</a>.",
+  "<b>Gas:</b> Regular averaged $3.33 a gallon nationally on Saturday, according to AAA. It was $3.49 a month ago and $2.83 a year ago. Thursday's jump in oil came too late to show up in much of that.",
+  "<b>Borrowing:</b> The Fed's rate is 4%–4.25% after the December increase, and investors expect another one at the Jan. 26–27 meeting. Credit cards and home equity lines usually move with it. Follow it on the <a href=\"/fed-tracker\">Fed tracker</a>.",
+  "<b>Jobs:</b> New claims for unemployment benefits were 188,000 last week, up from 182,000. Don't read too much into how low that is: cyberattacks have slowed or stopped filings in many states, and New Jersey just had a big jump after its system came back."
+ ],
+ "money_es": [
+  "<b>Comprar casa:</b> La hipoteca promedio a 30 años subió a 7.25% desde 7.21%, informó Freddie Mac el jueves. Hace un año estaba en 6.15%. En un préstamo de $300,000, son unos $2,047 al mes ahora frente a $1,828 entonces, antes de impuestos y seguro. Pruebe con su propio precio en la <a href=\"/mortgage-calculator\">calculadora de hipoteca</a>.",
+  "<b>Gasolina:</b> La regular promedió $3.33 por galón en el país el sábado, según AAA. Hace un mes costaba $3.49 y hace un año $2.83. El salto del petróleo del jueves llegó muy tarde para notarse mucho en ese precio.",
+  "<b>Préstamos:</b> La tasa de la Fed está en 4%–4.25% tras el alza de diciembre, y los inversionistas esperan otra en la reunión del 26 y 27 de enero. Las tarjetas de crédito y las líneas de crédito sobre la vivienda suelen moverse con ella. Sígala en el <a href=\"/fed-tracker\">monitor de la Fed</a>.",
+  "<b>Empleo:</b> Las solicitudes nuevas de subsidio por desempleo fueron 188,000 la semana pasada, frente a 182,000. Tome con cautela un número tan bajo: varios ciberataques han frenado o detenido los trámites en muchos estados, y Nueva Jersey acaba de tener un salto grande cuando su sistema volvió a funcionar."
+ ],
+ "ahead": [
+  {
+   "when_en": "Mon., Jan. 4 · 9:30 a.m. ET",
+   "when_es": "Lun. 4 de ene. · 9:30 a.m. ET",
+   "en": "Stocks open for the first time in 2027, and the first time since the new strikes on Iran.",
+   "es": "La bolsa abre por primera vez en 2027, y por primera vez desde los nuevos ataques contra Irán."
+  },
+  {
+   "when_en": "Tue., Jan. 5 · 10 a.m. ET",
+   "when_es": "Mar. 5 de ene. · 10 a.m. ET",
+   "en": "November job openings from the Bureau of Labor Statistics, plus the ISM factory report for December.",
+   "es": "Vacantes de empleo de noviembre, de la Oficina de Estadísticas Laborales, y el informe ISM de la industria manufacturera de diciembre."
+  },
+  {
+   "when_en": "Thu., Jan. 7 · 10 a.m. ET",
+   "when_es": "Jue. 7 de ene. · 10 a.m. ET",
+   "en": "The ISM services report for December, which covers businesses like restaurants, stores and hospitals.",
+   "es": "El informe ISM de servicios de diciembre, que abarca negocios como restaurantes, tiendas y hospitales."
+  },
+  {
+   "when_en": "Fri., Jan. 8 · 8:30 a.m. ET",
+   "when_es": "Vie. 8 de ene. · 8:30 a.m. ET",
+   "en": "The December jobs report. Economists expect 67,000 new jobs and 4.1% unemployment. In November, employers cut 6,000 jobs and the rate was 4%.",
+   "es": "El informe de empleo de diciembre. Los economistas esperan 67,000 empleos nuevos y un desempleo de 4.1%. En noviembre se perdieron 6,000 empleos y la tasa fue de 4%."
+  }
+ ],
+ "sources": [
+  [
+   "The Associated Press: How major US stock indexes fared Thursday 12/31/2026 (via Yahoo Finance)",
+   "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
+  ],
+  [
+   "The Associated Press: Markets slide, oil prices soar and Treasury yields tick higher to close out 2026 (via Pittsburgh Post-Gazette)",
+   "https://www.post-gazette.com/business/economy/stock-markets-today-december-31-2026-EBZMASGR7TWEXHQMARFKVTYICE/"
+  ],
+  [
+   "The Associated Press: US stocks lower following US strikes on Cuba (via WSAZ)",
+   "https://www.wsaz.com/2026/12/28/us-stocks-lower-following-us-strikes-cuba-pullback-big-tech-stocks/"
+  ],
+  [
+   "Cuccio & Co.: Daily Market Recap, Dec. 28–31",
+   "https://cuccioandco.com/market-recap"
+  ],
+  [
+   "ABC7 News: Trump says US and Israel have launched new strikes on Iran",
+   "https://abc7news.com/post/us-strikes-iran-president-donald-trump-says-united-states-israel-have-launched-joint-campaign/20219798/"
+  ],
+  [
+   "Euronews: US and Israel launch strikes against Iran",
+   "https://www.euronews.com/2027/01/02/us-and-israel-launch-massive-strikes-across-iran-trump-warns-tehran-against-retaliation"
+  ],
+  [
+   "Quartz: Fed minutes show nearly all officials see more rate hikes ahead",
+   "https://qz.com/fed-minutes-december-quarter-point-hike-half-point-123026"
+  ],
+  [
+   "The White House: Adjusting imports of copper into the United States",
+   "https://whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states"
+  ],
+  [
+   "Freddie Mac: Mortgage rates average 7.25% (via GlobeNewswire)",
+   "https://www.globenewswire.com/news-release/2026/12/31/3428921/0/en/mortgage-rates-average-7-25.html"
+  ],
+  [
+   "AAA: Gas prices",
+   "https://gasprices.aaa.com/?state=MD"
+  ],
+  [
+   "Yahoo Finance: Gas prices a month and a year ago",
+   "https://finance.yahoo.com/energy/articles/gas-prices-remain-elevated-entering-165900231.html"
+  ],
+  [
+   "Reuters: US weekly jobless claims edge up (via WHTC)",
+   "https://whtc.com/2026/12/31/us-weekly-jobless-claims-edged-up-last-week/"
+  ],
+  [
+   "Reuters: Wall Street Week Ahead (via Business Recorder)",
+   "https://www.brecorder.com/news/40456397/wall-street-week-ahead-jobs-data-could-provide-early-2027-jolt-for-us-stocks"
+  ],
+  [
+   "Bureau of Labor Statistics: January 2027 release schedule",
+   "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+  ],
+  [
+   "Institute for Supply Management: Report release dates",
+   "https://ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/"
+  ],
+  [
+   "New York Stock Exchange: Holidays and trading hours",
+   "https://www.nyse.com/trade/hours-calendars"
+  ]
+ ]
+}

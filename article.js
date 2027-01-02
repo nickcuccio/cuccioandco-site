@@ -2,12 +2,13 @@
    New article? Add one line to A below: slug, topic, English title, Spanish title (use "" when the page has only one language). */
 (function () {
   var A = [
-    ["money-brief/2027-01-01", "markets", "Mortgage Rates End 2026 at 7.25%. Card Rates Are Triple.", "Las Tasas Hipotecarias Cierran 2026 en 7.25%. Las de Tarjetas, el Triple."],
-    ["money-brief/2026-12-11", "markets", "The Fed Decides, Then Inflation", "La Fed Decide, Luego la Inflación"],
+    ["market-week-2026-12-31", "markets", "Stocks Fall 4 Days Straight to Close Out 2026 as Iran Fears Send Oil Up 7%", "La Bolsa Cae 4 Días Seguidos para Cerrar 2026 y el Petróleo Salta 7% por Temor a Irán"],
     ["market-week-2026-12-24", "markets", "Dow Tops 50,000 Again in a Christmas Week of Trade Truce and Stubborn Inflation", "El Dow Vuelve a Superar los 50,000 en una Semana Navideña de Tregua Comercial e Inflación Persistente"],
     ["market-week-2026-12-18", "markets", "Nvidia Leads a Three-Day Comeback That Lifts Stocks 3.3% for the Week", "Nvidia Encabeza una Remontada de Tres Días y la Bolsa Sube 3.3% en la Semana"],
     ["market-week-2026-12-11", "markets", "A Fed Rate Hike and Stubborn Inflation Knock Stocks Down 3% for the Week", "Un Alza de Tasas de la Fed y una Inflación Persistente Tumban 3% a las Acciones en la Semana"],
     ["market-week-2026-12-04", "markets", "Stocks Finish Flat After a Friday AI Sell-Off as Hiring Stalls", "Las Acciones Terminan Planas Tras la Caída de la IA del Viernes y el Empleo se Frena"],
+    ["money-brief/2027-01-01", "markets", "Mortgage Rates End 2026 at 7.25%. Card Rates Are Triple.", "Las Tasas Hipotecarias Cierran 2026 en 7.25%. Las de Tarjetas, el Triple."],
+    ["money-brief/2026-12-11", "markets", "The Fed Decides, Then Inflation", "La Fed Decide, Luego la Inflación"],
     ["how-to-track-business-expenses-for-taxes", "tax", "How to Track Business Expenses for Taxes", "Cómo Llevar el Control de Gastos de un Negocio"],
     ["how-to-calculate-food-cost-percentage", "money", "How to Calculate Food Cost Percentage", "Cómo Calcular el Costo de un Plato de Comida"],
     ["how-to-save-10000-in-6-months", "money", "How to Save $10,000 in 6 Months", "Cómo Ahorrar $10,000 en 6 Meses"],
