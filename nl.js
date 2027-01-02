@@ -1,7 +1,7 @@
 /* Weekly Money Brief sign-up box for article, news and calculator pages (EN + ES).
    Calculator pages (.calc): right under the calculator, with a headline that fits the tool.
    Other pages: before "Read Next" when the page has it, else at the end of <main>. Skipped on pages that already have #newsletter.
-   A sign-up sends a GA4 "sign_up" event (method money_brief); consent.js decides what GA may store. */
+   GA4 records form attempts and successful submission responses separately; only Kit knows confirmed subscribers. consent.js decides what GA may store. */
 (function () {
   // Until Feb. 1, 2027 every box leads with the bonus: the 2027 Money Checklist (landing page /2027-money-checklist).
   var S27 = Date.now() < Date.parse("2027-02-01T05:00:00Z");
@@ -28,21 +28,29 @@
     if ((document.documentElement.lang || "").indexOf("es") === 0) a = a.replace(/\/forms\/\d+\//, "/forms/" + ES_FORM + "/");
     return a;
   }
+  function track(f, eventName) {
+    if (/^\/embed\//.test(location.pathname) || !window.gtag) return;
+    var box = f.closest("#nlxbar") ? "bar" : f.closest("#nltop") ? "top" : f.querySelector("#ccvnl-email") ? "video" : f.closest(".nlx") ? "page" : "inline";
+    try { window.gtag("event", eventName, { method: "money_brief", box: box, page_path: location.pathname, transport_type: "beacon" }); } catch (e) {}
+  }
   function hook(f) {
     if (f.dataset.nlxHooked) return; f.dataset.nlxHooked = "1"; tagSource(f);
     f.addEventListener("submit", function (ev) {
+      track(f, "newsletter_signup_attempt");
       if (!window.fetch || !window.URLSearchParams) return;
       ev.preventDefault();
       var btn = f.querySelector("button"); if (btn) btn.disabled = true;
       var body = new URLSearchParams(new FormData(f));
       fetch(kitUrl(f), { method: "POST", headers: { Accept: "application/json" }, body: body })
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j && j.status === "failed") {
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j }; }); })
+        .then(function (result) {
+          var j = result.data;
+          if (!result.ok || (j && j.status === "failed")) {
             if (btn) btn.disabled = false;
             var i = f.querySelector("input[type=email]"); if (i) { i.setCustomValidity(document.documentElement.lang.indexOf("es") === 0 ? "Revise su correo electrónico." : "Please check your email address."); i.reportValidity(); i.addEventListener("input", function () { i.setCustomValidity(""); }, { once: true }); }
             return;
           }
+          if (j) track(f, "newsletter_form_accepted");
           done(f);
         })
         .catch(function () { f.removeAttribute("target"); f.action = kitUrl(f); HTMLFormElement.prototype.submit.call(f); });
@@ -86,7 +94,6 @@
       d.style.bottom = off + "px";
       document.body.appendChild(d);
       hook(d.querySelector("form"));
-      d.querySelector("form").addEventListener("submit", function () { if (window.gtag) window.gtag("event", "sign_up", { method: "money_brief", box: "bar", page_path: location.pathname, transport_type: "beacon" }); });
       d.querySelector(".x").onclick = function () { try { localStorage.setItem("nlxBarClosed", String(Date.now())); } catch (e) {} d.remove(); };
       requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("on"); document.body.style.setProperty("--nlxh", (d.offsetHeight + off) + "px"); document.body.classList.add("nlx-on"); }); });
     }
@@ -121,7 +128,6 @@
     after.parentNode.insertBefore(d, after.nextSibling);
     hook(d.querySelector("form"));
     if (window.gtag) window.gtag("event", "nl_top_view", { tool: k, page_path: location.pathname });
-    d.querySelector("form").addEventListener("submit", function () { if (window.gtag) window.gtag("event", "sign_up", { method: "money_brief", box: "top", tool: k, page_path: location.pathname, transport_type: "beacon" }); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", topTeaser); else topTeaser();
 
@@ -195,7 +201,7 @@
     '<button type="submit">' + (S27 ? '<span class="en">Send Me the Checklist</span><span class="es">Envíenme la Lista</span>' : '<span class="en">Send Me Friday\'s Brief</span><span class="es">Quiero el Resumen</span>') + '</button></form>' +
     '<small><span class="en">Once a week. Unsubscribe any time.</span><span class="es">Una vez por semana. Cancele cuando quiera.</span></small>' +
     '<p class="nlx-follow" style="margin:12px 0 0;font-size:14px;line-height:1.6"><span class="en">Or follow for one money number a day:</span><span class="es">O síganos para un número de dinero al día:</span> ' +
-    [["YouTube","https://www.youtube.com/@cuccioandco"],["TikTok","https://www.tiktok.com/@cuccioandco"]].map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener" style="font-weight:700;margin-right:12px;white-space:nowrap;color:#fff;text-decoration:underline" onclick="window.gtag&&gtag(\'event\',\'follow_click\',{platform:\'' + x[0] + '\'})">' + x[0] + '</a>'; }).join(" ") + '</p>';
+    [["YouTube","https://www.youtube.com/@cuccioandco"]].map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener" style="font-weight:700;margin-right:12px;white-space:nowrap;color:#fff;text-decoration:underline" onclick="window.gtag&&gtag(\'event\',\'follow_click\',{platform:\'' + x[0] + '\'})">' + x[0] + '</a>'; }).join(" ") + '</p>';
   var spot = main.querySelector("[data-nl]");
   // the calculator's own block (a direct child of <main>), so the box sits right under the results
   var calcTop = calc;
@@ -209,11 +215,6 @@
   place();
   hook(s.querySelector("form"));
   if (window.CCRef) window.CCRef.scan();
-  // GA4: count sign-ups (no email or query string is sent)
-  s.querySelector("form").addEventListener("submit", function () {
-    if (/^\/embed\//.test(location.pathname) || !window.gtag) return;
-    window.gtag("event", "sign_up", { method: "money_brief", box: calc ? "calculator" : (spotKey && H[spotKey] ? spotKey : "page"), tool: map[slug] || "", page_path: location.pathname, transport_type: "beacon" });
-  });
   // article.js may add "Read Next" after this runs: keep the box above it
   if (!spot && !calcTop && !main.querySelector(".readnext")) {
     new MutationObserver(function (m, o) { var rn = main.querySelector(".readnext"); if (rn) { main.insertBefore(s, rn); o.disconnect(); } })
